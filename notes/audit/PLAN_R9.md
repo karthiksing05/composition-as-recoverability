@@ -82,3 +82,20 @@ random vectors need norm >= 100 to move answers, so E43 could not tell a missing
     kappa on converse sentences of new nouns, next to their answer accuracy on the same items.
     Prediction: role accuracy >= 0.8 while answers sit near 0.5, a strict inclusion by role assignment inside
     language models. If role accuracy < 0.65, the E11 reading (0.93-0.95) does not replicate and the paper drops it.
+
+## F1: running example "a car to the left of a bus" (registered 2026-12-01, before any F1 run)
+
+Author decision: thread one running example through the intro figure, Figure 1 and the page. Case selection is
+fixed here, before generation, and each panel shows its listed item whatever the outcome.
+- Pre-stated pair list for relation 'left' (figure first): (car, bus), (lamp, sofa), (clock, mirror), (book, plate).
+  Prompts use the correct article ("a car", "an ..."). Converse: "a bus to the right of a car".
+- Fig 1a (SD 1.5): seed 0, both phrasings, the first listed pair; the panel shows it and the caption reports how
+  many of the four listed pairs place the figure correctly in both phrasings at seed 0 (scored as in E31/E35).
+- Fig 1b (language models): phi-4 and Pythia-1.4b, the E9/E33 prompt with the 'left' relation, first listed pair,
+  both phrasings; the panel shows their answers whatever they are.
+- Fig 1c (SigLIP): photographs of the Tiny-ImageNet classes for car and bus (the first image of each class in the
+  held-out photo split, index order); canvas, caption judgment and quadrant-probe readout as E17/E34 with the
+  trained probe of seed 0; shown whatever the outcome.
+- fig_intro (illustration): columns 3-4 use the same two photographs side by side and the CLIP-B/32 pooled
+  embedding of the canvas and of its swap, with their cosine similarity printed as measured; column 2 relabelled
+  "parts merged (as asked)".
