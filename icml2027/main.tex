@@ -87,11 +87,11 @@ Current tests score composition through behavior. Benchmarks ask a model to act 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.88\textwidth,trim=0 0.08in 0 0,clip]{fig_case_motivate.pdf}
-  \caption{\textbf{One relation in two orders.} \textbf{a.} Under one seed, SD 1.5 draws the same layout for a prompt and its converse, with the lamp on the wrong side both times (Appendix Figure~\ref{fig:case_generation}). \textbf{b.} phi-4 answers by meaning, and Pythia-1.4b names the second-mentioned noun. \textbf{c.} SigLIP prefers the correct caption over the place-swapped one on 0.51 of pairs, while a linear probe of its quadrant states returns the right photograph for 88\% of canvases.}
+  \caption{\textbf{One relation in two orders.} \textbf{a.} At seed 0, SD 1.5 leaves the car out of ``a car to the left of a bus'' and puts it on the right in ``a bus to the right of a car''; none of four pairs listed before generation places the figure in both phrasings (Appendix Figure~\ref{fig:case_generation}). \textbf{b.} phi-4 answers \emph{car} in both phrasings, and Pythia-1.4b names the second-mentioned noun. \textbf{c.} SigLIP prefers the correct caption over the place-swapped one on 0.51 of pairs, while a linear probe of its quadrant states returns the right photograph for 88\% of canvases (held-out photographs; the car and bus photographs serve in fitting).}
   \label{fig:motivate}
 \end{figure*}
 
-Consider one relation stated in two orders (Figure~\ref{fig:motivate}). Stable Diffusion 1.5 draws the same scene for both phrasings, Pythia-1.4b names whichever noun comes second where phi-4 answers by meaning, and SigLIP matches the place-swapped caption as often as the correct one, although a linear probe of its patch states returns both photographs in their places. A behavioral test cannot say whether a failing system lost the parts or merely failed to read them \citep{conwell2022,rassin2022}.
+Consider one relation stated in two orders (Figure~\ref{fig:motivate}). Stable Diffusion 1.5 drops the car from one phrasing and puts it on the wrong side in the other, Pythia-1.4b names whichever noun comes second where phi-4 answers by meaning, and SigLIP matches the place-swapped caption as often as the correct one, although a linear probe of its patch states returns both photographs in their places. A behavioral test cannot say whether a failing system lost the parts or merely failed to read them \citep{conwell2022,rassin2022}.
 
 We propose that compositionality is a spectrum of capabilities with two forms, one containing the other, and the stronger form rests on a simple idea: a whole is strongly compositional when a reader fixed in advance can read its parts back out.
 

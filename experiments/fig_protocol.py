@@ -91,7 +91,7 @@ xc = 3.4
 wr = 3.07
 F.head(xc, 0.93, "c", "Do roles follow meaning or word order?")
 F.card(xc, yb, wr, hb, GREY, fill=True, lw=0.6, ec=LGREY)
-F.text(xc + 0.1, yb + 0.6, "fit", fs=6.0, ha="left", c=DGREY); F.chip(xc + 0.36, yb + 0.6, "a tulip on a barrel", GREY, fs=6.4)
+F.text(xc + 0.1, yb + 0.6, "fit", fs=6.0, ha="left", c=DGREY); F.chip(xc + 0.36, yb + 0.6, "a tulip to the left of a barrel", GREY, fs=6.4)
 F.text(xc + 0.1, yb + 0.22, "test", fs=6.0, ha="left", c=DGREY); F.chip(xc + 0.36, yb + 0.22, "a bus to the right of a car", GREY, fs=6.0)
 ox = xc + 1.96
 F.text(ox + 0.51, yb + 0.74, "figure probe returns", fs=5.8, c=DGREY)
