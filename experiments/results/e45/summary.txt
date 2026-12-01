@@ -1,0 +1,68 @@
+E45 occlusion; mean(sd) over seeds
+
+== clip-b32-img
+  occ OBJr      linear kappa -0.240 (sd 0.012, max -0.230)  role_acc 0.574  matcher 0.675
+  occ OBJr      mlp    kappa -0.262 (sd 0.014, max -0.246)  role_acc 0.554  matcher None
+  occ ctl_absx  linear kappa -0.294 (sd 0.013, max -0.281)  role_acc 0.508  matcher 0.505
+  occ ctl_absx  mlp    kappa -0.200 (sd 0.016, max -0.188)  role_acc 0.514  matcher None
+  occ position-only MLP slot-1-is-figure accuracy 0.470 (max over seeds 0.483)
+  sep OBJr      linear kappa -0.211 (sd 0.006, max -0.208)  role_acc 0.497  matcher 0.502
+  sep OBJr      mlp    kappa -0.239 (sd 0.011, max -0.226)  role_acc 0.490  matcher None
+  sep ctl_absx  linear kappa -0.243 (sd 0.004, max -0.240)  role_acc 0.497  matcher 0.496
+  sep ctl_absx  mlp    kappa -0.186 (sd 0.008, max -0.180)  role_acc 0.502  matcher None
+  sep position-only MLP slot-1-is-figure accuracy 0.508 (max over seeds 0.519)
+  caption 'x in front of y' vs swapped: 0.519; order-balanced (front/behind): 0.507
+
+== clip-h14-img
+  occ OBJr      linear kappa -0.156 (sd 0.010, max -0.145)  role_acc 0.650  matcher 0.789
+  occ OBJr      mlp    kappa -0.188 (sd 0.015, max -0.174)  role_acc 0.633  matcher None
+  occ ctl_absx  linear kappa -0.295 (sd 0.001, max -0.294)  role_acc 0.507  matcher 0.52
+  occ ctl_absx  mlp    kappa -0.205 (sd 0.011, max -0.193)  role_acc 0.507  matcher None
+  occ position-only MLP slot-1-is-figure accuracy 0.470 (max over seeds 0.483)
+  sep OBJr      linear kappa -0.205 (sd 0.006, max -0.202)  role_acc 0.489  matcher 0.486
+  sep OBJr      mlp    kappa -0.233 (sd 0.011, max -0.223)  role_acc 0.500  matcher None
+  sep ctl_absx  linear kappa -0.237 (sd 0.003, max -0.235)  role_acc 0.505  matcher 0.514
+  sep ctl_absx  mlp    kappa -0.182 (sd 0.005, max -0.178)  role_acc 0.509  matcher None
+  sep position-only MLP slot-1-is-figure accuracy 0.508 (max over seeds 0.519)
+  caption 'x in front of y' vs swapped: 0.501; order-balanced (front/behind): 0.499
+
+== dinov2-l
+  occ OBJr      linear kappa -0.080 (sd 0.009, max -0.074)  role_acc 0.662  matcher 0.821
+  occ OBJr      mlp    kappa -0.104 (sd 0.028, max -0.071)  role_acc 0.690  matcher None
+  occ ctl_absx  linear kappa -0.300 (sd 0.017, max -0.285)  role_acc 0.496  matcher 0.496
+  occ ctl_absx  mlp    kappa -0.200 (sd 0.019, max -0.184)  role_acc 0.494  matcher None
+  occ position-only MLP slot-1-is-figure accuracy 0.470 (max over seeds 0.483)
+  sep OBJr      linear kappa -0.142 (sd 0.004, max -0.139)  role_acc 0.501  matcher 0.478
+  sep OBJr      mlp    kappa -0.160 (sd 0.008, max -0.151)  role_acc 0.496  matcher None
+  sep ctl_absx  linear kappa -0.245 (sd 0.005, max -0.241)  role_acc 0.499  matcher 0.481
+  sep ctl_absx  mlp    kappa -0.180 (sd 0.009, max -0.173)  role_acc 0.496  matcher None
+  sep position-only MLP slot-1-is-figure accuracy 0.508 (max over seeds 0.519)
+
+== rand-clip-b32-img
+  occ OBJr      linear kappa -0.724 (sd 0.024, max -0.697)  role_acc 0.525  matcher 0.581
+  occ OBJr      mlp    kappa -0.636 (sd 0.033, max -0.607)  role_acc 0.531  matcher None
+  occ ctl_absx  linear kappa -0.303 (sd 0.006, max -0.297)  role_acc 0.497  matcher 0.487
+  occ ctl_absx  mlp    kappa -0.205 (sd 0.016, max -0.187)  role_acc 0.497  matcher None
+  occ position-only MLP slot-1-is-figure accuracy 0.470 (max over seeds 0.483)
+  sep OBJr      linear kappa -0.717 (sd 0.016, max -0.701)  role_acc 0.503  matcher 0.488
+  sep OBJr      mlp    kappa -0.629 (sd 0.063, max -0.564)  role_acc 0.501  matcher None
+  sep ctl_absx  linear kappa -0.246 (sd 0.008, max -0.239)  role_acc 0.503  matcher 0.488
+  sep ctl_absx  mlp    kappa -0.199 (sd 0.030, max -0.173)  role_acc 0.505  matcher None
+  sep position-only MLP slot-1-is-figure accuracy 0.508 (max over seeds 0.519)
+
+== siglip-so400m
+  occ OBJr      linear kappa -0.104 (sd 0.009, max -0.095)  role_acc 0.662  matcher 0.785
+  occ OBJr      mlp    kappa -0.204 (sd 0.016, max -0.188)  role_acc 0.641  matcher None
+  occ ctl_absx  linear kappa -0.300 (sd 0.004, max -0.296)  role_acc 0.502  matcher 0.486
+  occ ctl_absx  mlp    kappa -0.225 (sd 0.019, max -0.203)  role_acc 0.503  matcher None
+  occ position-only MLP slot-1-is-figure accuracy 0.470 (max over seeds 0.483)
+  sep OBJr      linear kappa -0.151 (sd 0.004, max -0.148)  role_acc 0.493  matcher 0.492
+  sep OBJr      mlp    kappa -0.201 (sd 0.014, max -0.189)  role_acc 0.505  matcher None
+  sep ctl_absx  linear kappa -0.243 (sd 0.005, max -0.237)  role_acc 0.496  matcher 0.494
+  sep ctl_absx  mlp    kappa -0.196 (sd 0.010, max -0.187)  role_acc 0.496  matcher None
+  sep position-only MLP slot-1-is-figure accuracy 0.508 (max over seeds 0.519)
+  caption 'x in front of y' vs swapped: 0.566; order-balanced (front/behind): 0.528
+
+layout: overlap range [0.20,0.40] of box area; occ mean overlap 0.292; fraction figure-left occ 0.502, figure-above 0.502
+
+registered prediction: {"linear_kappa_below_0p3_in_every_encoder": true, "encoders_with_linear_kappa_ge_0p7": [], "mlp_exceeds_linear": ["rand-clip-b32-img"], "position_control_at_chance_lt_0p55": true, "caption_in_front": {"clip-b32-img": 0.5185349434646292, "clip-h14-img": 0.501383673139371, "siglip-so400m": 0.5656209497963577}}
