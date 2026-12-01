@@ -99,3 +99,35 @@ fixed here, before generation, and each panel shows its listed item whatever the
 - fig_intro (illustration): columns 3-4 use the same two photographs side by side and the CLIP-B/32 pooled
   embedding of the canvas and of its swap, with their cosine similarity printed as measured; column 2 relabelled
   "parts merged (as asked)".
+
+## E46: recoverability predicts test-time reach at matched benchmark scores (registered 2026-12-01, before any run)
+
+Author request: show that strong composition gives stronger test-time effects. Framing (author, 2026-12-01): no
+system composes "well" or "poorly"; kappa is a heuristic that predicts how far procedures added at test time reach on
+unseen parts. The test separates kappa from the benchmark: every network passes the same test on training parts.
+
+Systems: glyph networks, V = 8 training glyphs, e2/e44 data, splits and part codes, 3 seeds each. Encoders chosen
+to span kappa through the levers the propositions name: role-filler (shared role codes); end-to-end MLP and CNN;
+MLP with state width m in {8, 16, 32} (width cap); asymmetric sum e(x) + 0.5 e(y) (proven ceiling); symmetric
+blend e(x) + e(y) (kappa near 0). Every network trains until its own decoder reaches R^2 >= 0.9 on new pairings
+of the 8 training glyphs (the benchmark); a network that cannot reach it is reported and left out of the fits.
+Measured on each network: benchmark R^2; kappa of the fixed linear probe (e2 protocol, parts new to the probe).
+
+Test-time effects, encoder frozen, nothing fitted inside the system:
+  T1 few-shot new glyph: a linear reader fitted on k in {1, 4, 16} wholes holding one new glyph renders that glyph's
+     wholes in new pairings (R^2).
+  T2 additions: 32 glyphs added in sequence by written codes (e15 procedure); old-pair R^2 after the last addition
+     and added-pair R^2.
+  T3 one-role edit: write a donor's code into role 1 (e21 procedure); donor rendered in role 1 and role 2 kept (R^2).
+  T4 new glyph in every role: new glyph in role 2 when the reader saw it only in role 1 (R^2).
+Prediction: across all networks and seeds, Spearman rho(kappa, T) >= 0.7 for each of T1-T4 (T2 on old-pair R^2),
+while benchmark R^2 spans <= 0.1 and rho(benchmark, T) < rho(kappa, T). If rho(kappa, T) < 0.5 for a test, the
+paper says kappa does not predict that effect. Reported whichever way it falls; no network is dropped after scoring.
+
+## E47: cross-system analysis from logged results (registered 2026-12-01, no new runs)
+
+Every system in the paper with a logged kappa (or role transfer for language models) and a logged test-time effect on
+parts or roles new to it (new-reader R^2, written-code additions, edits, deeper nesting, paraphrase retrieval,
+harness repair). One row per system and effect, each number traced to its result file. Prediction: within each
+family, systems with higher kappa show the larger test-time effect. Reported as a table with sources; no new
+selection of layers, seeds or systems.
