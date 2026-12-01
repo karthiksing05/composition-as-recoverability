@@ -1,0 +1,89 @@
+=== pythia-1.4b@step0  seeds [0, 1, 2]  files ['results/e43/EleutherAI_pythia-1.4b@step0_s0.json', 'results/e43/EleutherAI_pythia-1.4b@step0_s1.json', 'results/e43/EleutherAI_pythia-1.4b@step0_s2.json']
+(a) whole probe, selected (layer, code) per seed [(2, 'phrase'), (2, 'phrase'), (4, 'phrase')]
+    fig can  role acc 0.508  R2 0.163  kappa_sem -0.559  kappa_pos 15.364   refs sum/pos/sem 0.463/0.443/1.000
+    fig conv role acc 0.495  R2 0.163  kappa_sem -0.585  kappa_pos 15.407   refs sum/pos/sem 0.472/0.452/1.000
+    gnd can  role acc 0.495  R2 0.165  kappa_sem -0.582  kappa_pos 15.325   refs sum/pos/sem 0.472/0.451/1.000
+    gnd conv role acc 0.499  R2 0.164  kappa_sem -0.569  kappa_pos 15.476   refs sum/pos/sem 0.467/0.446/1.000
+(a) period probe, selected (layer, code) per seed [(2, 'carrier'), (2, 'carrier'), (2, 'carrier')]
+    fig can  role acc 0.516  R2 0.212  kappa_sem -0.461  kappa_pos 12.620   refs sum/pos/sem 0.461/0.439/1.000
+    fig conv role acc 0.515  R2 0.226  kappa_sem -0.477  kappa_pos 11.885   refs sum/pos/sem 0.476/0.454/1.000
+    gnd can  role acc 0.493  R2 0.218  kappa_sem -0.484  kappa_pos 12.417   refs sum/pos/sem 0.473/0.450/1.000
+    gnd conv role acc 0.501  R2 0.213  kappa_sem -0.469  kappa_pos 14.216   refs sum/pos/sem 0.464/0.444/1.000
+
+=== Qwen3-8B  seeds [0, 1, 2]  files ['results/e43/Qwen_Qwen3-8B_s0.json', 'results/e43/Qwen_Qwen3-8B_s1.json', 'results/e43/Qwen_Qwen3-8B_s2.json']
+(a) whole probe, selected (layer, code) per seed [(9, 'carrier'), (12, 'carrier'), (12, 'carrier')]
+    fig can  role acc 0.904  R2 0.528  kappa_sem 0.091  kappa_pos -18.273   refs sum/pos/sem 0.481/0.476/1.000
+    fig conv role acc 0.880  R2 0.516  kappa_sem 0.065  kappa_pos -2.283   refs sum/pos/sem 0.482/0.467/1.000
+    gnd can  role acc 0.886  R2 0.511  kappa_sem 0.058  kappa_pos -7.809   refs sum/pos/sem 0.482/0.477/1.000
+    gnd conv role acc 0.897  R2 0.539  kappa_sem 0.103  kappa_pos -3.827   refs sum/pos/sem 0.486/0.472/1.000
+(a) period probe, selected (layer, code) per seed [(12, 'carrier'), (12, 'carrier'), (12, 'carrier')]
+    fig can  role acc 0.774  R2 0.391  kappa_sem -0.173  kappa_pos 21.417   refs sum/pos/sem 0.481/0.476/1.000
+    fig conv role acc 0.904  R2 0.503  kappa_sem 0.040  kappa_pos -1.420   refs sum/pos/sem 0.482/0.468/1.000
+    gnd can  role acc 0.901  R2 0.487  kappa_sem 0.012  kappa_pos 1.706   refs sum/pos/sem 0.481/0.476/1.000
+    gnd conv role acc 0.749  R2 0.372  kappa_sem -0.219  kappa_pos 8.527   refs sum/pos/sem 0.485/0.471/1.000
+(b) edits at the whole probe's selected layer; fig->C, gnd unchanged (=B), fig answer = A, n (pooled over relations, mean over seeds)
+    none   canonical fig->C 0.000  gnd unchanged 0.996  fig=A 0.977  gnd->C 0.000  n/seed 970  [unedited acc fig 0.977 gnd 0.996 both 0.973]
+    none   converse  fig->C 0.000  gnd unchanged 0.992  fig=A 0.993  gnd->C 0.000  n/seed 974  [unedited acc fig 0.993 gnd 0.992 both 0.985]
+    slot1  canonical fig->C 0.973  gnd unchanged 0.996  fig=A 0.000  gnd->C 0.004  n/seed 970
+    slot1  converse  fig->C 0.010  gnd unchanged 0.000  fig=A 0.990  gnd->C 0.989  n/seed 974
+    probe  canonical fig->C 0.000  gnd unchanged 0.996  fig=A 0.976  gnd->C 0.000  n/seed 970
+    probe  converse  fig->C 0.000  gnd unchanged 0.990  fig=A 0.991  gnd->C 0.000  n/seed 974
+    oracle canonical fig->C 0.973  gnd unchanged 0.996  fig=A 0.000  gnd->C 0.004  n/seed 970
+    oracle converse  fig->C 0.989  gnd unchanged 0.992  fig=A 0.000  gnd->C 0.008  n/seed 974
+    pairs dropped (summed over seeds, relations; phrasing 0=canonical): {'0': {'total': 4500, 'token_count': 1591, 'first_token': 0, 'kept': 2909}, '1': {'total': 4500, 'token_count': 1579, 'first_token': 0, 'kept': 2921}}
+    refutation test [slot1, kappa_sem converse fig = 0.065]: edit >=0.8/0.8 in both phrasings = False; refuted = False
+    refutation test [probe, kappa_sem converse fig = 0.065]: edit >=0.8/0.8 in both phrasings = False; refuted = False
+    refutation test [slot1, kappa_pos converse fig = -2.283]: edit >=0.8/0.8 in both phrasings = False; refuted = False
+    refutation test [probe, kappa_pos converse fig = -2.283]: edit >=0.8/0.8 in both phrasings = False; refuted = False
+
+=== OLMo-2-1124-7B  seeds [0, 1, 2]  files ['results/e43/allenai_OLMo-2-1124-7B_s0.json', 'results/e43/allenai_OLMo-2-1124-7B_s1.json', 'results/e43/allenai_OLMo-2-1124-7B_s2.json']
+(a) whole probe, selected (layer, code) per seed [(8, 'carrier'), (5, 'carrier'), (5, 'carrier')]
+    fig can  role acc 0.930  R2 0.595  kappa_sem 0.217  kappa_pos -17.580   refs sum/pos/sem 0.483/0.476/1.000
+    fig conv role acc 0.858  R2 0.514  kappa_sem 0.057  kappa_pos -2.424   refs sum/pos/sem 0.485/0.472/1.000
+    gnd can  role acc 0.876  R2 0.506  kappa_sem 0.048  kappa_pos -4.530   refs sum/pos/sem 0.481/0.475/1.000
+    gnd conv role acc 0.907  R2 0.590  kappa_sem 0.203  kappa_pos -9.424   refs sum/pos/sem 0.485/0.473/1.000
+(a) period probe, selected (layer, code) per seed [(11, 'carrier'), (11, 'carrier'), (19, 'carrier')]
+    fig can  role acc 0.858  R2 0.430  kappa_sem -0.102  kappa_pos 10.000   refs sum/pos/sem 0.483/0.476/1.000
+    fig conv role acc 0.829  R2 0.416  kappa_sem -0.128  kappa_pos 6.436   refs sum/pos/sem 0.482/0.472/1.000
+    gnd can  role acc 0.841  R2 0.419  kappa_sem -0.119  kappa_pos 14.274   refs sum/pos/sem 0.481/0.474/1.000
+    gnd conv role acc 0.838  R2 0.444  kappa_sem -0.079  kappa_pos 3.926   refs sum/pos/sem 0.485/0.475/1.000
+(b) edits at the whole probe's selected layer; fig->C, gnd unchanged (=B), fig answer = A, n (pooled over relations, mean over seeds)
+    none   canonical fig->C 0.000  gnd unchanged 0.875  fig=A 0.618  gnd->C 0.000  n/seed 970  [unedited acc fig 0.618 gnd 0.875 both 0.543]
+    none   converse  fig->C 0.000  gnd unchanged 0.644  fig=A 0.816  gnd->C 0.000  n/seed 974  [unedited acc fig 0.816 gnd 0.644 both 0.477]
+    slot1  canonical fig->C 0.601  gnd unchanged 0.881  fig=A 0.000  gnd->C 0.119  n/seed 970
+    slot1  converse  fig->C 0.179  gnd unchanged 0.000  fig=A 0.821  gnd->C 0.628  n/seed 974
+    probe  canonical fig->C 0.000  gnd unchanged 0.894  fig=A 0.565  gnd->C 0.000  n/seed 970
+    probe  converse  fig->C 0.000  gnd unchanged 0.688  fig=A 0.773  gnd->C 0.000  n/seed 974
+    oracle canonical fig->C 0.601  gnd unchanged 0.881  fig=A 0.000  gnd->C 0.119  n/seed 970
+    oracle converse  fig->C 0.812  gnd unchanged 0.643  fig=A 0.000  gnd->C 0.357  n/seed 974
+    pairs dropped (summed over seeds, relations; phrasing 0=canonical): {'0': {'total': 4500, 'token_count': 1591, 'first_token': 0, 'kept': 2909}, '1': {'total': 4500, 'token_count': 1579, 'first_token': 0, 'kept': 2921}}
+    refutation test [slot1, kappa_sem converse fig = 0.057]: edit >=0.8/0.8 in both phrasings = False; refuted = False
+    refutation test [probe, kappa_sem converse fig = 0.057]: edit >=0.8/0.8 in both phrasings = False; refuted = False
+    refutation test [slot1, kappa_pos converse fig = -2.424]: edit >=0.8/0.8 in both phrasings = False; refuted = False
+    refutation test [probe, kappa_pos converse fig = -2.424]: edit >=0.8/0.8 in both phrasings = False; refuted = False
+
+=== phi-4  seeds [0, 1, 2]  files ['results/e43/microsoft_phi-4_s0.json', 'results/e43/microsoft_phi-4_s1.json', 'results/e43/microsoft_phi-4_s2.json']
+(a) whole probe, selected (layer, code) per seed [(7, 'carrier'), (7, 'carrier'), (7, 'carrier')]
+    fig can  role acc 0.930  R2 0.573  kappa_sem 0.178  kappa_pos -31.588   refs sum/pos/sem 0.481/0.477/1.000
+    fig conv role acc 0.909  R2 0.579  kappa_sem 0.187  kappa_pos -6.550   refs sum/pos/sem 0.483/0.468/1.000
+    gnd can  role acc 0.914  R2 0.538  kappa_sem 0.108  kappa_pos -16.875   refs sum/pos/sem 0.482/0.477/1.000
+    gnd conv role acc 0.914  R2 0.594  kappa_sem 0.207  kappa_pos -7.275   refs sum/pos/sem 0.488/0.473/1.000
+(a) period probe, selected (layer, code) per seed [(10, 'carrier'), (10, 'carrier'), (13, 'carrier')]
+    fig can  role acc 0.863  R2 0.427  kappa_sem -0.106  kappa_pos -113.652   refs sum/pos/sem 0.482/0.480/1.000
+    fig conv role acc 0.941  R2 0.532  kappa_sem 0.095  kappa_pos -3.453   refs sum/pos/sem 0.483/0.469/1.000
+    gnd can  role acc 0.941  R2 0.505  kappa_sem 0.046  kappa_pos 43.973   refs sum/pos/sem 0.481/0.479/1.000
+    gnd conv role acc 0.853  R2 0.435  kappa_sem -0.101  kappa_pos 3.888   refs sum/pos/sem 0.487/0.473/1.000
+(b) edits at the whole probe's selected layer; fig->C, gnd unchanged (=B), fig answer = A, n (pooled over relations, mean over seeds)
+    none   canonical fig->C 0.000  gnd unchanged 0.992  fig=A 1.000  gnd->C 0.000  n/seed 970  [unedited acc fig 1.000 gnd 0.992 both 0.992]
+    none   converse  fig->C 0.000  gnd unchanged 0.995  fig=A 0.994  gnd->C 0.000  n/seed 974  [unedited acc fig 0.994 gnd 0.995 both 0.990]
+    slot1  canonical fig->C 0.999  gnd unchanged 0.994  fig=A 0.000  gnd->C 0.006  n/seed 970
+    slot1  converse  fig->C 0.006  gnd unchanged 0.000  fig=A 0.994  gnd->C 0.994  n/seed 974
+    probe  canonical fig->C 0.000  gnd unchanged 0.991  fig=A 1.000  gnd->C 0.000  n/seed 970
+    probe  converse  fig->C 0.000  gnd unchanged 0.994  fig=A 0.993  gnd->C 0.000  n/seed 974
+    oracle canonical fig->C 0.999  gnd unchanged 0.994  fig=A 0.000  gnd->C 0.006  n/seed 970
+    oracle converse  fig->C 0.991  gnd unchanged 0.995  fig=A 0.000  gnd->C 0.005  n/seed 974
+    pairs dropped (summed over seeds, relations; phrasing 0=canonical): {'0': {'total': 4500, 'token_count': 1591, 'first_token': 0, 'kept': 2909}, '1': {'total': 4500, 'token_count': 1579, 'first_token': 0, 'kept': 2921}}
+    refutation test [slot1, kappa_sem converse fig = 0.187]: edit >=0.8/0.8 in both phrasings = False; refuted = False
+    refutation test [probe, kappa_sem converse fig = 0.187]: edit >=0.8/0.8 in both phrasings = False; refuted = False
+    refutation test [slot1, kappa_pos converse fig = -6.550]: edit >=0.8/0.8 in both phrasings = False; refuted = False
+    refutation test [probe, kappa_pos converse fig = -6.550]: edit >=0.8/0.8 in both phrasings = False; refuted = False
