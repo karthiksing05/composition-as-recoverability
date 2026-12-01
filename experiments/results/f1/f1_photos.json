@@ -1,0 +1,18 @@
+{
+ "car_class": 142,
+ "bus_class": 134,
+ "car_name": "sports car",
+ "bus_name": "school bus",
+ "car_split": "fit",
+ "bus_split": "val",
+ "stopped": "car and/or bus is not in the held-out (fresh) photo split of seed 0; Fig 1c stopped per the rule (no probe, no caption judgment)",
+ "intro_photos": {
+  "rule": "lowest dataset index of each class (Fig 1c split rule not satisfiable)",
+  "car_index": 71000,
+  "bus_index": 67000
+ },
+ "clip": {
+  "cos_image_embedding": 0.9161368012428284,
+  "cos_pooler_output": 0.8764907121658325
+ }
+}

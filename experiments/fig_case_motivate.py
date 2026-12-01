@@ -1,56 +1,55 @@
-"""Introduction figure "Same meaning, different order": three compact real cases.
-a  SD 1.5, one canonical/converse pair under a shared seed.  Rule: walk the gallery order of fig_case_generation.py (left of, above,
-   on; pairs in index order, seed 0, both objects detected in both phrasings) and take the first pair for which the two phrasings give
-   the same layout while the figure is in the wrong place in both, i.e. the relation word did not set the layout.  (This is chosen to
-   show the failure; fig_case_generation.pdf shows the unselected pairs.)
-b  Language models, sentence pair "a cake on a plate" / "a plate under a cake", question and answers from
-   experiments/results/case_lm/{microsoft_phi-4,EleutherAI_pythia-1.4b}.json ('cases', field answer.preferred).
-c  SigLIP so400m on a fixed-quadrant canvas (E8 BESIDE).  Rule: first pair of results/case/images.json whose two classes are named and
-   whose two returned photographs (trained probe) are both right.  The caption numbers are E17's aggregate (results/e17, SigLIP,
-   beside, 3 seeds); the probe's returned photographs are saved in results/case/images.json."""
+"""Introduction figure: three compact real cases of one running example, "a car to the left of a bus" (registered in
+notes/audit/PLAN_R9.md section F1; every listed item is shown whatever the outcome).
+a  SD 1.5, seed 0, the first listed pair (car, bus) in both phrasings, from results/f1/f1_sd15.json (f1_sd15.py: E31 generation and
+   scoring).  The caption number is the count of the four listed pairs (car-bus, lamp-sofa, clock-mirror, book-plate) whose figure is
+   placed on the left in both phrasings (both nouns detected, as E31).
+b  Language models, the E9/E33 prompt with the 'left' relation, the same pair in both phrasings: phi-4 and Pythia-1.4b answers and the two
+   nouns' log-probabilities from results/f1/f1_lm_<model>.json (f1_lm.py).
+c  SigLIP so400m on a fixed-quadrant canvas (E8 BESIDE), unchanged from the earlier selection rule: the registered F1 rule could not be
+   applied (car is a fitting class and bus a validation class of seed 0, not held-out), so this panel is stopped and kept as it was."""
 from fig_case_common import *
 
 W, H = 6.75, 1.95
 P = Page(W, H)
 # ---------------- a
-items = None
-for rel in ("left", "above", "on"):
-    for c, ic, v, iv in pick_pairs("sd15", rel, 100):
-        if ic["xfirst"] == iv["xfirst"] and not ic["xfirst"]:
-            items = (c, ic, v, iv); break
-    if items: break
-c, ic, v, iv = items
+F = jload(f"{RES}/f1/f1_sd15.json")
 S = 1.05
-P.head(0.01, 0.0, "a", "Image generation (SD 1.5, same seed)")
-for k, (r, i) in enumerate(((c, ic), (v, iv))):
-    x = 0.01 + k * (S + 0.1)
-    P.img(x, 0.2, load_png("sd15", r), S, edge=LGREY)
-    P.box(x, 0.2, S, i["by"], GRDC); P.box(x, 0.2, S, i["bx"], FIGC)
-    P.text(x, 0.2 + S + 0.04, wrap(r["caption"], 24), fs=6.2, linespacing=1.15)
-    t, col = verdict(r, i)
-    mark(P, x + 0.01, 0.2 + S + 0.30, i["xfirst"]); P.text(x + 0.13, 0.2 + S + 0.28, t, fs=6.2, c=col, fontweight="bold")
+P.head(0.01, 0.0, "a", "Image generation (SD 1.5, seed 0)")
+for k in range(2):
+    r = F["records"][k]; x = 0.01 + k * (S + 0.1)
+    P.img(x, 0.2, np.asarray(Image.open(f"{RES}/f1/sd15/{r['file']}.png").convert("RGB")), S, edge=LGREY)
+    for noun, col in ((r["x"], FIGC), (r["y"], GRDC)):
+        d = r["det"][noun]
+        if d["score"] >= F["thr"]:
+            P.box(x, 0.2, S, d["box"], col)
+    P.text(x, 0.2 + S + 0.04, wrap(r["caption"], 18), fs=6.2, linespacing=1.15)
+    dx, dy = r["det"][r["x"]], r["det"][r["y"]]
+    if r["both"]:
+        t, col = f"{r['x']} {'left' if r['xfirst'] else 'right'}", OKC if r["xfirst"] else BADC
+        mark(P, x + 0.01, 0.2 + S + 0.355, r["xfirst"]); P.text(x + 0.13, 0.2 + S + 0.335, t, fs=6.2, c=col, fontweight="bold")
+    else:
+        miss = [n for n, d in ((r["x"], dx), (r["y"], dy)) if d["score"] < F["thr"]]
+        t = f"{' and '.join(miss)} not detected" if miss else "boxes overlap"
+        mark(P, x + 0.01, 0.2 + S + 0.355, False); P.text(x + 0.13, 0.2 + S + 0.335, t, fs=6.2, c=BADC, fontweight="bold")
+P.text(0.01, 1.70, f"Listed pairs placed correctly in\nboth phrasings: {F['n_correct_both_phrasings']} of {F['n_pairs']}", fs=6.0, c=DGREY, linespacing=1.25)
 
 # ---------------- b
 xb = 2.55
 P.head(xb, 0.0, "b", "Language models")
-phi = jload(f"{RES}/case_lm/microsoft_phi-4.json"); pyt = jload(f"{RES}/case_lm/EleutherAI_pythia-1.4b.json")
-def case(d, ph):
-    return next(x for x in d["cases"] if x["sentence"] in ("a cake on a plate", "a plate under a cake") and x["phrasing"] == ph)
-rowsb = [("canonical", "a cake on a plate"), ("converse", "a plate under a cake")]
-P.text(xb, 0.24, "Which object is on top?", fs=6.2, c=DGREY, style="italic")
-P.text(xb + 1.02, 0.46, "phi-4", fs=6.2, c=DGREY, fontweight="bold"); P.text(xb + 1.50, 0.46, "Pythia", fs=6.2, c=DGREY, fontweight="bold")
-ans = []
-for k, (ph, sent) in enumerate(rowsb):
-    y = 0.68 + k * 0.30
-    cp, cy = case(phi, ph), case(pyt, ph)
-    assert cp["sentence"] == sent and cy["sentence"] == sent
-    P.text(xb, y, sent, fs=6.2)
-    for dx, cs in ((1.02, cp), (1.50, cy)):
-        a = cs["answer"]["preferred"]; ok = a == cs["figure"]
-        mark(P, xb + dx, y + 0.015, ok, s=0.07)
-        P.text(xb + dx + 0.11, y, a, fs=6.2, c=OKC if ok else BADC, fontweight="bold")
-        ans.append((ph, a))
-P.text(xb, 1.34, f"Answers right over all sentences:\nphi-4 {phi['headline']['answers']:.2f}, Pythia-1.4b {pyt['headline']['answers']:.2f}", fs=6.0, c=DGREY, linespacing=1.25)
+L = dict(models={})
+for fn in ("f1_lm_phi-4.json", "f1_lm_pythia-1.4b.json"):
+    L["models"].update(jload(f"{RES}/f1/{fn}")["models"])
+P.text(xb, 0.24, "Which object is on the left?", fs=6.2, c=DGREY, style="italic")
+for k, ph in enumerate(("canonical", "converse")):
+    y0 = 0.46 + k * 0.62
+    row = {n: next(r for r in rs if r["phrasing"] == ph) for n, rs in L["models"].items()}
+    P.text(xb, y0, next(iter(row.values()))["sentence"], fs=6.2)
+    for j, (nm, lab) in enumerate((("microsoft/phi-4", "phi-4"), ("EleutherAI/pythia-1.4b", "Pythia")) if "microsoft/phi-4" in row else ()):
+        r = row[nm]; y = y0 + 0.16 + j * 0.15
+        mark(P, xb + 0.01, y + 0.01, r["correct"], s=0.07)
+        P.text(xb + 0.13, y, f"{lab}: {r['answer']}", fs=6.0, c=OKC if r["correct"] else BADC, fontweight="bold")
+        P.text(xb + 0.80, y, f"log p  car {r['logp_car']:.2f}, bus {r['logp_bus']:.2f}", fs=5.6, c=DGREY)
+P.text(xb, 1.70, "Correct answer: car (the object on the left)", fs=6.0, c=DGREY)
 
 # ---------------- c
 xc = 4.62
@@ -76,6 +75,6 @@ roles = float(np.mean([r["roles"] for r in agg]))
 m = I["models"]["siglip-so400m"]
 P.text(xc, 1.44, f"Matching: the correct caption beats the swapped one\nin {roles:.2f} of pairs (chance).  Probe: right photograph\nin {np.mean([m['id_role1'], m['id_role2']]):.0%} of canvases.", fs=6.0, c=DGREY, linespacing=1.25)
 P.save("fig_case_motivate")
-print("a:", c["file"], c["caption"], "|", v["caption"], ic["xfirst"], iv["xfirst"])
+print("a:", F["n_correct_both_phrasings"], "of", F["n_pairs"])
 print("c:", a, b, na, nb, "roles", roles, m["id_role1"], m["id_role2"])
-print("lm headline", phi["headline"], pyt["headline"])
+print("lm", {n: [(r["answer"], round(r["logp_car"], 2), round(r["logp_bus"], 2)) for r in rs] for n, rs in L["models"].items()})

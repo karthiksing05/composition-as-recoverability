@@ -1,0 +1,43 @@
+{
+ "rel": "left",
+ "seed": 0,
+ "prompt_head": "Read each sentence and answer the question with one object.\n\nSentence: a sock to the right of a skateboard.\nQuestion: Which object is on the right?\nAnswer: the sock\n\nSentence: a kettle to the left of a arrow.\nQuestion: Which object is on the right?\nAnswer: the arrow\n\nSentence: a monkey to the left of a bean.\nQuestion: Which object is on the left?\nAnswer: the monkey\n\nSentence: a star to the right of a owl.\nQuestion: Which object is on the left?\nAnswer: the owl\n\n",
+ "nouns_info": {
+  "car_split": "fresh",
+  "bus_split": "fresh",
+  "demo_nouns": [
+   "monkey",
+   "bean",
+   "kettle",
+   "arrow",
+   "owl",
+   "star",
+   "skateboard",
+   "sock"
+  ]
+ },
+ "models": {
+  "microsoft/phi-4": [
+   {
+    "phrasing": "canonical",
+    "sentence": "a car to the left of a bus",
+    "question": "Which object is on the left?",
+    "prompt_tail": "Sentence: a car to the left of a bus.\nQuestion: Which object is on the left?\nAnswer: the",
+    "logp_car": -0.000910225382540375,
+    "logp_bus": -8.625909805297852,
+    "answer": "car",
+    "correct": true
+   },
+   {
+    "phrasing": "converse",
+    "sentence": "a bus to the right of a car",
+    "question": "Which object is on the left?",
+    "prompt_tail": "Sentence: a bus to the right of a car.\nQuestion: Which object is on the left?\nAnswer: the",
+    "logp_car": -0.0013853248674422503,
+    "logp_bus": -8.063885688781738,
+    "answer": "car",
+    "correct": true
+   }
+  ]
+ }
+}

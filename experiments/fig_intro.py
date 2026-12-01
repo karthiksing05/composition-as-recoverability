@@ -1,6 +1,6 @@
 """Figure 1: composition in the wild. Each column composes two parts into a whole, and the mark under it says
 whether the parts can be taken back out. Blue = parts return (decomposition), red = blend (parts lost)."""
-import glob, io, os
+import glob, io, json, os
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -12,7 +12,10 @@ A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 f = glob.glob(os.path.expanduser("~/.cache/huggingface/hub/datasets--zh-plus--tiny-imagenet/snapshots/*/data/train-*.parquet"))[0]
 df = pd.read_parquet(f)
 photo = lambda i: Image.open(io.BytesIO(df["image"][i]["bytes"])).convert("RGB")
-dog, swan = photo(32503), photo(85003)
+F1 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "f1", "f1_photos.json"), encoding="utf-8"))
+IP = F1["intro_photos"]  # the car and bus photographs and the CLIP-B/32 cosine measured by f1_photos.py
+car, bus = photo(IP["car_index"]), photo(IP["bus_index"])
+COS = F1["clip"]["cos_image_embedding"]
 BG = (124, 116, 104)
 
 
@@ -30,9 +33,9 @@ def blend(a, b):
 av, ch = Image.open(f"{A}/im13.png"), Image.open(f"{A}/im14.png")
 COLS = [
     ("An avocado on an armchair", (av, ch), Image.open(f"{A}/im15.png"), True, "each part keeps its role"),
-    ("An avocado armchair", (av, ch), Image.open(f"{A}/im16.png"), False, "the parts merge into one shape"),
-    ("A lighthouse beside a swan", (dog, swan), canvas_beside(dog, swan), True, "each photograph keeps its place"),
-    ("A lighthouse averaged\nwith a swan", (dog, swan), blend(dog, swan), False, "every pixel mixes both"),
+    ("An avocado armchair", (av, ch), Image.open(f"{A}/im16.png"), None, "as the prompt asks"),
+    ("A car to the left\nof a bus", (car, bus), canvas_beside(car, bus), True, "each photograph keeps its place"),
+    ("Pooled into one\nembedding", (car, bus), ("pair", canvas_beside(car, bus), canvas_beside(bus, car)), False, f"the swap gives the same whole\n(cos = {COS:.2f})"),
     ("A cake on a plate", ("cake", "plate"), None, True, "the cake is on top in\n“a plate under a cake” too"),
 ]
 
@@ -57,10 +60,15 @@ for k, (title, parts, whole, ok, why) in enumerate(COLS):
                 bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=LGREY, lw=0.6))
         ax.text(x + W / 2, 0.95, "a plate under a cake", fontsize=7.6, color=INK, ha="center", va="center",
                 bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=LGREY, lw=0.6))
+    elif isinstance(whole, tuple):
+        for j, w_ in enumerate(whole[1:]):
+            ia = fig.add_axes([(x + W / 2 - 0.59 + j * 0.66) / 7.0, 0.93 / 2.75, 0.52 / 7.0, 0.52 / 2.75]); ia.imshow(w_); ia.axis("off")
+        ax.text(x + W / 2, 1.22, "$\\approx$", fontsize=8, color=DGREY, ha="center", va="center")
     else:
         ia = fig.add_axes([(x + W / 2 - 0.42) / 7.0, 0.78 / 2.75, 0.84 / 7.0, 0.84 / 2.75]); ia.imshow(whole); ia.axis("off")
-    col = REP if ok else LOST
-    ax.text(x + W / 2, 0.58, "parts return" if ok else "parts lost", fontsize=7.4, fontweight="bold", color=col, ha="center", va="center")
+    col = DGREY if ok is None else REP if ok else LOST
+    label = "parts merged" if ok is None else "parts return" if ok else "parts lost"
+    ax.text(x + W / 2, 0.58, label, fontsize=7.4, fontweight="bold", color=col, ha="center", va="center")
     ax.text(x + W / 2, 0.30, why, fontsize=6.1, color=DGREY, ha="center", va="center", linespacing=1.1)
 fig.savefig(f"{FIGDIR}/fig_intro.pdf"); fig.savefig(f"{NOTES}/fig_intro.png", dpi=170)
 print("saved")
