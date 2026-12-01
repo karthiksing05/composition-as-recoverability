@@ -9,7 +9,7 @@
     New combinations of training parts & Drawing ``a car to the left of a bus'' after seeing each vehicle in other scenes & weak & Glyph decoders on new pairs of training glyphs; role questions about sentences of nouns from pretraining; caption matching and captions chosen by denoising error for new pairs of photographs \\
     New parts & Answering about a word defined a moment ago & weak & Glyph decoders trained on 64 glyphs (Proposition~\ref{prop:span}); answers about invented words \\
     A new part in every role & ``A blicket on a plate'' and ``a plate on a blicket'' & shared role codes & Writing a new glyph's vector into a role it never filled \\
-    Additions without forgetting & Learning new object names without relearning the old ones & shared role codes & Adding 32 glyphs in sequence by written vectors, against fine-tuning \\
+    Additions without forgetting & Learning new object names without relearning the old ones & shared role codes & Adding 32 glyphs in sequence to a frozen network or by written vectors, against fine-tuning \\
     Nesting & ``A cup on a book on a desk'' & strong & Recursive decomposers and probes at depths beyond training \\
     Inspection and editing & Turning ``a car hit a bus'' into ``a van hit a bus'' and leaving the bus alone & shared role codes & Swapping one role's vector in a glyph state; one-role edits of language-model caches (Appendix~\ref{app:falsifier}) \\
     \bottomrule
