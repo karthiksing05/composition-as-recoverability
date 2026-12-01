@@ -80,3 +80,20 @@ figure placed in both phrasings >= 0.65, against <= 0.56 for SD 1.5. Against: <=
 (c) Cluster bootstrap over models (and seeds) for the transfer-accuracy correlation; permutation tests for every
     rho in E46-E48 and E47; kappa-against-layer curves for E34, E43, E45 with one registered layer rule per family
     (the E43 rule: validation nouns, layer maximizing role accuracy).
+
+## Thesis decision rule (registered 2026-12-01 after E46 reported, before E48, E49, E50, E51 reported)
+E46 failed its registered prediction: among glyph networks that pass the benchmark, kappa (0.59-0.84) did not rank
+T1-T3 or T5, and low kappa never co-occurred with a passing benchmark. The paper reports this as a negative result.
+The thesis wording follows the two remaining tests of the predictive claim, E48 (one VLM recipe, different vision
+backbones) and E51 (SCAN models at matched in-distribution accuracy):
+- Both meet their registered predictions: kappa predicts test-time reach across systems that share a recipe and
+  differ in how their states keep parts; within a regime where states already keep their parts (E46) it does not
+  rank reach. Headline = E48 + E51, with E46 as the stated boundary.
+- Exactly one meets it: the thesis is stated as mixed, the passing setting as an instance and the failing one as a
+  counterexample, both in the main text.
+- Neither meets it: the paper drops "kappa predicts test-time reach" as a claim. Kappa is presented as a diagnostic
+  that separates states that keep parts from states that blend them or bind roles to position, which benchmarks on
+  training parts cannot see; the predictive reading is limited to within-family levers (E47) and named as untested
+  beyond them.
+E49 and E50 set the language-model and vision readings (weak form vs. role variables in the state) independently of
+this rule.
