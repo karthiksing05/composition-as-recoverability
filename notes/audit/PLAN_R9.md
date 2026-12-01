@@ -61,3 +61,24 @@ Prediction: the linear probe's kappa stays near 0 (< 0.3) in every encoder, so t
 holds only for positional roles; an MLP probe may exceed it. If the linear probe reaches kappa >= 0.7 on
 occlusion roles while the caption judgment sits near 0.5, image encoders show a strict inclusion by meaning and
 the paper says so.
+
+## E43b: follow-up to E43 (registered 2026-12-01 after E43, before any E43b run)
+
+E43 left two gaps. (1) The probe edit (minimum-norm u, norm 2-14) moved no answer, while the hook check showed
+random vectors need norm >= 100 to move answers, so E43 could not tell a missing role code from an edit too small.
+(2) Probes fitted on both phrasings assign the figure role on 0.83-0.94 of converse sentences while kappa stays
+0.04-0.22, and E11 showed the same for models that answer at chance.
+
+(a) Probe-edit scale sweep. Same models, seeds, items, layer and u as E43. Edits alpha*u for alpha in {1, 10, 30,
+    100}, and a control: a random direction with the same norm as alpha*u (3 draws). Also the same sweep at the
+    layer two thirds of the way through the network. Outcome as E43 (figure -> C, ground unchanged, both questions
+    from one edited cache, both phrasings).
+    Refutation (unchanged thresholds, plus specificity): at some alpha and layer, figure -> C >= 0.8 and ground
+    unchanged >= 0.8 in BOTH phrasings, with the random control at that norm giving figure -> C <= 0.1, while the
+    whole's linear-probe kappa (E43) < 0.3.
+    Prediction: no alpha meets it; large alpha either does nothing specific or breaks both answers.
+(b) Behavior against the state in models that answer by word order. GPT-2 large and Pythia-1.4b (trained), plus
+    the E43 random control, E43 part (a) only: whole and period probes fitted on both phrasings, role accuracy and
+    kappa on converse sentences of new nouns, next to their answer accuracy on the same items.
+    Prediction: role accuracy >= 0.8 while answers sit near 0.5, a strict inclusion by role assignment inside
+    language models. If role accuracy < 0.65, the E11 reading (0.93-0.95) does not replicate and the paper drops it.
