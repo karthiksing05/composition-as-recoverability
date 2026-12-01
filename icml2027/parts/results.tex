@@ -38,6 +38,13 @@ Only glyph networks let a glyph be new to the network itself, so only here can w
 
 Networks trained on 64 glyphs meet one new glyph in role~1 (Figure~\ref{fig:decomp}b). Fine-tuning lowers the glyph in role~2 from 0.75 to 0.62 and pairs of training glyphs from 0.98 to 0.90. Writing the glyph's vector into role~2 through $B_2$ takes no gradient step, keeps the old pairs at 0.98 and renders the glyph in a new role at 0.75, and replay reaches 0.77 at the cost of stored data. When networks trained on 16 glyphs receive 32 new glyphs in sequence, fine-tuning drops their old pairs to 0.18 \citep{mccloskey1989}, while written vectors keep them at 0.99 and render each new glyph in a new role at 0.71. A training objective that asks the state to give back many glyphs also helps the network's own decoder (Appendix~\ref{app:extra}).
 
+\subsection{Reader breadth and reader class}
+\label{app:breadth}
+
+We freeze the encoders of MLP, CNN and role--filler networks trained end to end on 8 glyphs ($m = 64$, 3 seeds each) and fit readers on the frozen state with matched training parts at three breadths: all 56 ordered pairs of the 8 training glyphs, all pairs of 64 other glyphs, and 4{,}000 pairs of 400 glyphs, each reader fitted on 80\% of its pairs. The readers are a linear probe, MLP probes with 16, 64 and 256 hidden units and a new decoder of the network's own architecture. Probes return both glyphs, which the fixed renderer draws, and the decoder draws the whole directly; scores are $R^2$ on wholes of new glyphs, averaged over input and output relations. A control task assigns each training glyph a random part vector, and selectivity is the real minus the control score on held-out pairs of the reader's own glyphs \citep{hewitt2019}.
+
+The registered rule held: at the narrowest breadth no nonlinear reader beats the linear probe by more than 0.2, and the best one averages 0.08 below it. Over the three architectures the linear probe reaches 0.43, 0.84 and 0.86 at the three breadths, MLP probes $-0.61$ to $-0.48$, 0.77--0.82 and 0.78--0.86, and the new decoder 0.36, 0.76 and 0.80, so breadth moves every reader by about 0.4 and class by at most 0.1 once the reader sees more than the training glyphs. On the 8 training glyphs the MLP probes, fitted on 45 wholes, fall below zero. The linear probe is the most selective reader at the two larger breadths (0.73 and 0.85), and the MLP probes are the more selective at the narrowest (0.29--0.32 against 0.20). These scores run through a fixed renderer and differ in protocol from the vocabulary probe of Section~\ref{sec:states}.
+
 \subsection{Recursive composers show the same gap at depth}
 \label{app:depth}
 
@@ -132,6 +139,13 @@ Table~\ref{tab:places} gives the scores on the two-photograph canvases of Sectio
 
 \textbf{Composable diffusion.} Swapping the two concepts of a composable-diffusion sum leaves every generated latent identical to the last bit, which the arithmetic of the sum guarantees. A place added to each prompt, as in ``a tiger on the left'' and ``a glass on the right'', gives accuracy 0.51, ``at the top'' and ``at the bottom'' give 0.53 for \textsc{above} nouns and 0.42 for \textsc{on} nouns, and guidance weights from 3 to 12 leave left/right at 0.36--0.48, from only 39--47 images per weight with both objects.
 
+\subsection{Occlusion: roles that position cannot carry}
+\label{app:occlusion}
+
+Two new photographs sit at independent random positions on one canvas with 20--40\% overlap of the smaller box (mean 0.29), and the figure is the one drawn in front, so absolute position, relative position and order carry no information about the role. A position-only MLP on both boxes' coordinates picks the figure on 0.47 of new canvases, and the figure lies left of the ground on 0.50. Box features in random slot order, the layer and code chosen on validation photographs, and linear and MLP probes follow Appendix~\ref{app:images}, over 3 seeds. A control redraws the same pairs with no overlap and an arbitrary role.
+
+The registered prediction held. Linear $\kappa$ is $-0.24$ (CLIP-B/32), $-0.16$ (CLIP-H/14), $-0.10$ (SigLIP), $-0.08$ (DINOv2-L) and $-0.72$ for random CLIP-B/32 weights, and the MLP probe gives $-0.26$ to $-0.10$ for the trained encoders. Linear role accuracy reaches 0.57--0.66 and the matcher 0.68--0.82 in the trained encoders, against 0.53 and 0.58 for random weights, and both fall to 0.48--0.50 without overlap. The covered photograph is partly hidden, so the matcher may read which photograph shows more of itself. Captions ``a photo of a $x$ in front of a $y$'' beat the swapped caption on 0.52 (CLIP-B/32), 0.50 (CLIP-H/14) and 0.57 (SigLIP) of canvases, and 0.50--0.53 under a version balanced for ``in front of'' and ``behind''.
+
 \subsection{Language models build the asked role where they answer by meaning}
 \label{app:behavior}
 
@@ -208,6 +222,13 @@ A model that answers role questions by meaning must, by H1, hold the role in the
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\subsection{The falsifier test in language models}
+\label{app:falsifier}
+
+For phi-4, Qwen3-8B and OLMo-2 7B (3 seeds) we keep the nouns, splits, prompt, relations and part vectors of the question-state experiments. The whole is the concatenation of the two noun-token states, the relation word's last token state and the period state, at a layer and code chosen on validation nouns (layers 5--12). A linear probe fitted on both phrasings of fitting nouns returns the figure and the ground. On converse sentences of new nouns it marks the figure, the noun whose code lies nearer its prediction, on 0.91, 0.88 and 0.86 of sentences, against 0.50 for random Pythia-1.4b weights, and it reaches $\kappa = 0.19$, 0.07 and 0.06 between the sum and the concatenation of the part vectors. The period state alone marks the figure on 0.83--0.94 at $\kappa \le 0.10$.
+
+Edits replace the figure $A$ with a new noun $C$ of equal token count (about 970 items per seed and phrasing; 35\% of pairs fail the token-count match), and both role questions are asked from the same edited cache. \emph{slot1} patches the first-mentioned noun's token states at every layer from the same sentence with $C$ in that slot; \emph{probe} adds the minimum-norm vector that moves the figure probe's readout from $A$ to $C$, at every sentence token at the selected layer; \emph{oracle} patches the noun chosen by meaning. The share of items whose figure answer becomes $C$ while the ground answer stays is, for canonical and converse sentences: slot1 0.60--1.00 and 0.01--0.18 (the ground becomes $C$ on 0.63--0.99), probe 0.00 in both, and oracle 0.97--1.00 and 0.99 in phi-4 and Qwen3-8B, 0.60 and 0.81 in OLMo-2 7B, whose unedited answers are right on 0.62 and 0.82. The registered refutation, an edit fixed in advance at 0.8 or more in both phrasings while $\kappa < 0.3$, did not occur. The probe edit has a norm of 2--14, and random vectors move answers only from a norm of about 100, so this edit leaves open whether a larger step along the probe's direction would edit one role.
 
 \subsection{Harnesses repair behavior where their code assigns the roles}
 \label{app:harness}

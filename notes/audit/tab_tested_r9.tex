@@ -1,0 +1,17 @@
+\begin{table}[t]
+  \caption{\textbf{Each system placed under roles by position and by meaning.} High: $\kappa \ge 0.70$ or transfer $\ge 0.80$; low: below 0.30. Position: canonical sentences, fixed places; meaning: converse sentences, moved photographs; generated: $2a - 1$ for placement accuracy $a$. $^\ast$phi-4, Qwen3-8B.}
+  \label{tab:tested}
+  \centering\footnotesize
+  \begin{tabularx}{\columnwidth}{@{}lYY@{}}
+    \toprule
+    System & Roles by position & Roles by meaning \\
+    \midrule
+    Sentence states & Partial ($\le 0.58$) & Low ($\kappa \le 0.19$) \\
+    Question states$^\ast$ & \multicolumn{2}{l}{Asked part only (unasked 0.44--0.61)} \\
+    Image quadrants & High (0.81--0.94) & Low ($\kappa < 0$ in front) \\
+    Denoiser states & Partial--high & Low ($\le 0.21$) \\
+    SD, PixArt images & Low ($\le 0.20$) & Low ($\le 0.20$) \\
+    Lumina images & Partial (0.38--0.48) & Low--partial \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
