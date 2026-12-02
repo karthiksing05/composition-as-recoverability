@@ -1,0 +1,28 @@
+E51 SCAN add-jump (test subset 2000 compositions; exact match). ID = held-out 1000 training commands (main run).
+type  seed     ID  ep   kappa    R2m  R2cat  R2sum  reach1  reach4  std_ID std_test
+base     0  0.988  28   0.863 -2.989  0.672 -26.022   0.000   0.000   0.994    0.001
+base     1  0.987  28   0.445  0.347  0.716  0.050   0.000   0.000   0.984    0.007
+base     2  0.982  32  -4.072 -1.926  0.695  0.178   0.000   0.000   0.985    0.000
+base     3  0.990  32  -2.015 -0.876  0.825  0.261   0.000   0.000   0.991    0.001
+base     4  0.988  28  -2.859 -2.092  0.730 -0.002   0.004   0.004   0.991    0.004
+tpr      0  0.984  28   0.982  0.199  0.672 -26.022   0.002   0.002   0.984    0.000
+tpr      1  0.983  28   0.668  0.495  0.716  0.050   0.007   0.007   0.981    0.000
+tpr      2  0.987  24   0.113  0.237  0.695  0.178   0.003   0.003   0.991    0.000
+tpr      3  0.987  28  -0.737 -0.155  0.825  0.261   0.001   0.001   0.988    0.000
+tpr      4  0.982  32   0.699  0.510  0.730 -0.002   0.004   0.004   0.981    0.001
+aux      0  0.993  32   0.999  0.652  0.672 -26.022   0.002   0.002   0.988    0.021
+aux      1  0.991  32   0.892  0.644  0.716  0.050   0.001   0.001   0.986    0.004
+aux      2  0.987  32   0.963  0.676  0.695  0.178   0.005   0.005   0.980    0.004
+aux      3  0.987  28   0.953  0.799  0.825  0.261   0.000   0.000   0.995    0.001
+aux      4  0.995  32   0.945  0.689  0.730 -0.002   0.006   0.006   0.986    0.002
+
+per type (mean +- sd over seeds)
+base  n=5 id_exact=0.987+-0.003 kappa=-1.528+-2.127 reach_k1=0.001+-0.002 reach_k4=0.001+-0.002 std_test=0.003+-0.003
+tpr   n=5 id_exact=0.985+-0.002 kappa=0.345+-0.682 reach_k1=0.003+-0.002 reach_k4=0.003+-0.002 std_test=0.000+-0.000
+aux   n=5 id_exact=0.991+-0.004 kappa=0.950+-0.039 reach_k1=0.003+-0.003 reach_k4=0.003+-0.003 std_test=0.006+-0.008
+Spearman rho(kappa, reach_k1) over models x seeds = 0.220 (p=0.43, n=15)
+Spearman rho(kappa, reach_k4) over models x seeds = 0.220 (p=0.43, n=15)
+highest-kappa type = aux; gain over base in reach_k1 = +0.002
+highest-kappa type = aux; gain over base in reach_k4 = +0.002
+matched ID: min ID over all runs = 0.982 (>=0.95: True)
+PREDICTION rho>=0.7 at k=1 and 4: False; gain>=0.3 at k=1 and 4: False
