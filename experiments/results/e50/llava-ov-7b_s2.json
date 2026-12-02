@@ -1,0 +1,174 @@
+{
+ "model": "llava-ov-7b",
+ "seed": 2,
+ "layer": "L6",
+ "code": "full",
+ "dim": 2304,
+ "r2": 0.19348692433350173,
+ "ref_concat": 0.9999775192777165,
+ "ref_sum": 0.43584361462576565,
+ "kappa": -0.42960844631699413,
+ "role_acc": 0.7765,
+ "matcher": 0.958,
+ "selection": [
+  {
+   "layer": "L6",
+   "code": "center",
+   "rec_val_mean": 0.10640491937196517
+  },
+  {
+   "layer": "L6",
+   "code": "full",
+   "rec_val_mean": 0.12389994321168163
+  },
+  {
+   "layer": "L13",
+   "code": "center",
+   "rec_val_mean": -0.27255638798460946
+  },
+  {
+   "layer": "L13",
+   "code": "full",
+   "rec_val_mean": -0.12576604877461472
+  },
+  {
+   "layer": "L19",
+   "code": "center",
+   "rec_val_mean": -0.06706027058194763
+  },
+  {
+   "layer": "L19",
+   "code": "full",
+   "rec_val_mean": 0.03806897686967592
+  },
+  {
+   "layer": "L26",
+   "code": "center",
+   "rec_val_mean": -0.27586512606697156
+  },
+  {
+   "layer": "L26",
+   "code": "full",
+   "rec_val_mean": -0.00874720531695583
+  }
+ ],
+ "floor_kappa_mean": -0.6547927213743786,
+ "floor_kappa_max": -0.6409286923535361,
+ "floor_kappa_all": [
+  -0.6493940692222662,
+  -0.6772624838539405,
+  -0.6409286923535361,
+  -0.6542012548908621,
+  -0.6521771065512879
+ ],
+ "floor_role_acc": 0.501,
+ "pos_acc": 0.4960000216960907,
+ "pos_val_acc": 0.5533333420753479,
+ "naming": {
+  "acc": 0.7777777777777778,
+  "per_shape": {
+   "triangle": 1.0,
+   "square": 1.0,
+   "pentagon": 1.0,
+   "hexagon": 1.0,
+   "octagon": 1.0,
+   "diamond": 1.0,
+   "circle": 1.0,
+   "ellipse": 0.0,
+   "semicircle": 0.3333333333333333,
+   "trapezoid": 1.0,
+   "crescent": 1.0,
+   "heart": 1.0,
+   "arrow": 1.0,
+   "cross": 1.0,
+   "star": 1.0,
+   "four-point star": 0.0,
+   "six-point star": 0.0,
+   "chevron": 0.3333333333333333,
+   "parallelogram": 0.0,
+   "letter T": 1.0,
+   "letter L": 1.0,
+   "letter H": 1.0,
+   "letter Z": 1.0,
+   "letter E": 1.0
+  },
+  "namable": [
+   "triangle",
+   "square",
+   "pentagon",
+   "hexagon",
+   "octagon",
+   "diamond",
+   "circle",
+   "trapezoid",
+   "crescent",
+   "heart",
+   "arrow",
+   "cross",
+   "star",
+   "letter T",
+   "letter L",
+   "letter H",
+   "letter Z",
+   "letter E"
+  ]
+ },
+ "behavior": {
+  "n_queries": 600,
+  "acc": 1.0,
+  "acc_red": 1.0,
+  "acc_blue": 1.0,
+  "acc_order_A": 1.0,
+  "acc_order_B": 1.0,
+  "frac_pred_A": 0.5,
+  "n_both_namable": 420,
+  "acc_both_namable": 1.0,
+  "mean_pA_margin": -0.15625
+ },
+ "meta": {
+  "pools": {
+   "fresh": [
+    8,
+    12,
+    0,
+    19,
+    10,
+    4,
+    5,
+    1
+   ],
+   "val": [
+    20,
+    21,
+    22,
+    11
+   ],
+   "fit": [
+    6,
+    17,
+    18,
+    23,
+    7,
+    16,
+    15,
+    14,
+    13,
+    9,
+    2,
+    3
+   ]
+  },
+  "n": [
+   3000,
+   600,
+   1000
+  ],
+  "sides": [
+   48,
+   64,
+   80,
+   96
+  ],
+  "frac_slot_swapped": 0.5063043478260869
+ }
+}

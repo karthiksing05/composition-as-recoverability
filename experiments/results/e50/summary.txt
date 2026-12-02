@@ -1,0 +1,16 @@
+E50 attribute binding at random positions; mean(sd) over seeds
+
+encoder               n         kappa  k_max    floor_mean floor_max      role_acc       pos_ctl pos_max       VLM_acc name_acc VLM_namable  layers/codes
+clip-h14-img          3 -0.523(0.044) -0.473 -0.736(0.040)    -0.682  0.751(0.047)  0.493(0.003)   0.496             -        -           -  L16/center,L24/full,L16/full
+dinov2-l              3 -0.353(0.084) -0.268 -0.547(0.098)    -0.461  0.754(0.063)  0.493(0.003)   0.496             -        -           -  L12/center,L6/full,L12/center
+llava-ov-7b           3 -0.294(0.119) -0.210 -0.536(0.103)    -0.463  0.800(0.025)  0.493(0.003)   0.496  0.994(0.008) 0.806(0.028) 0.998(0.004)  L6/full,L6/full,L6/full
+qwen25vl-7b           3 -0.469(0.189) -0.251 -0.597(0.164)    -0.395  0.674(0.056)  0.493(0.003)   0.496  0.997(0.003) 0.944(0.000) 0.999(0.002)  L16/center,L16/full,L24/full
+rand-clip-b32-img     3 -0.965(0.092) -0.878 -0.982(0.071)    -0.912  0.525(0.016)  0.493(0.003)   0.496             -        -           -  L9/full,L6/center,L12/full
+siglip2-so400m        3 -0.365(0.212) -0.146 -0.525(0.113)    -0.427  0.737(0.121)  0.493(0.003)   0.496             -        -           -  L6/full,L13/full,L13/full
+
+llava-ov-7b: forced-choice acc 0.994(0.008) (red 0.991(0.013), blue 0.998(0.004)); fraction answering A 0.503(0.004); naming alone (24-way) 0.806(0.028); namable shapes per seed: [18, 21, 18]
+  naming per shape (mean over seeds): triangle 1.00, square 1.00, pentagon 1.00, hexagon 1.00, octagon 1.00, diamond 1.00, circle 1.00, ellipse 0.00, semicircle 0.44, trapezoid 0.89, crescent 1.00, heart 1.00, arrow 1.00, cross 1.00, star 1.00, four-point star 0.33, six-point star 0.00, chevron 0.56, parallelogram 0.11, letter T 1.00, letter L 1.00, letter H 1.00, letter Z 1.00, letter E 1.00
+qwen25vl-7b: forced-choice acc 0.997(0.003) (red 0.996(0.008), blue 0.998(0.004)); fraction answering A 0.501(0.002); naming alone (24-way) 0.944(0.000); namable shapes per seed: [23, 23, 23]
+  naming per shape (mean over seeds): triangle 1.00, square 1.00, pentagon 1.00, hexagon 1.00, octagon 1.00, diamond 1.00, circle 1.00, ellipse 1.00, semicircle 1.00, trapezoid 1.00, crescent 1.00, heart 1.00, arrow 1.00, cross 1.00, star 1.00, four-point star 0.89, six-point star 0.78, chevron 0.00, parallelogram 1.00, letter T 1.00, letter L 1.00, letter H 1.00, letter Z 1.00, letter E 1.00
+
+registered prediction (kappa = mean over seeds): {"kappa_mean_by_encoder": {"clip-h14-img": -0.5227121804304943, "dinov2-l": -0.3534766417279762, "llava-ov-7b": -0.29391703254686635, "qwen25vl-7b": -0.46914724943130165, "rand-clip-b32-img": -0.9646660241632642, "siglip2-so400m": -0.3652283511614305}, "trained_encoders_linear_kappa_below_0p3": ["clip-h14-img", "dinov2-l", "llava-ov-7b", "qwen25vl-7b", "siglip2-so400m"], "trained_encoders_linear_kappa_at_least_0p3": [], "trained_encoders_linear_kappa_at_least_0p7": [], "vlm_acc_mean": {"qwen25vl-7b": 0.9966666666666667, "llava-ov-7b": 0.9944444444444445}, "vlm_acc_at_least_0p9": {"qwen25vl-7b": true, "llava-ov-7b": true}, "vlm_acc_near_0p5_within_0p1": {"qwen25vl-7b": false, "llava-ov-7b": false}, "position_control_max_over_runs": 0.4960000216960907, "position_control_all_below_0p55": true, "behavior_beyond_probe_holds": true, "weak_form_reading_holds": false}

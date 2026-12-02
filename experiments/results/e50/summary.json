@@ -1,0 +1,2949 @@
+{
+ "per_seed": [
+  {
+   "model": "clip-h14-img",
+   "seed": 0,
+   "layer": "L16",
+   "code": "center",
+   "dim": 2560,
+   "r2": 0.14807643853943148,
+   "ref_concat": 0.9999985753924241,
+   "ref_sum": 0.44626067074989656,
+   "kappa": -0.5384934455642182,
+   "role_acc": 0.764,
+   "matcher": 0.961,
+   "selection": [
+    {
+     "layer": "L8",
+     "code": "center",
+     "rec_val_mean": -0.12221253316987535
+    },
+    {
+     "layer": "L8",
+     "code": "full",
+     "rec_val_mean": -0.08481753578670925
+    },
+    {
+     "layer": "L16",
+     "code": "center",
+     "rec_val_mean": 0.2546251825088161
+    },
+    {
+     "layer": "L16",
+     "code": "full",
+     "rec_val_mean": 0.2092887937572352
+    },
+    {
+     "layer": "L24",
+     "code": "center",
+     "rec_val_mean": 0.06290059776373613
+    },
+    {
+     "layer": "L24",
+     "code": "full",
+     "rec_val_mean": 0.15807185604095986
+    },
+    {
+     "layer": "L32",
+     "code": "center",
+     "rec_val_mean": 0.03724507462209464
+    },
+    {
+     "layer": "L32",
+     "code": "full",
+     "rec_val_mean": 0.15869313636126908
+    }
+   ],
+   "floor_kappa_mean": -0.7541261884538883,
+   "floor_kappa_max": -0.7377805046707342,
+   "floor_kappa_all": [
+    -0.7531055803159451,
+    -0.7610657670233287,
+    -0.7598667645224053,
+    -0.7588123257370288,
+    -0.7377805046707342
+   ],
+   "floor_role_acc": 0.5009,
+   "pos_acc": 0.49000000953674316,
+   "pos_val_acc": 0.5400000214576721,
+   "meta": {
+    "pools": {
+     "fresh": [
+      15,
+      16,
+      9,
+      21,
+      7,
+      2,
+      17,
+      11
+     ],
+     "val": [
+      19,
+      23,
+      3,
+      6
+     ],
+     "fit": [
+      20,
+      5,
+      13,
+      8,
+      10,
+      12,
+      4,
+      0,
+      14,
+      1,
+      22,
+      18
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.49956521739130433
+   }
+  },
+  {
+   "model": "clip-h14-img",
+   "seed": 1,
+   "layer": "L24",
+   "code": "full",
+   "dim": 2560,
+   "r2": 0.16418814714213242,
+   "ref_concat": 0.999998132128793,
+   "ref_sum": 0.46295386580746606,
+   "kappa": -0.5563148838955758,
+   "role_acc": 0.6985,
+   "matcher": 0.93,
+   "selection": [
+    {
+     "layer": "L8",
+     "code": "center",
+     "rec_val_mean": -0.003707568116307014
+    },
+    {
+     "layer": "L8",
+     "code": "full",
+     "rec_val_mean": -0.1796238910337642
+    },
+    {
+     "layer": "L16",
+     "code": "center",
+     "rec_val_mean": 0.1485086291279497
+    },
+    {
+     "layer": "L16",
+     "code": "full",
+     "rec_val_mean": 0.17773703403326857
+    },
+    {
+     "layer": "L24",
+     "code": "center",
+     "rec_val_mean": 0.147384446072228
+    },
+    {
+     "layer": "L24",
+     "code": "full",
+     "rec_val_mean": 0.1798029701758313
+    },
+    {
+     "layer": "L32",
+     "code": "center",
+     "rec_val_mean": 0.09173733239195248
+    },
+    {
+     "layer": "L32",
+     "code": "full",
+     "rec_val_mean": 0.1560906792413494
+    }
+   ],
+   "floor_kappa_mean": -0.7639752272266342,
+   "floor_kappa_max": -0.7577066719997034,
+   "floor_kappa_all": [
+    -0.7674018392162775,
+    -0.7691665859106971,
+    -0.7664466164921981,
+    -0.7591544225142953,
+    -0.7577066719997034
+   ],
+   "floor_role_acc": 0.49959999999999993,
+   "pos_acc": 0.492000013589859,
+   "pos_val_acc": 0.5300000309944153,
+   "meta": {
+    "pools": {
+     "fresh": [
+      5,
+      18,
+      2,
+      15,
+      12,
+      20,
+      17,
+      6
+     ],
+     "val": [
+      11,
+      8,
+      3,
+      21
+     ],
+     "fit": [
+      16,
+      19,
+      0,
+      7,
+      10,
+      9,
+      22,
+      1,
+      23,
+      4,
+      14,
+      13
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.48978260869565216
+   }
+  },
+  {
+   "model": "clip-h14-img",
+   "seed": 2,
+   "layer": "L16",
+   "code": "full",
+   "dim": 2560,
+   "r2": 0.1776435318830213,
+   "ref_concat": 0.9999814061770809,
+   "ref_sum": 0.44183158749431567,
+   "kappa": -0.4733282118316885,
+   "role_acc": 0.7895000000000001,
+   "matcher": 0.969,
+   "selection": [
+    {
+     "layer": "L8",
+     "code": "center",
+     "rec_val_mean": -0.00935585138844508
+    },
+    {
+     "layer": "L8",
+     "code": "full",
+     "rec_val_mean": -0.03455614584332978
+    },
+    {
+     "layer": "L16",
+     "code": "center",
+     "rec_val_mean": 0.11825857120018896
+    },
+    {
+     "layer": "L16",
+     "code": "full",
+     "rec_val_mean": 0.14536663733135458
+    },
+    {
+     "layer": "L24",
+     "code": "center",
+     "rec_val_mean": 0.10587599205779596
+    },
+    {
+     "layer": "L24",
+     "code": "full",
+     "rec_val_mean": 0.07343754603766922
+    },
+    {
+     "layer": "L32",
+     "code": "center",
+     "rec_val_mean": 0.02888494917668777
+    },
+    {
+     "layer": "L32",
+     "code": "full",
+     "rec_val_mean": -0.01416469877356863
+    }
+   ],
+   "floor_kappa_mean": -0.6910474760545593,
+   "floor_kappa_max": -0.6815189670741173,
+   "floor_kappa_all": [
+    -0.694255052376945,
+    -0.6986144626232345,
+    -0.6815189670741173,
+    -0.6887708418508921,
+    -0.6920780563476079
+   ],
+   "floor_role_acc": 0.49660000000000004,
+   "pos_acc": 0.4960000216960907,
+   "pos_val_acc": 0.5533333420753479,
+   "meta": {
+    "pools": {
+     "fresh": [
+      8,
+      12,
+      0,
+      19,
+      10,
+      4,
+      5,
+      1
+     ],
+     "val": [
+      20,
+      21,
+      22,
+      11
+     ],
+     "fit": [
+      6,
+      17,
+      18,
+      23,
+      7,
+      16,
+      15,
+      14,
+      13,
+      9,
+      2,
+      3
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.5063043478260869
+   }
+  },
+  {
+   "model": "dinov2-l",
+   "seed": 0,
+   "layer": "L12",
+   "code": "center",
+   "dim": 2048,
+   "r2": 0.28812209578181097,
+   "ref_concat": 0.9999992529706268,
+   "ref_sum": 0.4387564026520491,
+   "kappa": -0.26839416624146534,
+   "role_acc": 0.8225,
+   "matcher": 0.978,
+   "selection": [
+    {
+     "layer": "L6",
+     "code": "center",
+     "rec_val_mean": 0.18228268606250025
+    },
+    {
+     "layer": "L6",
+     "code": "full",
+     "rec_val_mean": 0.25787357049403786
+    },
+    {
+     "layer": "L12",
+     "code": "center",
+     "rec_val_mean": 0.3233482127175578
+    },
+    {
+     "layer": "L12",
+     "code": "full",
+     "rec_val_mean": 0.273308200869098
+    },
+    {
+     "layer": "L18",
+     "code": "center",
+     "rec_val_mean": 0.28842074275371526
+    },
+    {
+     "layer": "L18",
+     "code": "full",
+     "rec_val_mean": 0.25128698990744
+    },
+    {
+     "layer": "L24",
+     "code": "center",
+     "rec_val_mean": 0.24850300426472577
+    },
+    {
+     "layer": "L24",
+     "code": "full",
+     "rec_val_mean": 0.1971693458189857
+    }
+   ],
+   "floor_kappa_mean": -0.4738039544989528,
+   "floor_kappa_max": -0.4605794743199116,
+   "floor_kappa_all": [
+    -0.47635626827411093,
+    -0.49051386230255084,
+    -0.4615272944520303,
+    -0.48004287314616045,
+    -0.4605794743199116
+   ],
+   "floor_role_acc": 0.495,
+   "pos_acc": 0.49000000953674316,
+   "pos_val_acc": 0.5400000214576721,
+   "meta": {
+    "pools": {
+     "fresh": [
+      15,
+      16,
+      9,
+      21,
+      7,
+      2,
+      17,
+      11
+     ],
+     "val": [
+      19,
+      23,
+      3,
+      6
+     ],
+     "fit": [
+      20,
+      5,
+      13,
+      8,
+      10,
+      12,
+      4,
+      0,
+      14,
+      1,
+      22,
+      18
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.49956521739130433
+   }
+  },
+  {
+   "model": "dinov2-l",
+   "seed": 1,
+   "layer": "L6",
+   "code": "full",
+   "dim": 2048,
+   "r2": 0.220161339548212,
+   "ref_concat": 0.9999819671460972,
+   "ref_sum": 0.45738598480935483,
+   "kappa": -0.4372030995134019,
+   "role_acc": 0.7005,
+   "matcher": 0.954,
+   "selection": [
+    {
+     "layer": "L6",
+     "code": "center",
+     "rec_val_mean": 0.1107905368970386
+    },
+    {
+     "layer": "L6",
+     "code": "full",
+     "rec_val_mean": 0.22136103608264968
+    },
+    {
+     "layer": "L12",
+     "code": "center",
+     "rec_val_mean": 0.1927080113710375
+    },
+    {
+     "layer": "L12",
+     "code": "full",
+     "rec_val_mean": 0.18384655768319375
+    },
+    {
+     "layer": "L18",
+     "code": "center",
+     "rec_val_mean": 0.14363517581269442
+    },
+    {
+     "layer": "L18",
+     "code": "full",
+     "rec_val_mean": 0.08363444863653591
+    },
+    {
+     "layer": "L24",
+     "code": "center",
+     "rec_val_mean": -0.0784125767760574
+    },
+    {
+     "layer": "L24",
+     "code": "full",
+     "rec_val_mean": -0.06304634219719296
+    }
+   ],
+   "floor_kappa_mean": -0.658420087733809,
+   "floor_kappa_max": -0.6539655391143406,
+   "floor_kappa_all": [
+    -0.6636731546457272,
+    -0.6539655391143406,
+    -0.6615686459725652,
+    -0.6582904158046059,
+    -0.6546026831318064
+   ],
+   "floor_role_acc": 0.5012000000000001,
+   "pos_acc": 0.492000013589859,
+   "pos_val_acc": 0.5300000309944153,
+   "meta": {
+    "pools": {
+     "fresh": [
+      5,
+      18,
+      2,
+      15,
+      12,
+      20,
+      17,
+      6
+     ],
+     "val": [
+      11,
+      8,
+      3,
+      21
+     ],
+     "fit": [
+      16,
+      19,
+      0,
+      7,
+      10,
+      9,
+      22,
+      1,
+      23,
+      4,
+      14,
+      13
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.48978260869565216
+   }
+  },
+  {
+   "model": "dinov2-l",
+   "seed": 2,
+   "layer": "L12",
+   "code": "center",
+   "dim": 2048,
+   "r2": 0.2301777470299386,
+   "ref_concat": 0.9999985450718193,
+   "ref_sum": 0.4317949424466138,
+   "kappa": -0.3548326594290613,
+   "role_acc": 0.7375,
+   "matcher": 0.947,
+   "selection": [
+    {
+     "layer": "L6",
+     "code": "center",
+     "rec_val_mean": 0.11032764539334428
+    },
+    {
+     "layer": "L6",
+     "code": "full",
+     "rec_val_mean": 0.14782996597792392
+    },
+    {
+     "layer": "L12",
+     "code": "center",
+     "rec_val_mean": 0.18495674907160337
+    },
+    {
+     "layer": "L12",
+     "code": "full",
+     "rec_val_mean": 0.15774373361446614
+    },
+    {
+     "layer": "L18",
+     "code": "center",
+     "rec_val_mean": 0.045468906524172015
+    },
+    {
+     "layer": "L18",
+     "code": "full",
+     "rec_val_mean": 0.04520373275752698
+    },
+    {
+     "layer": "L24",
+     "code": "center",
+     "rec_val_mean": -0.3055324215874824
+    },
+    {
+     "layer": "L24",
+     "code": "full",
+     "rec_val_mean": -0.2860392212472702
+    }
+   ],
+   "floor_kappa_mean": -0.5093259106500767,
+   "floor_kappa_max": -0.49929571540914547,
+   "floor_kappa_all": [
+    -0.5092670683720825,
+    -0.5189432388072476,
+    -0.49929571540914547,
+    -0.5116406268189941,
+    -0.5074829038429141
+   ],
+   "floor_role_acc": 0.4968,
+   "pos_acc": 0.4960000216960907,
+   "pos_val_acc": 0.5533333420753479,
+   "meta": {
+    "pools": {
+     "fresh": [
+      8,
+      12,
+      0,
+      19,
+      10,
+      4,
+      5,
+      1
+     ],
+     "val": [
+      20,
+      21,
+      22,
+      11
+     ],
+     "fit": [
+      6,
+      17,
+      18,
+      23,
+      7,
+      16,
+      15,
+      14,
+      13,
+      9,
+      2,
+      3
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.5063043478260869
+   }
+  },
+  {
+   "model": "llava-ov-7b",
+   "seed": 0,
+   "layer": "L6",
+   "code": "full",
+   "dim": 2304,
+   "r2": 0.31864931906803123,
+   "ref_concat": 0.999987898560835,
+   "ref_sum": 0.43710145861217226,
+   "kappa": -0.21043701026968115,
+   "role_acc": 0.827,
+   "matcher": 0.983,
+   "selection": [
+    {
+     "layer": "L6",
+     "code": "center",
+     "rec_val_mean": 0.29855612034434326
+    },
+    {
+     "layer": "L6",
+     "code": "full",
+     "rec_val_mean": 0.3074409190181789
+    },
+    {
+     "layer": "L13",
+     "code": "center",
+     "rec_val_mean": 0.1816794181792331
+    },
+    {
+     "layer": "L13",
+     "code": "full",
+     "rec_val_mean": 0.20096079421222057
+    },
+    {
+     "layer": "L19",
+     "code": "center",
+     "rec_val_mean": 0.05780011623605108
+    },
+    {
+     "layer": "L19",
+     "code": "full",
+     "rec_val_mean": 0.0032452701615998114
+    },
+    {
+     "layer": "L26",
+     "code": "center",
+     "rec_val_mean": 0.05348327143868342
+    },
+    {
+     "layer": "L26",
+     "code": "full",
+     "rec_val_mean": -0.13140169803822965
+    }
+   ],
+   "floor_kappa_mean": -0.48277233159809707,
+   "floor_kappa_max": -0.4670317673086568,
+   "floor_kappa_all": [
+    -0.48787236583012267,
+    -0.493275341173385,
+    -0.4825072968969585,
+    -0.4831748867813624,
+    -0.4670317673086568
+   ],
+   "floor_role_acc": 0.49750000000000005,
+   "pos_acc": 0.49000000953674316,
+   "pos_val_acc": 0.5400000214576721,
+   "naming": {
+    "acc": 0.8055555555555556,
+    "per_shape": {
+     "triangle": 1.0,
+     "square": 1.0,
+     "pentagon": 1.0,
+     "hexagon": 1.0,
+     "octagon": 1.0,
+     "diamond": 1.0,
+     "circle": 1.0,
+     "ellipse": 0.0,
+     "semicircle": 0.3333333333333333,
+     "trapezoid": 1.0,
+     "crescent": 1.0,
+     "heart": 1.0,
+     "arrow": 1.0,
+     "cross": 1.0,
+     "star": 1.0,
+     "four-point star": 0.3333333333333333,
+     "six-point star": 0.0,
+     "chevron": 0.3333333333333333,
+     "parallelogram": 0.3333333333333333,
+     "letter T": 1.0,
+     "letter L": 1.0,
+     "letter H": 1.0,
+     "letter Z": 1.0,
+     "letter E": 1.0
+    },
+    "namable": [
+     "triangle",
+     "square",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "diamond",
+     "circle",
+     "trapezoid",
+     "crescent",
+     "heart",
+     "arrow",
+     "cross",
+     "star",
+     "letter T",
+     "letter L",
+     "letter H",
+     "letter Z",
+     "letter E"
+    ]
+   },
+   "behavior": {
+    "n_queries": 600,
+    "acc": 0.9983333333333333,
+    "acc_red": 0.9966666666666667,
+    "acc_blue": 1.0,
+    "acc_order_A": 1.0,
+    "acc_order_B": 0.9966666666666667,
+    "frac_pred_A": 0.5016666666666667,
+    "n_both_namable": 132,
+    "acc_both_namable": 1.0,
+    "mean_pA_margin": -0.15812499821186066
+   },
+   "meta": {
+    "pools": {
+     "fresh": [
+      15,
+      16,
+      9,
+      21,
+      7,
+      2,
+      17,
+      11
+     ],
+     "val": [
+      19,
+      23,
+      3,
+      6
+     ],
+     "fit": [
+      20,
+      5,
+      13,
+      8,
+      10,
+      12,
+      4,
+      0,
+      14,
+      1,
+      22,
+      18
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.49956521739130433
+   }
+  },
+  {
+   "model": "llava-ov-7b",
+   "seed": 1,
+   "layer": "L6",
+   "code": "full",
+   "dim": 2304,
+   "r2": 0.30419308730645267,
+   "ref_concat": 0.9999845934003915,
+   "ref_sum": 0.43963318394446665,
+   "kappa": -0.24170564105392373,
+   "role_acc": 0.798,
+   "matcher": 0.93,
+   "selection": [
+    {
+     "layer": "L6",
+     "code": "center",
+     "rec_val_mean": 0.18876050935983124
+    },
+    {
+     "layer": "L6",
+     "code": "full",
+     "rec_val_mean": 0.2797613693963009
+    },
+    {
+     "layer": "L13",
+     "code": "center",
+     "rec_val_mean": -0.08668113538690903
+    },
+    {
+     "layer": "L13",
+     "code": "full",
+     "rec_val_mean": 0.1677124957774515
+    },
+    {
+     "layer": "L19",
+     "code": "center",
+     "rec_val_mean": 0.09061097467739981
+    },
+    {
+     "layer": "L19",
+     "code": "full",
+     "rec_val_mean": 0.13258984259162349
+    },
+    {
+     "layer": "L26",
+     "code": "center",
+     "rec_val_mean": -0.19625269930817912
+    },
+    {
+     "layer": "L26",
+     "code": "full",
+     "rec_val_mean": 0.10180991557739894
+    }
+   ],
+   "floor_kappa_mean": -0.46979096085283967,
+   "floor_kappa_max": -0.46278009339194925,
+   "floor_kappa_all": [
+    -0.4766318476927381,
+    -0.46950473309303276,
+    -0.46278009339194925,
+    -0.47389040826840634,
+    -0.46614772181807207
+   ],
+   "floor_role_acc": 0.4972,
+   "pos_acc": 0.492000013589859,
+   "pos_val_acc": 0.5300000309944153,
+   "naming": {
+    "acc": 0.8333333333333334,
+    "per_shape": {
+     "triangle": 1.0,
+     "square": 1.0,
+     "pentagon": 1.0,
+     "hexagon": 1.0,
+     "octagon": 1.0,
+     "diamond": 1.0,
+     "circle": 1.0,
+     "ellipse": 0.0,
+     "semicircle": 0.6666666666666666,
+     "trapezoid": 0.6666666666666666,
+     "crescent": 1.0,
+     "heart": 1.0,
+     "arrow": 1.0,
+     "cross": 1.0,
+     "star": 1.0,
+     "four-point star": 0.6666666666666666,
+     "six-point star": 0.0,
+     "chevron": 1.0,
+     "parallelogram": 0.0,
+     "letter T": 1.0,
+     "letter L": 1.0,
+     "letter H": 1.0,
+     "letter Z": 1.0,
+     "letter E": 1.0
+    },
+    "namable": [
+     "triangle",
+     "square",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "diamond",
+     "circle",
+     "semicircle",
+     "trapezoid",
+     "crescent",
+     "heart",
+     "arrow",
+     "cross",
+     "star",
+     "four-point star",
+     "chevron",
+     "letter T",
+     "letter L",
+     "letter H",
+     "letter Z",
+     "letter E"
+    ]
+   },
+   "behavior": {
+    "n_queries": 600,
+    "acc": 0.985,
+    "acc_red": 0.9766666666666667,
+    "acc_blue": 0.9933333333333333,
+    "acc_order_A": 0.9933333333333333,
+    "acc_order_B": 0.9766666666666667,
+    "frac_pred_A": 0.5083333333333333,
+    "n_both_namable": 456,
+    "acc_both_namable": 0.993421052631579,
+    "mean_pA_margin": -0.2018750011920929
+   },
+   "meta": {
+    "pools": {
+     "fresh": [
+      5,
+      18,
+      2,
+      15,
+      12,
+      20,
+      17,
+      6
+     ],
+     "val": [
+      11,
+      8,
+      3,
+      21
+     ],
+     "fit": [
+      16,
+      19,
+      0,
+      7,
+      10,
+      9,
+      22,
+      1,
+      23,
+      4,
+      14,
+      13
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.48978260869565216
+   }
+  },
+  {
+   "model": "llava-ov-7b",
+   "seed": 2,
+   "layer": "L6",
+   "code": "full",
+   "dim": 2304,
+   "r2": 0.19348692433350173,
+   "ref_concat": 0.9999775192777165,
+   "ref_sum": 0.43584361462576565,
+   "kappa": -0.42960844631699413,
+   "role_acc": 0.7765,
+   "matcher": 0.958,
+   "selection": [
+    {
+     "layer": "L6",
+     "code": "center",
+     "rec_val_mean": 0.10640491937196517
+    },
+    {
+     "layer": "L6",
+     "code": "full",
+     "rec_val_mean": 0.12389994321168163
+    },
+    {
+     "layer": "L13",
+     "code": "center",
+     "rec_val_mean": -0.27255638798460946
+    },
+    {
+     "layer": "L13",
+     "code": "full",
+     "rec_val_mean": -0.12576604877461472
+    },
+    {
+     "layer": "L19",
+     "code": "center",
+     "rec_val_mean": -0.06706027058194763
+    },
+    {
+     "layer": "L19",
+     "code": "full",
+     "rec_val_mean": 0.03806897686967592
+    },
+    {
+     "layer": "L26",
+     "code": "center",
+     "rec_val_mean": -0.27586512606697156
+    },
+    {
+     "layer": "L26",
+     "code": "full",
+     "rec_val_mean": -0.00874720531695583
+    }
+   ],
+   "floor_kappa_mean": -0.6547927213743786,
+   "floor_kappa_max": -0.6409286923535361,
+   "floor_kappa_all": [
+    -0.6493940692222662,
+    -0.6772624838539405,
+    -0.6409286923535361,
+    -0.6542012548908621,
+    -0.6521771065512879
+   ],
+   "floor_role_acc": 0.501,
+   "pos_acc": 0.4960000216960907,
+   "pos_val_acc": 0.5533333420753479,
+   "naming": {
+    "acc": 0.7777777777777778,
+    "per_shape": {
+     "triangle": 1.0,
+     "square": 1.0,
+     "pentagon": 1.0,
+     "hexagon": 1.0,
+     "octagon": 1.0,
+     "diamond": 1.0,
+     "circle": 1.0,
+     "ellipse": 0.0,
+     "semicircle": 0.3333333333333333,
+     "trapezoid": 1.0,
+     "crescent": 1.0,
+     "heart": 1.0,
+     "arrow": 1.0,
+     "cross": 1.0,
+     "star": 1.0,
+     "four-point star": 0.0,
+     "six-point star": 0.0,
+     "chevron": 0.3333333333333333,
+     "parallelogram": 0.0,
+     "letter T": 1.0,
+     "letter L": 1.0,
+     "letter H": 1.0,
+     "letter Z": 1.0,
+     "letter E": 1.0
+    },
+    "namable": [
+     "triangle",
+     "square",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "diamond",
+     "circle",
+     "trapezoid",
+     "crescent",
+     "heart",
+     "arrow",
+     "cross",
+     "star",
+     "letter T",
+     "letter L",
+     "letter H",
+     "letter Z",
+     "letter E"
+    ]
+   },
+   "behavior": {
+    "n_queries": 600,
+    "acc": 1.0,
+    "acc_red": 1.0,
+    "acc_blue": 1.0,
+    "acc_order_A": 1.0,
+    "acc_order_B": 1.0,
+    "frac_pred_A": 0.5,
+    "n_both_namable": 420,
+    "acc_both_namable": 1.0,
+    "mean_pA_margin": -0.15625
+   },
+   "meta": {
+    "pools": {
+     "fresh": [
+      8,
+      12,
+      0,
+      19,
+      10,
+      4,
+      5,
+      1
+     ],
+     "val": [
+      20,
+      21,
+      22,
+      11
+     ],
+     "fit": [
+      6,
+      17,
+      18,
+      23,
+      7,
+      16,
+      15,
+      14,
+      13,
+      9,
+      2,
+      3
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.5063043478260869
+   }
+  },
+  {
+   "model": "qwen25vl-7b",
+   "seed": 0,
+   "layer": "L16",
+   "code": "center",
+   "dim": 2560,
+   "r2": 0.29304316166630473,
+   "ref_concat": 0.9999992290891965,
+   "ref_sum": 0.43490471042485584,
+   "kappa": -0.251040390718805,
+   "role_acc": 0.737,
+   "matcher": 0.946,
+   "selection": [
+    {
+     "layer": "L8",
+     "code": "center",
+     "rec_val_mean": 0.0988915955105159
+    },
+    {
+     "layer": "L8",
+     "code": "full",
+     "rec_val_mean": 0.01819305935358173
+    },
+    {
+     "layer": "L16",
+     "code": "center",
+     "rec_val_mean": 0.1703596508237158
+    },
+    {
+     "layer": "L16",
+     "code": "full",
+     "rec_val_mean": 0.13791364488690888
+    },
+    {
+     "layer": "L24",
+     "code": "center",
+     "rec_val_mean": 0.11760556673887923
+    },
+    {
+     "layer": "L24",
+     "code": "full",
+     "rec_val_mean": 0.01791850158429653
+    },
+    {
+     "layer": "L32",
+     "code": "center",
+     "rec_val_mean": -0.09621803935449191
+    },
+    {
+     "layer": "L32",
+     "code": "full",
+     "rec_val_mean": -0.1572477013473762
+    }
+   ],
+   "floor_kappa_mean": -0.40737696699629317,
+   "floor_kappa_max": -0.3951503896884431,
+   "floor_kappa_all": [
+    -0.4088189228692211,
+    -0.4208678663852274,
+    -0.3951503896884431,
+    -0.41602639329757163,
+    -0.3960212627410029
+   ],
+   "floor_role_acc": 0.5050000000000001,
+   "pos_acc": 0.49000000953674316,
+   "pos_val_acc": 0.5400000214576721,
+   "naming": {
+    "acc": 0.9444444444444444,
+    "per_shape": {
+     "triangle": 1.0,
+     "square": 1.0,
+     "pentagon": 1.0,
+     "hexagon": 1.0,
+     "octagon": 1.0,
+     "diamond": 1.0,
+     "circle": 1.0,
+     "ellipse": 1.0,
+     "semicircle": 1.0,
+     "trapezoid": 1.0,
+     "crescent": 1.0,
+     "heart": 1.0,
+     "arrow": 1.0,
+     "cross": 1.0,
+     "star": 1.0,
+     "four-point star": 0.6666666666666666,
+     "six-point star": 1.0,
+     "chevron": 0.0,
+     "parallelogram": 1.0,
+     "letter T": 1.0,
+     "letter L": 1.0,
+     "letter H": 1.0,
+     "letter Z": 1.0,
+     "letter E": 1.0
+    },
+    "namable": [
+     "triangle",
+     "square",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "diamond",
+     "circle",
+     "ellipse",
+     "semicircle",
+     "trapezoid",
+     "crescent",
+     "heart",
+     "arrow",
+     "cross",
+     "star",
+     "four-point star",
+     "six-point star",
+     "parallelogram",
+     "letter T",
+     "letter L",
+     "letter H",
+     "letter Z",
+     "letter E"
+    ]
+   },
+   "behavior": {
+    "n_queries": 600,
+    "acc": 0.9966666666666667,
+    "acc_red": 1.0,
+    "acc_blue": 0.9933333333333333,
+    "acc_order_A": 1.0,
+    "acc_order_B": 0.9933333333333333,
+    "frac_pred_A": 0.5033333333333333,
+    "n_both_namable": 464,
+    "acc_both_namable": 0.9956896551724138,
+    "mean_pA_margin": -0.19750000536441803
+   },
+   "meta": {
+    "pools": {
+     "fresh": [
+      15,
+      16,
+      9,
+      21,
+      7,
+      2,
+      17,
+      11
+     ],
+     "val": [
+      19,
+      23,
+      3,
+      6
+     ],
+     "fit": [
+      20,
+      5,
+      13,
+      8,
+      10,
+      12,
+      4,
+      0,
+      14,
+      1,
+      22,
+      18
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.49956521739130433
+   }
+  },
+  {
+   "model": "qwen25vl-7b",
+   "seed": 1,
+   "layer": "L16",
+   "code": "full",
+   "dim": 2560,
+   "r2": 0.08752831771911257,
+   "ref_concat": 0.9999956230796206,
+   "ref_sum": 0.4248108620513527,
+   "kappa": -0.5863899170925082,
+   "role_acc": 0.6285000000000001,
+   "matcher": 0.885,
+   "selection": [
+    {
+     "layer": "L8",
+     "code": "center",
+     "rec_val_mean": 0.16398857316380555
+    },
+    {
+     "layer": "L8",
+     "code": "full",
+     "rec_val_mean": 0.2028473799312534
+    },
+    {
+     "layer": "L16",
+     "code": "center",
+     "rec_val_mean": 0.18691688945606938
+    },
+    {
+     "layer": "L16",
+     "code": "full",
+     "rec_val_mean": 0.22723715878563194
+    },
+    {
+     "layer": "L24",
+     "code": "center",
+     "rec_val_mean": -0.01857079151554819
+    },
+    {
+     "layer": "L24",
+     "code": "full",
+     "rec_val_mean": 0.19091090337539007
+    },
+    {
+     "layer": "L32",
+     "code": "center",
+     "rec_val_mean": 0.043406226772447654
+    },
+    {
+     "layer": "L32",
+     "code": "full",
+     "rec_val_mean": 0.07699292768490118
+    }
+   ],
+   "floor_kappa_mean": -0.6858696775700915,
+   "floor_kappa_max": -0.6809829642390783,
+   "floor_kappa_all": [
+    -0.6809829642390783,
+    -0.6870013243712929,
+    -0.6833528022840921,
+    -0.6916505351214913,
+    -0.6863607618345032
+   ],
+   "floor_role_acc": 0.49989999999999996,
+   "pos_acc": 0.492000013589859,
+   "pos_val_acc": 0.5300000309944153,
+   "naming": {
+    "acc": 0.9444444444444444,
+    "per_shape": {
+     "triangle": 1.0,
+     "square": 1.0,
+     "pentagon": 1.0,
+     "hexagon": 1.0,
+     "octagon": 1.0,
+     "diamond": 1.0,
+     "circle": 1.0,
+     "ellipse": 1.0,
+     "semicircle": 1.0,
+     "trapezoid": 1.0,
+     "crescent": 1.0,
+     "heart": 1.0,
+     "arrow": 1.0,
+     "cross": 1.0,
+     "star": 1.0,
+     "four-point star": 1.0,
+     "six-point star": 0.6666666666666666,
+     "chevron": 0.0,
+     "parallelogram": 1.0,
+     "letter T": 1.0,
+     "letter L": 1.0,
+     "letter H": 1.0,
+     "letter Z": 1.0,
+     "letter E": 1.0
+    },
+    "namable": [
+     "triangle",
+     "square",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "diamond",
+     "circle",
+     "ellipse",
+     "semicircle",
+     "trapezoid",
+     "crescent",
+     "heart",
+     "arrow",
+     "cross",
+     "star",
+     "four-point star",
+     "six-point star",
+     "parallelogram",
+     "letter T",
+     "letter L",
+     "letter H",
+     "letter Z",
+     "letter E"
+    ]
+   },
+   "behavior": {
+    "n_queries": 600,
+    "acc": 0.9933333333333333,
+    "acc_red": 0.9866666666666667,
+    "acc_blue": 1.0,
+    "acc_order_A": 0.9933333333333333,
+    "acc_order_B": 0.9933333333333333,
+    "frac_pred_A": 0.5,
+    "n_both_namable": 480,
+    "acc_both_namable": 1.0,
+    "mean_pA_margin": -0.19833333790302277
+   },
+   "meta": {
+    "pools": {
+     "fresh": [
+      5,
+      18,
+      2,
+      15,
+      12,
+      20,
+      17,
+      6
+     ],
+     "val": [
+      11,
+      8,
+      3,
+      21
+     ],
+     "fit": [
+      16,
+      19,
+      0,
+      7,
+      10,
+      9,
+      22,
+      1,
+      23,
+      4,
+      14,
+      13
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.48978260869565216
+   }
+  },
+  {
+   "model": "qwen25vl-7b",
+   "seed": 2,
+   "layer": "L24",
+   "code": "full",
+   "dim": 2560,
+   "r2": 0.12766464993570836,
+   "ref_concat": 0.9999980366178864,
+   "ref_sum": 0.44437572445560103,
+   "kappa": -0.5700114404825919,
+   "role_acc": 0.6565000000000001,
+   "matcher": 0.888,
+   "selection": [
+    {
+     "layer": "L8",
+     "code": "center",
+     "rec_val_mean": 0.005114654597837942
+    },
+    {
+     "layer": "L8",
+     "code": "full",
+     "rec_val_mean": 0.024524741454798715
+    },
+    {
+     "layer": "L16",
+     "code": "center",
+     "rec_val_mean": 0.018201406871631298
+    },
+    {
+     "layer": "L16",
+     "code": "full",
+     "rec_val_mean": 0.002569406791344042
+    },
+    {
+     "layer": "L24",
+     "code": "center",
+     "rec_val_mean": -0.04858274532416296
+    },
+    {
+     "layer": "L24",
+     "code": "full",
+     "rec_val_mean": 0.05667681321900153
+    },
+    {
+     "layer": "L32",
+     "code": "center",
+     "rec_val_mean": -0.1846937271474709
+    },
+    {
+     "layer": "L32",
+     "code": "full",
+     "rec_val_mean": -0.04143380794230944
+    }
+   ],
+   "floor_kappa_mean": -0.6982400269323265,
+   "floor_kappa_max": -0.6661833268500127,
+   "floor_kappa_all": [
+    -0.6669405634523701,
+    -0.7226106062684285,
+    -0.670554941900235,
+    -0.7649106961905862,
+    -0.6661833268500127
+   ],
+   "floor_role_acc": 0.4997000000000001,
+   "pos_acc": 0.4960000216960907,
+   "pos_val_acc": 0.5533333420753479,
+   "naming": {
+    "acc": 0.9444444444444444,
+    "per_shape": {
+     "triangle": 1.0,
+     "square": 1.0,
+     "pentagon": 1.0,
+     "hexagon": 1.0,
+     "octagon": 1.0,
+     "diamond": 1.0,
+     "circle": 1.0,
+     "ellipse": 1.0,
+     "semicircle": 1.0,
+     "trapezoid": 1.0,
+     "crescent": 1.0,
+     "heart": 1.0,
+     "arrow": 1.0,
+     "cross": 1.0,
+     "star": 1.0,
+     "four-point star": 1.0,
+     "six-point star": 0.6666666666666666,
+     "chevron": 0.0,
+     "parallelogram": 1.0,
+     "letter T": 1.0,
+     "letter L": 1.0,
+     "letter H": 1.0,
+     "letter Z": 1.0,
+     "letter E": 1.0
+    },
+    "namable": [
+     "triangle",
+     "square",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "diamond",
+     "circle",
+     "ellipse",
+     "semicircle",
+     "trapezoid",
+     "crescent",
+     "heart",
+     "arrow",
+     "cross",
+     "star",
+     "four-point star",
+     "six-point star",
+     "parallelogram",
+     "letter T",
+     "letter L",
+     "letter H",
+     "letter Z",
+     "letter E"
+    ]
+   },
+   "behavior": {
+    "n_queries": 600,
+    "acc": 1.0,
+    "acc_red": 1.0,
+    "acc_blue": 1.0,
+    "acc_order_A": 1.0,
+    "acc_order_B": 1.0,
+    "frac_pred_A": 0.5,
+    "n_both_namable": 600,
+    "acc_both_namable": 1.0,
+    "mean_pA_margin": -0.14666666090488434
+   },
+   "meta": {
+    "pools": {
+     "fresh": [
+      8,
+      12,
+      0,
+      19,
+      10,
+      4,
+      5,
+      1
+     ],
+     "val": [
+      20,
+      21,
+      22,
+      11
+     ],
+     "fit": [
+      6,
+      17,
+      18,
+      23,
+      7,
+      16,
+      15,
+      14,
+      13,
+      9,
+      2,
+      3
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.5063043478260869
+   }
+  },
+  {
+   "model": "rand-clip-b32-img",
+   "seed": 0,
+   "layer": "L9",
+   "code": "full",
+   "dim": 1536,
+   "r2": -0.07963478910527333,
+   "ref_concat": 0.9999926131836436,
+   "ref_sum": 0.47589886496041395,
+   "kappa": -1.0599890877329567,
+   "role_acc": 0.5385,
+   "matcher": 0.666,
+   "selection": [
+    {
+     "layer": "L3",
+     "code": "center",
+     "rec_val_mean": -0.023290708913461744
+    },
+    {
+     "layer": "L3",
+     "code": "full",
+     "rec_val_mean": -0.01281400019920087
+    },
+    {
+     "layer": "L6",
+     "code": "center",
+     "rec_val_mean": -0.01827093427356563
+    },
+    {
+     "layer": "L6",
+     "code": "full",
+     "rec_val_mean": -0.007200751518763426
+    },
+    {
+     "layer": "L9",
+     "code": "center",
+     "rec_val_mean": -0.018125616840992897
+    },
+    {
+     "layer": "L9",
+     "code": "full",
+     "rec_val_mean": 0.0007705598484994969
+    },
+    {
+     "layer": "L12",
+     "code": "center",
+     "rec_val_mean": -0.010230951763992413
+    },
+    {
+     "layer": "L12",
+     "code": "full",
+     "rec_val_mean": -0.0006229652440576938
+    }
+   ],
+   "floor_kappa_mean": -1.0546591619442656,
+   "floor_kappa_max": -1.051308836235549,
+   "floor_kappa_all": [
+    -1.053160866088523,
+    -1.0565222629515474,
+    -1.056154395365491,
+    -1.0561494490802172,
+    -1.051308836235549
+   ],
+   "floor_role_acc": 0.5015,
+   "pos_acc": 0.49000000953674316,
+   "pos_val_acc": 0.5400000214576721,
+   "meta": {
+    "pools": {
+     "fresh": [
+      15,
+      16,
+      9,
+      21,
+      7,
+      2,
+      17,
+      11
+     ],
+     "val": [
+      19,
+      23,
+      3,
+      6
+     ],
+     "fit": [
+      20,
+      5,
+      13,
+      8,
+      10,
+      12,
+      4,
+      0,
+      14,
+      1,
+      22,
+      18
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.49956521739130433
+   }
+  },
+  {
+   "model": "rand-clip-b32-img",
+   "seed": 1,
+   "layer": "L6",
+   "code": "center",
+   "dim": 1536,
+   "r2": -0.007182472490392278,
+   "ref_concat": 0.9999966249712704,
+   "ref_sum": 0.46355199051130624,
+   "kappa": -0.8775080087725815,
+   "role_acc": 0.528,
+   "matcher": 0.713,
+   "selection": [
+    {
+     "layer": "L3",
+     "code": "center",
+     "rec_val_mean": -0.047916646364770554
+    },
+    {
+     "layer": "L3",
+     "code": "full",
+     "rec_val_mean": -0.07023277723867782
+    },
+    {
+     "layer": "L6",
+     "code": "center",
+     "rec_val_mean": -0.04582435095227266
+    },
+    {
+     "layer": "L6",
+     "code": "full",
+     "rec_val_mean": -0.062419118136764484
+    },
+    {
+     "layer": "L9",
+     "code": "center",
+     "rec_val_mean": -0.057373941882775115
+    },
+    {
+     "layer": "L9",
+     "code": "full",
+     "rec_val_mean": -0.059971406372276825
+    },
+    {
+     "layer": "L12",
+     "code": "center",
+     "rec_val_mean": -0.06473400561669185
+    },
+    {
+     "layer": "L12",
+     "code": "full",
+     "rec_val_mean": -0.0480004456696822
+    }
+   ],
+   "floor_kappa_mean": -0.913632469931634,
+   "floor_kappa_max": -0.9121192327796586,
+   "floor_kappa_all": [
+    -0.9173282999233491,
+    -0.9124442204196401,
+    -0.9121192327796586,
+    -0.9136747351962754,
+    -0.9125958613392474
+   ],
+   "floor_role_acc": 0.5008,
+   "pos_acc": 0.492000013589859,
+   "pos_val_acc": 0.5300000309944153,
+   "meta": {
+    "pools": {
+     "fresh": [
+      5,
+      18,
+      2,
+      15,
+      12,
+      20,
+      17,
+      6
+     ],
+     "val": [
+      11,
+      8,
+      3,
+      21
+     ],
+     "fit": [
+      16,
+      19,
+      0,
+      7,
+      10,
+      9,
+      22,
+      1,
+      23,
+      4,
+      14,
+      13
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.48978260869565216
+   }
+  },
+  {
+   "model": "rand-clip-b32-img",
+   "seed": 2,
+   "layer": "L12",
+   "code": "full",
+   "dim": 1536,
+   "r2": -0.03610533006029171,
+   "ref_concat": 0.9999909448657416,
+   "ref_sum": 0.470425006670998,
+   "kappa": -0.9565009759842547,
+   "role_acc": 0.507,
+   "matcher": 0.676,
+   "selection": [
+    {
+     "layer": "L3",
+     "code": "center",
+     "rec_val_mean": -0.18246300159101347
+    },
+    {
+     "layer": "L3",
+     "code": "full",
+     "rec_val_mean": -0.15906862635241448
+    },
+    {
+     "layer": "L6",
+     "code": "center",
+     "rec_val_mean": -0.1747701719874747
+    },
+    {
+     "layer": "L6",
+     "code": "full",
+     "rec_val_mean": -0.14560359332440875
+    },
+    {
+     "layer": "L9",
+     "code": "center",
+     "rec_val_mean": -0.1649341754564715
+    },
+    {
+     "layer": "L9",
+     "code": "full",
+     "rec_val_mean": -0.13574038398374322
+    },
+    {
+     "layer": "L12",
+     "code": "center",
+     "rec_val_mean": -0.16681230783830503
+    },
+    {
+     "layer": "L12",
+     "code": "full",
+     "rec_val_mean": -0.1267257439187629
+    }
+   ],
+   "floor_kappa_mean": -0.9769024030955761,
+   "floor_kappa_max": -0.9744404342127122,
+   "floor_kappa_all": [
+    -0.9744404342127122,
+    -0.9772073505999349,
+    -0.9780820315965508,
+    -0.9781790862183235,
+    -0.9766031128503591
+   ],
+   "floor_role_acc": 0.5003,
+   "pos_acc": 0.4960000216960907,
+   "pos_val_acc": 0.5533333420753479,
+   "meta": {
+    "pools": {
+     "fresh": [
+      8,
+      12,
+      0,
+      19,
+      10,
+      4,
+      5,
+      1
+     ],
+     "val": [
+      20,
+      21,
+      22,
+      11
+     ],
+     "fit": [
+      6,
+      17,
+      18,
+      23,
+      7,
+      16,
+      15,
+      14,
+      13,
+      9,
+      2,
+      3
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.5063043478260869
+   }
+  },
+  {
+   "model": "siglip2-so400m",
+   "seed": 0,
+   "layer": "L6",
+   "code": "full",
+   "dim": 2304,
+   "r2": 0.3509226715070789,
+   "ref_concat": 0.9999981823047734,
+   "ref_sum": 0.4334840202853293,
+   "kappa": -0.14573571909296185,
+   "role_acc": 0.8494999999999999,
+   "matcher": 0.989,
+   "selection": [
+    {
+     "layer": "L6",
+     "code": "center",
+     "rec_val_mean": 0.21884091895952157
+    },
+    {
+     "layer": "L6",
+     "code": "full",
+     "rec_val_mean": 0.32685824605145486
+    },
+    {
+     "layer": "L13",
+     "code": "center",
+     "rec_val_mean": 0.2695636985049506
+    },
+    {
+     "layer": "L13",
+     "code": "full",
+     "rec_val_mean": 0.27839892539588423
+    },
+    {
+     "layer": "L20",
+     "code": "center",
+     "rec_val_mean": 0.1212109334593528
+    },
+    {
+     "layer": "L20",
+     "code": "full",
+     "rec_val_mean": -0.04957364247406343
+    },
+    {
+     "layer": "L27",
+     "code": "center",
+     "rec_val_mean": -0.01598541705612677
+    },
+    {
+     "layer": "L27",
+     "code": "full",
+     "rec_val_mean": -0.04273253684205902
+    }
+   ],
+   "floor_kappa_mean": -0.4501583984586013,
+   "floor_kappa_max": -0.4267605540661072,
+   "floor_kappa_all": [
+    -0.45396943181471716,
+    -0.4569153659491286,
+    -0.4519358853501093,
+    -0.461210755112944,
+    -0.4267605540661072
+   ],
+   "floor_role_acc": 0.492,
+   "pos_acc": 0.49000000953674316,
+   "pos_val_acc": 0.5400000214576721,
+   "meta": {
+    "pools": {
+     "fresh": [
+      15,
+      16,
+      9,
+      21,
+      7,
+      2,
+      17,
+      11
+     ],
+     "val": [
+      19,
+      23,
+      3,
+      6
+     ],
+     "fit": [
+      20,
+      5,
+      13,
+      8,
+      10,
+      12,
+      4,
+      0,
+      14,
+      1,
+      22,
+      18
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.49956521739130433
+   }
+  },
+  {
+   "model": "siglip2-so400m",
+   "seed": 1,
+   "layer": "L13",
+   "code": "full",
+   "dim": 2304,
+   "r2": 0.21353176667927076,
+   "ref_concat": 0.999996287985284,
+   "ref_sum": 0.4302266738641736,
+   "kappa": -0.3803202238490067,
+   "role_acc": 0.752,
+   "matcher": 0.905,
+   "selection": [
+    {
+     "layer": "L6",
+     "code": "center",
+     "rec_val_mean": 0.25492140589836865
+    },
+    {
+     "layer": "L6",
+     "code": "full",
+     "rec_val_mean": 0.2154644418542097
+    },
+    {
+     "layer": "L13",
+     "code": "center",
+     "rec_val_mean": -0.08171228422450205
+    },
+    {
+     "layer": "L13",
+     "code": "full",
+     "rec_val_mean": 0.2745479562500421
+    },
+    {
+     "layer": "L20",
+     "code": "center",
+     "rec_val_mean": -0.0742643818400629
+    },
+    {
+     "layer": "L20",
+     "code": "full",
+     "rec_val_mean": -0.017822251983356963
+    },
+    {
+     "layer": "L27",
+     "code": "center",
+     "rec_val_mean": -0.1204482012995991
+    },
+    {
+     "layer": "L27",
+     "code": "full",
+     "rec_val_mean": -0.1266492879251312
+    }
+   ],
+   "floor_kappa_mean": -0.4711668420843454,
+   "floor_kappa_max": -0.4630273106475135,
+   "floor_kappa_all": [
+    -0.484624726930247,
+    -0.46756212502589223,
+    -0.4630273106475135,
+    -0.4670507069753198,
+    -0.4735693408427542
+   ],
+   "floor_role_acc": 0.5005000000000001,
+   "pos_acc": 0.492000013589859,
+   "pos_val_acc": 0.5300000309944153,
+   "meta": {
+    "pools": {
+     "fresh": [
+      5,
+      18,
+      2,
+      15,
+      12,
+      20,
+      17,
+      6
+     ],
+     "val": [
+      11,
+      8,
+      3,
+      21
+     ],
+     "fit": [
+      16,
+      19,
+      0,
+      7,
+      10,
+      9,
+      22,
+      1,
+      23,
+      4,
+      14,
+      13
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.48978260869565216
+   }
+  },
+  {
+   "model": "siglip2-so400m",
+   "seed": 2,
+   "layer": "L13",
+   "code": "full",
+   "dim": 2304,
+   "r2": 0.08525004164992467,
+   "ref_concat": 0.9999867372335077,
+   "ref_sum": 0.41721422782997597,
+   "kappa": -0.5696291105423229,
+   "role_acc": 0.609,
+   "matcher": 0.844,
+   "selection": [
+    {
+     "layer": "L6",
+     "code": "center",
+     "rec_val_mean": 0.11455751541802472
+    },
+    {
+     "layer": "L6",
+     "code": "full",
+     "rec_val_mean": 0.1137143058637543
+    },
+    {
+     "layer": "L13",
+     "code": "center",
+     "rec_val_mean": 0.08264544714663125
+    },
+    {
+     "layer": "L13",
+     "code": "full",
+     "rec_val_mean": 0.1512106516445723
+    },
+    {
+     "layer": "L20",
+     "code": "center",
+     "rec_val_mean": 0.02022735864673586
+    },
+    {
+     "layer": "L20",
+     "code": "full",
+     "rec_val_mean": -0.04162831631934516
+    },
+    {
+     "layer": "L27",
+     "code": "center",
+     "rec_val_mean": -0.06495361743157835
+    },
+    {
+     "layer": "L27",
+     "code": "full",
+     "rec_val_mean": -0.09501895927272108
+    }
+   ],
+   "floor_kappa_mean": -0.6549091847585408,
+   "floor_kappa_max": -0.6455739129951225,
+   "floor_kappa_all": [
+    -0.6541741939446212,
+    -0.6737639552487842,
+    -0.6519363534602218,
+    -0.6490975081439547,
+    -0.6455739129951225
+   ],
+   "floor_role_acc": 0.4995,
+   "pos_acc": 0.4960000216960907,
+   "pos_val_acc": 0.5533333420753479,
+   "meta": {
+    "pools": {
+     "fresh": [
+      8,
+      12,
+      0,
+      19,
+      10,
+      4,
+      5,
+      1
+     ],
+     "val": [
+      20,
+      21,
+      22,
+      11
+     ],
+     "fit": [
+      6,
+      17,
+      18,
+      23,
+      7,
+      16,
+      15,
+      14,
+      13,
+      9,
+      2,
+      3
+     ]
+    },
+    "n": [
+     3000,
+     600,
+     1000
+    ],
+    "sides": [
+     48,
+     64,
+     80,
+     96
+    ],
+    "frac_slot_swapped": 0.5063043478260869
+   }
+  }
+ ],
+ "table": {
+  "clip-h14-img": {
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "kappa": [
+    -0.5384934455642182,
+    -0.5563148838955758,
+    -0.4733282118316885
+   ],
+   "floor_mean": [
+    -0.7541261884538883,
+    -0.7639752272266342,
+    -0.6910474760545593
+   ],
+   "floor_max": [
+    -0.7377805046707342,
+    -0.7577066719997034,
+    -0.6815189670741173
+   ],
+   "role_acc": [
+    0.764,
+    0.6985,
+    0.7895000000000001
+   ],
+   "floor_role_acc": [
+    0.5009,
+    0.49959999999999993,
+    0.49660000000000004
+   ],
+   "pos_acc": [
+    0.49000000953674316,
+    0.492000013589859,
+    0.4960000216960907
+   ],
+   "matcher": [
+    0.961,
+    0.93,
+    0.969
+   ],
+   "layer_code": [
+    "L16/center",
+    "L24/full",
+    "L16/full"
+   ]
+  },
+  "dinov2-l": {
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "kappa": [
+    -0.26839416624146534,
+    -0.4372030995134019,
+    -0.3548326594290613
+   ],
+   "floor_mean": [
+    -0.4738039544989528,
+    -0.658420087733809,
+    -0.5093259106500767
+   ],
+   "floor_max": [
+    -0.4605794743199116,
+    -0.6539655391143406,
+    -0.49929571540914547
+   ],
+   "role_acc": [
+    0.8225,
+    0.7005,
+    0.7375
+   ],
+   "floor_role_acc": [
+    0.495,
+    0.5012000000000001,
+    0.4968
+   ],
+   "pos_acc": [
+    0.49000000953674316,
+    0.492000013589859,
+    0.4960000216960907
+   ],
+   "matcher": [
+    0.978,
+    0.954,
+    0.947
+   ],
+   "layer_code": [
+    "L12/center",
+    "L6/full",
+    "L12/center"
+   ]
+  },
+  "llava-ov-7b": {
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "kappa": [
+    -0.21043701026968115,
+    -0.24170564105392373,
+    -0.42960844631699413
+   ],
+   "floor_mean": [
+    -0.48277233159809707,
+    -0.46979096085283967,
+    -0.6547927213743786
+   ],
+   "floor_max": [
+    -0.4670317673086568,
+    -0.46278009339194925,
+    -0.6409286923535361
+   ],
+   "role_acc": [
+    0.827,
+    0.798,
+    0.7765
+   ],
+   "floor_role_acc": [
+    0.49750000000000005,
+    0.4972,
+    0.501
+   ],
+   "pos_acc": [
+    0.49000000953674316,
+    0.492000013589859,
+    0.4960000216960907
+   ],
+   "matcher": [
+    0.983,
+    0.93,
+    0.958
+   ],
+   "layer_code": [
+    "L6/full",
+    "L6/full",
+    "L6/full"
+   ],
+   "vlm_acc": [
+    0.9983333333333333,
+    0.985,
+    1.0
+   ],
+   "vlm_acc_red": [
+    0.9966666666666667,
+    0.9766666666666667,
+    1.0
+   ],
+   "vlm_acc_blue": [
+    1.0,
+    0.9933333333333333,
+    1.0
+   ],
+   "vlm_frac_pred_A": [
+    0.5016666666666667,
+    0.5083333333333333,
+    0.5
+   ],
+   "vlm_acc_both_namable": [
+    1.0,
+    0.993421052631579,
+    1.0
+   ],
+   "naming_acc": [
+    0.8055555555555556,
+    0.8333333333333334,
+    0.7777777777777778
+   ],
+   "namable_shapes": [
+    [
+     "triangle",
+     "square",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "diamond",
+     "circle",
+     "trapezoid",
+     "crescent",
+     "heart",
+     "arrow",
+     "cross",
+     "star",
+     "letter T",
+     "letter L",
+     "letter H",
+     "letter Z",
+     "letter E"
+    ],
+    [
+     "triangle",
+     "square",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "diamond",
+     "circle",
+     "semicircle",
+     "trapezoid",
+     "crescent",
+     "heart",
+     "arrow",
+     "cross",
+     "star",
+     "four-point star",
+     "chevron",
+     "letter T",
+     "letter L",
+     "letter H",
+     "letter Z",
+     "letter E"
+    ],
+    [
+     "triangle",
+     "square",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "diamond",
+     "circle",
+     "trapezoid",
+     "crescent",
+     "heart",
+     "arrow",
+     "cross",
+     "star",
+     "letter T",
+     "letter L",
+     "letter H",
+     "letter Z",
+     "letter E"
+    ]
+   ]
+  },
+  "qwen25vl-7b": {
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "kappa": [
+    -0.251040390718805,
+    -0.5863899170925082,
+    -0.5700114404825919
+   ],
+   "floor_mean": [
+    -0.40737696699629317,
+    -0.6858696775700915,
+    -0.6982400269323265
+   ],
+   "floor_max": [
+    -0.3951503896884431,
+    -0.6809829642390783,
+    -0.6661833268500127
+   ],
+   "role_acc": [
+    0.737,
+    0.6285000000000001,
+    0.6565000000000001
+   ],
+   "floor_role_acc": [
+    0.5050000000000001,
+    0.49989999999999996,
+    0.4997000000000001
+   ],
+   "pos_acc": [
+    0.49000000953674316,
+    0.492000013589859,
+    0.4960000216960907
+   ],
+   "matcher": [
+    0.946,
+    0.885,
+    0.888
+   ],
+   "layer_code": [
+    "L16/center",
+    "L16/full",
+    "L24/full"
+   ],
+   "vlm_acc": [
+    0.9966666666666667,
+    0.9933333333333333,
+    1.0
+   ],
+   "vlm_acc_red": [
+    1.0,
+    0.9866666666666667,
+    1.0
+   ],
+   "vlm_acc_blue": [
+    0.9933333333333333,
+    1.0,
+    1.0
+   ],
+   "vlm_frac_pred_A": [
+    0.5033333333333333,
+    0.5,
+    0.5
+   ],
+   "vlm_acc_both_namable": [
+    0.9956896551724138,
+    1.0,
+    1.0
+   ],
+   "naming_acc": [
+    0.9444444444444444,
+    0.9444444444444444,
+    0.9444444444444444
+   ],
+   "namable_shapes": [
+    [
+     "triangle",
+     "square",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "diamond",
+     "circle",
+     "ellipse",
+     "semicircle",
+     "trapezoid",
+     "crescent",
+     "heart",
+     "arrow",
+     "cross",
+     "star",
+     "four-point star",
+     "six-point star",
+     "parallelogram",
+     "letter T",
+     "letter L",
+     "letter H",
+     "letter Z",
+     "letter E"
+    ],
+    [
+     "triangle",
+     "square",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "diamond",
+     "circle",
+     "ellipse",
+     "semicircle",
+     "trapezoid",
+     "crescent",
+     "heart",
+     "arrow",
+     "cross",
+     "star",
+     "four-point star",
+     "six-point star",
+     "parallelogram",
+     "letter T",
+     "letter L",
+     "letter H",
+     "letter Z",
+     "letter E"
+    ],
+    [
+     "triangle",
+     "square",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "diamond",
+     "circle",
+     "ellipse",
+     "semicircle",
+     "trapezoid",
+     "crescent",
+     "heart",
+     "arrow",
+     "cross",
+     "star",
+     "four-point star",
+     "six-point star",
+     "parallelogram",
+     "letter T",
+     "letter L",
+     "letter H",
+     "letter Z",
+     "letter E"
+    ]
+   ]
+  },
+  "rand-clip-b32-img": {
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "kappa": [
+    -1.0599890877329567,
+    -0.8775080087725815,
+    -0.9565009759842547
+   ],
+   "floor_mean": [
+    -1.0546591619442656,
+    -0.913632469931634,
+    -0.9769024030955761
+   ],
+   "floor_max": [
+    -1.051308836235549,
+    -0.9121192327796586,
+    -0.9744404342127122
+   ],
+   "role_acc": [
+    0.5385,
+    0.528,
+    0.507
+   ],
+   "floor_role_acc": [
+    0.5015,
+    0.5008,
+    0.5003
+   ],
+   "pos_acc": [
+    0.49000000953674316,
+    0.492000013589859,
+    0.4960000216960907
+   ],
+   "matcher": [
+    0.666,
+    0.713,
+    0.676
+   ],
+   "layer_code": [
+    "L9/full",
+    "L6/center",
+    "L12/full"
+   ]
+  },
+  "siglip2-so400m": {
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "kappa": [
+    -0.14573571909296185,
+    -0.3803202238490067,
+    -0.5696291105423229
+   ],
+   "floor_mean": [
+    -0.4501583984586013,
+    -0.4711668420843454,
+    -0.6549091847585408
+   ],
+   "floor_max": [
+    -0.4267605540661072,
+    -0.4630273106475135,
+    -0.6455739129951225
+   ],
+   "role_acc": [
+    0.8494999999999999,
+    0.752,
+    0.609
+   ],
+   "floor_role_acc": [
+    0.492,
+    0.5005000000000001,
+    0.4995
+   ],
+   "pos_acc": [
+    0.49000000953674316,
+    0.492000013589859,
+    0.4960000216960907
+   ],
+   "matcher": [
+    0.989,
+    0.905,
+    0.844
+   ],
+   "layer_code": [
+    "L6/full",
+    "L13/full",
+    "L13/full"
+   ]
+  }
+ },
+ "prediction_check": {
+  "kappa_mean_by_encoder": {
+   "clip-h14-img": -0.5227121804304943,
+   "dinov2-l": -0.3534766417279762,
+   "llava-ov-7b": -0.29391703254686635,
+   "qwen25vl-7b": -0.46914724943130165,
+   "rand-clip-b32-img": -0.9646660241632642,
+   "siglip2-so400m": -0.3652283511614305
+  },
+  "trained_encoders_linear_kappa_below_0p3": [
+   "clip-h14-img",
+   "dinov2-l",
+   "llava-ov-7b",
+   "qwen25vl-7b",
+   "siglip2-so400m"
+  ],
+  "trained_encoders_linear_kappa_at_least_0p3": [],
+  "trained_encoders_linear_kappa_at_least_0p7": [],
+  "vlm_acc_mean": {
+   "qwen25vl-7b": 0.9966666666666667,
+   "llava-ov-7b": 0.9944444444444445
+  },
+  "vlm_acc_at_least_0p9": {
+   "qwen25vl-7b": true,
+   "llava-ov-7b": true
+  },
+  "vlm_acc_near_0p5_within_0p1": {
+   "qwen25vl-7b": false,
+   "llava-ov-7b": false
+  },
+  "position_control_max_over_runs": 0.4960000216960907,
+  "position_control_all_below_0p55": true,
+  "behavior_beyond_probe_holds": true,
+  "weak_form_reading_holds": false
+ }
+}
