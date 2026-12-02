@@ -77,3 +77,19 @@ descriptively. The >= 15 new-cell and 80% / 60% thresholds stand.
 
 Common rules as PLAN_R10/R12: compute nodes only, register before running, no system or seed dropped after scoring,
 spot-check agent numbers, one node type per contrast where numbers are compared.
+
+## Amendment 1 (2026-12-02 18:45, before any Phase-B run; stated openly)
+- B1 rule: the meaning-chosen-noun patch needs a parser outside the state (the paper's falsifier reading), so it is
+  removed from B1 and scored only in Phase B as the "oracle" edit. B1 MEANING now requires a canonical-fitted role
+  readout of the state before the question to transfer >= 0.70. Added B1 POSITION evidence for the E56 models without
+  period-probe transfer: CA across phrasings within 0.05 of the constructed copy-by-position value while CA within one
+  phrasing is >= 0.85 (the state moves with the order of mention and with nothing else).
+- B3 PROCEDURE for language models: converse answer accuracy >= 0.70 (the system's own procedure reaches the role by
+  meaning) while B1 is POSITION. For diffusion models: placement of the figure in both phrasings >= 0.70.
+- Phase A is committed in two parts: R13_CLASSES.md part 1 (systems whose B1-B3 already exist) now, part 2 (Mamba,
+  Flan-T5, LLaDA, SANA) after A2/A3 report and before their Phase-B runs.
+- Phase-B metrics, fixed now: LM edit score = min over phrasings of min(share of items whose figure answer becomes C,
+  share whose ground answer stays the ground), from the E43 falsifier protocol (slot1, probe, oracle operators).
+  PASS >= 0.80, FAIL < 0.60; a value in between counts as a miss for either prediction. Diffusion: identity edit =
+  share of pairs where the new noun is detected and the replaced noun is not; role edit = share of pairs where the new
+  noun is detected at the figure's place in both phrasings with the ground kept (GroundingDINO, E31 scoring).
