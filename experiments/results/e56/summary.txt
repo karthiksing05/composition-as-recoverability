@@ -1,0 +1,67 @@
+E56: context-agnostic composition (CA) vs compositional task success, 7B-class language models
+Layer rule (registered): E43 validation rule (whole-probe validation R2, layers < L); function-chosen rule unavailable (no validation-part one-role edit run exists for these models).
+
+Table 1: task success on new nouns (three-way argmax among A, B, C; mean over seeds), ridge kappa, CA at the headline layer
+model                    L     lyr     can f/g    conv f/g conv acc transfer kappa_c  CA(P1)  CA(P2)   CI1   CI2    RS  CAcan  CAcnv  CImap CA mid
+pythia-6.9b             32   8,8,8 0.33/0.76  0.74/0.27     0.504    0.049   0.211   0.480   0.476  0.48  0.49  0.99  0.967  0.970  0.882  0.478
+Qwen2.5-7B              28   9,9,9 0.90/0.91  0.76/0.91     0.835    0.696   0.104   0.475   0.470  0.48  0.49  0.98  0.940  0.947  0.825  0.463
+Qwen3-8B                36 9,12,12 0.98/1.00  0.99/0.99     0.992    0.985   0.084   0.463   0.459  0.47  0.48  0.97  0.914  0.919  0.843  0.450
+OLMo-2-1124-7B          32   8,5,5 0.62/0.87  0.82/0.64     0.730    0.477   0.130   0.458   0.450  0.46  0.47  0.98  0.908  0.916  0.760  0.449
+Llama-3.1-8B            32   5,8,8 0.87/0.91  0.86/0.86     0.863    0.759   0.172   0.464   0.455  0.47  0.49  0.97  0.907  0.918  0.795  0.468
+phi-4                   40   7,7,7 1.00/0.99  0.99/0.99     0.994    0.989   0.197   0.475   0.471  0.48  0.48  0.99  0.954  0.960  0.863  0.453
+Mistral-7B-v0.1         32   8,8,8 0.91/0.92  0.86/0.82     0.836    0.707   0.122   0.453   0.445  0.47  0.48  0.96  0.882  0.896  0.750  0.440
+  (can f/g, conv f/g = figure-question / ground-question accuracy; transfer = both questions right on the same converse sentence; CA columns after CA(P2) are P1; mid = CA(P1) at the multiple of 4 nearest L/2)
+
+Table 2: constructed calibration with each model's own part vectors (CA; copy-by-position CI beside)
+  pythia-6.9b            concat_meaning 1.000  sum 0.000  copy_position 0.492 (CI 0.492)
+  Qwen2.5-7B             concat_meaning 1.000  sum 0.000  copy_position 0.493 (CI 0.493)
+  Qwen3-8B               concat_meaning 1.000  sum 0.000  copy_position 0.493 (CI 0.493)
+  OLMo-2-1124-7B         concat_meaning 1.000  sum 0.000  copy_position 0.494 (CI 0.494)
+  Llama-3.1-8B           concat_meaning 1.000  sum 0.000  copy_position 0.492 (CI 0.492)
+  phi-4                  concat_meaning 1.000  sum 0.000  copy_position 0.494 (CI 0.494)
+  Mistral-7B-v0.1        concat_meaning 1.000  sum 0.000  copy_position 0.492 (CI 0.492)
+
+Table 3: CA curves over layers (P1 all sentence tokens | P2 noun spans + period); mean over relations and seeds
+  pythia-6.9b
+    P1 0:0.49 4:0.49 8:0.48 12:0.48 16:0.48 20:0.48 24:0.47 28:0.46 32:0.46
+    P2 0:0.49 4:0.49 8:0.48 12:0.47 16:0.47 20:0.47 24:0.46 28:0.45 32:0.45
+  Qwen2.5-7B
+    P1 0:0.49 4:0.49 8:0.48 9:0.48 12:0.46 16:0.46 20:0.46 24:0.48 28:0.46
+    P2 0:0.49 4:0.49 8:0.47 9:0.47 12:0.46 16:0.45 20:0.45 24:0.48 28:0.46
+  Qwen3-8B
+    P1 0:0.49 4:0.49 8:0.48 9:0.47 12:0.46 16:0.45 20:0.45 24:0.47 28:0.48 32:0.48 36:0.46
+    P2 0:0.49 4:0.49 8:0.48 9:0.47 12:0.45 16:0.44 20:0.44 24:0.46 28:0.47 32:0.47 36:0.46
+  OLMo-2-1124-7B
+    P1 0:0.49 4:0.48 5:0.47 8:0.45 12:0.44 16:0.45 20:0.47 24:0.48 28:0.47 32:0.47
+    P2 0:0.49 4:0.48 5:0.46 8:0.43 12:0.42 16:0.43 20:0.46 24:0.47 28:0.47 32:0.47
+  Llama-3.1-8B
+    P1 0:0.49 4:0.48 5:0.47 8:0.46 12:0.44 16:0.47 20:0.48 24:0.49 28:0.49 32:0.48
+    P2 0:0.49 4:0.47 5:0.47 8:0.45 12:0.43 16:0.47 20:0.48 24:0.48 28:0.48 32:0.48
+  phi-4
+    P1 0:0.49 4:0.49 7:0.48 8:0.47 12:0.46 16:0.44 20:0.45 24:0.47 28:0.48 32:0.48 36:0.48 40:0.47
+    P2 0:0.49 4:0.48 7:0.47 8:0.47 12:0.46 16:0.44 20:0.45 24:0.46 28:0.48 32:0.48 36:0.47 40:0.47
+  Mistral-7B-v0.1
+    P1 0:0.49 4:0.48 8:0.45 12:0.43 16:0.44 20:0.47 24:0.47 28:0.47 32:0.47
+    P2 0:0.49 4:0.48 8:0.44 12:0.42 16:0.43 20:0.47 24:0.47 28:0.47 32:0.47
+
+E43 cross-check (converse fig/gnd accuracy, E43 'none' row vs this run), where E43 exists:
+  Qwen3-8B               E43 0.993/0.992   E56 0.993/0.992
+  OLMo-2-1124-7B         E43 0.815/0.645   E56 0.816/0.644
+  phi-4                  E43 0.994/0.996   E56 0.994/0.994
+
+Spearman rho over n = 7 models with converse answer accuracy:
+  rho(CA(P1) [headline], converse accuracy) = -0.071
+  rho(CA(P2), converse accuracy) = -0.036
+  rho(CA(P1) at L/2, converse accuracy) = -0.214
+  rho(CImap(P1), converse accuracy) = 0.071
+  rho(kappa (ridge, converse), converse accuracy) = -0.214
+  rho CA(P1) vs role transfer = -0.071
+  rho kappa vs role transfer = -0.214
+
+Registered predictions (PLAN_R12 E56), verdicts:
+  Prediction 1: 'Spearman rho(CA, converse answer accuracy) >= 0.7 over >= 7 models'  -> rho = -0.071, n = 7: NOT MET
+  Against: 'rho < 0.3'  -> AGAINST CONDITION HOLDS (rho < 0.3)
+  Prediction 2: 'CA by phrasing is higher in models that answer by meaning than in models that answer by word order' -> mean CA_conv meaning-answerers 0.926 (Qwen2.5-7B, Qwen3-8B, OLMo-2-1124-7B, Llama-3.1-8B, phi-4, Mistral-7B-v0.1) vs word-order 0.970 (pythia-6.9b): NOT MET; CA_can 0.918 vs 0.967
+  Ridge kappa beside CA: rho(kappa, converse accuracy) = -0.214; |rho_CA| - |rho_kappa| = -0.143
+
+Per-model seeds and pool sizes (test swaps per seed): pythia-6.9b: seeds [0, 1, 2] swaps [30, 30, 30]; Qwen2.5-7B: seeds [0, 1, 2] swaps [30, 30, 30]; Qwen3-8B: seeds [0, 1, 2] swaps [30, 30, 30]; OLMo-2-1124-7B: seeds [0, 1, 2] swaps [30, 30, 30]; Llama-3.1-8B: seeds [0, 1, 2] swaps [30, 30, 30]; phi-4: seeds [0, 1, 2] swaps [30, 30, 30]; Mistral-7B-v0.1: seeds [0, 1, 2] swaps [28, 23, 25]
