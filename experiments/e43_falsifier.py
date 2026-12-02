@@ -167,15 +167,17 @@ def run_batch(tok, mod, prompts, dev, cand, capture=None, patch=None, add=None, 
     return res.cpu().numpy()
 
 
-def run(name, seed, dev, outfn, small=False):
+def run(name, seed, dev, outfn, small=False, layers=None, sel_whole=None, pass2=None, do_edits=None):
+    """E43b hooks (defaults reproduce E43): layers overrides the layer list, sel_whole fixes the selected (layer, code),
+    pass2(ctx) replaces the E43 edit pass and returns the output dict, do_edits=False stops after the probes."""
     t0 = time.time()
     rng = np.random.default_rng(seed)
     nouns = list(dict.fromkeys(E.NOUNS)); rng.shuffle(nouns)
     fit_n, val_n, fr_n = nouns[:E.N_FIT], nouns[E.N_FIT:E.N_FIT + E.N_VAL], nouns[E.N_FIT + E.N_VAL:E.N_FIT + E.N_VAL + E.N_FRESH]
     tok, mod = load_lm(name, dev)
     L = mod.config.num_hidden_layers
-    layers = layer_list(L)
-    do_edits = "pythia" not in name
+    layers = layers or layer_list(L)
+    do_edits = ("pythia" not in name) if do_edits is None else do_edits
     codes_raw = {"phrase": embed_bare(tok, mod, [f"a {x}" for x in nouns], layers, dev),
                  "carrier": embed_bare(tok, mod, [f"there is a {x} here" for x in nouns], layers, dev)}
     idx = {x: i for i, x in enumerate(nouns)}
@@ -257,8 +259,8 @@ def run(name, seed, dev, outfn, small=False):
                     record(pr, Xs, Tt, sname, cname, li)
                     del pr
             torch.cuda.empty_cache()
-        show = {f"{r['system']}-{r['target']}": round(r["role_conv"], 2) for r in prob_rows if r["rel"] == rel and r["layer"] == layers[-3] and r["code"] == "phrase"}
-        print(name, seed, rel, "layer", layers[-3], show, f"{time.time() - t0:.0f}s", flush=True)
+        show = {f"{r['system']}-{r['target']}": round(r["role_conv"], 2) for r in prob_rows if r["rel"] == rel and r["layer"] == layers[-3 if len(layers) >= 3 else 0] and r["code"] == "phrase"}
+        print(name, seed, rel, "layer", layers[-3 if len(layers) >= 3 else 0], show, f"{time.time() - t0:.0f}s", flush=True)
     # ------------------------------------------------ selection on validation nouns (whole probe, layers below the last)
     def pick(fs, allow_last):
         sc = {}
@@ -266,9 +268,11 @@ def run(name, seed, dev, outfn, small=False):
             if r["system"] == fs and (allow_last or r["layer"] < L):
                 sc.setdefault((r["layer"], r["code"]), []).append(r["val_rec"])
         return max(sc, key=lambda k: np.mean(sc[k]))
-    sel_whole, sel_period = pick("whole", False), pick("period", True)
+    sel_whole, sel_period = sel_whole or pick("whole", False), pick("period", True)
     print("selected whole", sel_whole, "period", sel_period, flush=True)
     out = dict(model=name, seed=seed, sel_whole=list(sel_whole), sel_period=list(sel_period), nlayers=L, probe_rows=prob_rows, edit_rows=[], unedited=[], drops=[])
+    if pass2 is not None:
+        return pass2(dict(tok=tok, mod=mod, dev=dev, store=store, Tcodes=Tcodes, idx=idx, fr_n=fr_n, ntok=ntok, first_tok=first_tok, sel_whole=sel_whole, out=out, small=small, L=L, seed=seed, name=name))
     if not do_edits:
         return out
     # ------------------------------------------------ pass 2: edits at the selected layer

@@ -1,0 +1,55 @@
+=== E43b (a): probe-edit scale sweep.  edit fig->C / gnd unchanged, per phrasing (can / conv); random control fig->C (mean of 3 draws, max draw)
+--- phi-4  seeds [0, 1, 2]  layers/seed [{'sel': 7, 'two_thirds': 27}, {'sel': 7, 'two_thirds': 27}, {'sel': 7, 'two_thirds': 27}]  (nlayers 40)
+  layer sel [7, 7, 7]: E43 whole-probe converse fig kappa_sem 0.187 kappa_pos -6.550 role acc 0.909
+    unedited: fig acc can/conv 1.000/0.994  gnd acc 0.992/0.995
+    alpha   1: edit fig->C 0.000/0.000  gnd unchanged 0.991/0.994  (fig=A 1.000/0.993, gnd->C 0.000/0.000)  | random fig->C 0.000/0.000 (max draw 0.000/0.000)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha  10: edit fig->C 0.096/0.092  gnd unchanged 0.852/0.835  (fig=A 0.758/0.589, gnd->C 0.078/0.100)  | random fig->C 0.000/0.000 (max draw 0.001/0.000)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha  30: edit fig->C 0.512/0.497  gnd unchanged 0.381/0.388  (fig=A 0.151/0.112, gnd->C 0.483/0.484)  | random fig->C 0.080/0.085 (max draw 0.088/0.088)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha 100: edit fig->C 0.528/0.539  gnd unchanged 0.286/0.278  (fig=A 0.194/0.177, gnd->C 0.514/0.529)  | random fig->C 0.301/0.312 (max draw 0.310/0.321)  | edit>=.8/.8 both False  random<=.1 False  refuted(kappa_sem,kappa_pos) False,False
+  layer two_thirds [27, 27, 27]: E43 whole-probe converse fig kappa_sem -0.008 kappa_pos 0.327 role acc 0.901
+    unedited: fig acc can/conv 1.000/0.994  gnd acc 0.992/0.995
+    alpha   1: edit fig->C 0.000/0.000  gnd unchanged 0.992/0.995  (fig=A 1.000/0.994, gnd->C 0.000/0.000)  | random fig->C 0.000/0.000 (max draw 0.000/0.000)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha  10: edit fig->C 0.000/0.000  gnd unchanged 0.993/0.995  (fig=A 0.999/0.984, gnd->C 0.000/0.000)  | random fig->C 0.000/0.000 (max draw 0.000/0.000)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha  30: edit fig->C 0.000/0.000  gnd unchanged 0.994/0.992  (fig=A 0.999/0.988, gnd->C 0.000/0.000)  | random fig->C 0.000/0.000 (max draw 0.000/0.000)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha 100: edit fig->C 0.000/0.000  gnd unchanged 0.994/0.991  (fig=A 0.999/0.988, gnd->C 0.000/0.000)  | random fig->C 0.000/0.000 (max draw 0.000/0.000)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+
+--- Qwen3-8B  seeds [0, 1, 2]  layers/seed [{'sel': 9, 'two_thirds': 24}, {'sel': 12, 'two_thirds': 24}, {'sel': 12, 'two_thirds': 24}]  (nlayers 36)
+  layer sel [9, 12, 12]: E43 whole-probe converse fig kappa_sem 0.065 kappa_pos -2.283 role acc 0.880
+    unedited: fig acc can/conv 0.977/0.993  gnd acc 0.996/0.992
+    alpha   1: edit fig->C 0.000/0.000  gnd unchanged 0.996/0.990  (fig=A 0.976/0.991, gnd->C 0.000/0.000)  | random fig->C 0.000/0.000 (max draw 0.000/0.000)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha  10: edit fig->C 0.213/0.238  gnd unchanged 0.734/0.604  (fig=A 0.218/0.271, gnd->C 0.184/0.234)  | random fig->C 0.001/0.001 (max draw 0.001/0.001)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha  30: edit fig->C 0.588/0.601  gnd unchanged 0.278/0.280  (fig=A 0.139/0.125, gnd->C 0.574/0.590)  | random fig->C 0.178/0.178 (max draw 0.184/0.186)  | edit>=.8/.8 both False  random<=.1 False  refuted(kappa_sem,kappa_pos) False,False
+    alpha 100: edit fig->C 0.409/0.407  gnd unchanged 0.307/0.304  (fig=A 0.277/0.281, gnd->C 0.412/0.414)  | random fig->C 0.317/0.311 (max draw 0.323/0.315)  | edit>=.8/.8 both False  random<=.1 False  refuted(kappa_sem,kappa_pos) False,False
+  layer two_thirds [24, 24, 24]: E43 whole-probe converse fig kappa_sem -0.045 kappa_pos 1.567 role acc 0.889
+    unedited: fig acc can/conv 0.977/0.993  gnd acc 0.996/0.992
+    alpha   1: edit fig->C 0.000/0.000  gnd unchanged 0.996/0.990  (fig=A 0.973/0.991, gnd->C 0.000/0.000)  | random fig->C 0.000/0.000 (max draw 0.000/0.000)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha  10: edit fig->C 0.146/0.158  gnd unchanged 0.843/0.849  (fig=A 0.666/0.665, gnd->C 0.104/0.103)  | random fig->C 0.000/0.000 (max draw 0.001/0.000)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha  30: edit fig->C 0.249/0.257  gnd unchanged 0.538/0.563  (fig=A 0.508/0.459, gnd->C 0.243/0.241)  | random fig->C 0.071/0.080 (max draw 0.074/0.084)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha 100: edit fig->C 0.212/0.223  gnd unchanged 0.499/0.519  (fig=A 0.543/0.494, gnd->C 0.233/0.228)  | random fig->C 0.192/0.205 (max draw 0.196/0.208)  | edit>=.8/.8 both False  random<=.1 False  refuted(kappa_sem,kappa_pos) False,False
+
+--- OLMo-2-1124-7B  seeds [0, 1, 2]  layers/seed [{'sel': 8, 'two_thirds': 21}, {'sel': 5, 'two_thirds': 21}, {'sel': 5, 'two_thirds': 21}]  (nlayers 32)
+  layer sel [8, 5, 5]: E43 whole-probe converse fig kappa_sem 0.057 kappa_pos -2.424 role acc 0.858
+    unedited: fig acc can/conv 0.618/0.816  gnd acc 0.875/0.644
+    alpha   1: edit fig->C 0.000/0.000  gnd unchanged 0.894/0.688  (fig=A 0.565/0.773, gnd->C 0.000/0.000)  | random fig->C 0.000/0.000 (max draw 0.000/0.000)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha  10: edit fig->C 0.359/0.336  gnd unchanged 0.553/0.554  (fig=A 0.123/0.119, gnd->C 0.341/0.337)  | random fig->C 0.006/0.003 (max draw 0.007/0.004)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha  30: edit fig->C 0.453/0.444  gnd unchanged 0.308/0.317  (fig=A 0.238/0.240, gnd->C 0.456/0.445)  | random fig->C 0.289/0.282 (max draw 0.300/0.290)  | edit>=.8/.8 both False  random<=.1 False  refuted(kappa_sem,kappa_pos) False,False
+    alpha 100: edit fig->C 0.468/0.467  gnd unchanged 0.279/0.291  (fig=A 0.251/0.242, gnd->C 0.463/0.465)  | random fig->C 0.332/0.324 (max draw 0.338/0.334)  | edit>=.8/.8 both False  random<=.1 False  refuted(kappa_sem,kappa_pos) False,False
+  layer two_thirds [21, 21, 21]: E43 whole-probe converse fig kappa_sem -0.029 kappa_pos 0.824 role acc 0.850
+    unedited: fig acc can/conv 0.618/0.816  gnd acc 0.875/0.644
+    alpha   1: edit fig->C 0.000/0.000  gnd unchanged 0.905/0.686  (fig=A 0.542/0.782, gnd->C 0.000/0.000)  | random fig->C 0.000/0.000 (max draw 0.000/0.000)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha  10: edit fig->C 0.081/0.093  gnd unchanged 0.904/0.647  (fig=A 0.172/0.545, gnd->C 0.057/0.084)  | random fig->C 0.001/0.000 (max draw 0.001/0.000)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha  30: edit fig->C 0.231/0.272  gnd unchanged 0.673/0.479  (fig=A 0.257/0.412, gnd->C 0.189/0.245)  | random fig->C 0.028/0.026 (max draw 0.033/0.030)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+    alpha 100: edit fig->C 0.267/0.295  gnd unchanged 0.539/0.393  (fig=A 0.345/0.424, gnd->C 0.239/0.275)  | random fig->C 0.087/0.086 (max draw 0.096/0.092)  | edit>=.8/.8 both False  random<=.1 True  refuted(kappa_sem,kappa_pos) False,False
+
+REGISTERED REFUTATION RULE, any (model, layer, alpha) cell refuted: False
+
+=== E43b (b): role assignment vs behavior (converse sentences of new nouns; probes fitted on both phrasings; seed mean)
+model | probe | role acc fig / gnd (conv) | kappa_sem fig / gnd (conv) | kappa_pos fig (conv) | answers: fig acc / gnd acc / both (canonical ; converse)
+gpt2-large | whole [[21, 'phrase'], [18, 'carrier'], [21, 'carrier']] | 0.855 / 0.859 | 0.093 / 0.104 | -4.65 | 0.179 / 0.837 / 0.040 ; 0.857 / 0.180 / 0.058  (n/seed 881)
+gpt2-large | period [[21, 'carrier'], [21, 'carrier'], [21, 'carrier']] | 0.913 / 0.699 | 0.086 / -0.244 | -6.42 | 0.179 / 0.837 / 0.040 ; 0.857 / 0.180 / 0.058  (n/seed 881)
+  prediction check gpt2-large: whole-probe converse role acc (mean fig,gnd) 0.857 >= 0.8: True;  < 0.65 (E11 reading does not replicate): False;  converse answer acc fig/gnd both <= 0.65 (my reading of 'near 0.5'): False; mean of fig and gnd answer acc can/conv 0.508/0.518; both-correct 0.040/0.058 (the 'near 0.5' criterion is not registered numerically)
+pythia-1.4b | whole [[8, 'carrier'], [6, 'carrier'], [8, 'carrier']] | 0.887 / 0.900 | 0.049 / 0.091 | -2.23 | 0.236 / 0.796 / 0.058 ; 0.877 / 0.184 / 0.066  (n/seed 734)
+pythia-1.4b | period [[14, 'carrier'], [12, 'carrier'], [14, 'carrier']] | 0.888 / 0.731 | 0.007 / -0.217 | -0.42 | 0.236 / 0.796 / 0.058 ; 0.877 / 0.184 / 0.066  (n/seed 734)
+  prediction check pythia-1.4b: whole-probe converse role acc (mean fig,gnd) 0.894 >= 0.8: True;  < 0.65 (E11 reading does not replicate): False;  converse answer acc fig/gnd both <= 0.65 (my reading of 'near 0.5'): False; mean of fig and gnd answer acc can/conv 0.516/0.530; both-correct 0.058/0.066 (the 'near 0.5' criterion is not registered numerically)
+pythia-1.4b@step0 (E43 random control) | whole | 0.495 / 0.499 | -0.585 / -0.569 | 15.41 | answers not run (no behavior to score)
+pythia-1.4b@step0 (E43 random control) | period | 0.515 / 0.501 | -0.477 / -0.469 | 11.88 | answers not run (no behavior to score)
