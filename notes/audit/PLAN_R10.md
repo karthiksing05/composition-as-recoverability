@@ -108,3 +108,12 @@ the words between them excluded; (P3) the period token alone; (P4) the two noun 
 Reading: the registered thresholds (>= 0.8 both directions / < 0.6 everywhere) apply to P2. A pass on P1 alone is
 reported as "the relation word's code is causal", not as a role variable in the state. P3 and P4 locate the
 variable. Full-replacement ceilings are reported per position set.
+
+## E50 amendment (registered 2026-12-02 after the Opus review, before any run)
+Reason: with slots in random order and colour as role, a linear probe must multiply shape by colour, so linear kappa
+< 0.3 is expected even of an encoder that keeps each object whole. Controls on the cached E50 box features, same
+splits, references and floors: (a) MLP probe (hidden 256, the E45 MLP-probe recipe) per encoder; (b) constructed
+box states through the E50 readout: per-object [e(shape); colour one-hot] (additive tag) and e(shape) (x) colour
+(tensor tag). Expected: (b) additive near the floor, tensor near 1. Reading: MLP kappa >= 0.7 in trained encoders
+means the vision tower keeps the binding nonlinearly and the paper drops "binding in the language model" for vision;
+MLP kappa < 0.3 keeps the weak-form reading; between = partial. Also report each VLM's option-position bias.
