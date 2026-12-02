@@ -291,7 +291,7 @@ SCAN, COGS and VISOR score the weak form on training parts \citep{lake2018,kim20
 
 \textbf{Designing for decomposition.} A strongly compositional network needs room for every part (Propositions~\ref{prop:ceiling}--\ref{prop:depth}), a relation invertible on its outputs (Proposition~\ref{prop:fiber}) and role codes that follow meaning. Shared role codes give all three with one vector per part, a simple inductive bias that scaffolds later procedures.
 
-\textbf{A benchmark for the strong form} holds parts out of every fitted procedure, the probe included; scores the output and $\kappa$ of a fixed probe of the state before any question, beside random weights; moves roles by paraphrase or scene; and tests capabilities that need parts back (Table~\ref{tab:capabilities}), which here rest on small networks (Appendix~\ref{app:limits}).
+\textbf{A benchmark for the strong form} holds parts out of every fitted procedure, the probe included, and tests capabilities that need parts back (Table~\ref{tab:capabilities}). On toy text, scenes and streams, the one-role edit separates the forms: references pass it and no aptly trained transformer or Mamba-2 does (Appendix~\ref{app:partsback}).
 
 %=====================================================================
 \section*{Impact Statement}
