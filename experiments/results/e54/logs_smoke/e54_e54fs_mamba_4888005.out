@@ -1,0 +1,22 @@
+02:24:15 == L_mamba_V8_sc0.1_s0 plain cfg 0 (384, 12, 0.0003, 0, 0) train n 2000
+02:29:00 cfg/plain/0 {'cfg': (384, 12, 0.0003, 0, 0), 'params': 11374544, 'id': 1.0, 'w': 1.0, 'val': {'fig': 0.0, 'gnd': 0.0, 'acc': 0.0, 'mse': 2.3585474491119385}, 'train_s': 284.05599069595337}
+02:29:07 selected cfg 0 (384, 12, 0.0003, 0, 0) layer 5 ok
+02:29:08 W {'ID/canon': 1.0, 'ID/conv': 1.0, 'W/canon': 1.0, 'W/conv': 1.0}
+02:29:08 S1 k0 {'canon': {'fig': 0.0, 'gnd': 0.0, 'mean': 0.0}, 'conv': {'fig': 0.0, 'gnd': 0.0, 'mean': 0.0}}
+02:32:56 S1 k1/k4 {'k1': {'canon': 0.238, 'conv': 0.24}, 'k4': {'canon': 0.473, 'conv': 0.473}}
+02:38:13 S2 {8: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.0, 'min_gnd_kept': 0.0}, 16: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.0, 'min_gnd_kept': 0.0}, 32: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.0, 'min_gnd_kept': 0.0}}
+02:38:13 S2 patch {'canon': {'fig_to_donor': 0.0, 'gnd_to_donor': 0.0, 'fig_kept': 0.0, 'gnd_kept': 0.0}, 'conv': {'fig_to_donor': 0.0, 'gnd_to_donor': 0.0, 'fig_kept': 0.0, 'gnd_kept': 0.0}}
+02:38:15 S3 {'canon_seen': (1.0, 0.0), 'conv_seen': (0.87, 0.0), 'canon_heldout': (1.0, 0.0), 'conv_heldout': (0.887, 0.0)}
+02:38:27 S5 {'all': 0.756}
+02:44:36 S4 {'plain': (0.0, 1.0), 'replay': (0.0, 1.0)}
+02:44:36 done /coc/flash10/ksingara3/compositionality-theory/experiments/results/e54/stage1f_L_mamba_V8_sc0.1_s0.json
+02:44:43 == T_mamba_V8_sc0.1_s0 plain cfg 0 (384, 12, 0.0003, 0, 0) train n 2000
+02:49:08 cfg/plain/0 {'cfg': (384, 12, 0.0003, 0, 0), 'params': 11356880, 'id': 1.0, 'w': 1.0, 'val': {'fig': 0.7555555701255798, 'gnd': 0.7388889193534851, 'acc': 0.7472222447395325, 'mse': 1.4500303268432617}, 'train_s': 264.3481526374817}
+02:49:12 selected cfg 0 (384, 12, 0.0003, 0, 0) layer 3 ok
+02:49:12 W {'ID/T': 1.0, 'W/T': 1.0}
+02:49:13 S1 k0 {'T': {'fig': 0.7359375357627869, 'gnd': 0.7203125357627869, 'mean': 0.7281250357627869}}
+02:53:38 S1 k1/k4 {'k1': {'T': 0.881}, 'k4': {'T': 0.938}}
+02:55:41 S2 {8: {'pass_': False, 'ctrl_ok': False, 'min_fig_to_C': 0.24500000476837158, 'min_gnd_kept': 0.6033333539962769}, 16: {'pass_': False, 'ctrl_ok': False, 'min_fig_to_C': 0.2616666853427887, 'min_gnd_kept': 0.574999988079071}, 32: {'pass_': False, 'ctrl_ok': False, 'min_fig_to_C': 0.2666666805744171, 'min_gnd_kept': 0.6000000238418579}}
+02:56:02 S5 {'T': 0.783}
+03:02:37 S4 {'plain': (0.0, 0.999), 'replay': (0.0, 1.0)}
+03:02:37 done /coc/flash10/ksingara3/compositionality-theory/experiments/results/e54/stage1f_T_mamba_V8_sc0.1_s0.json

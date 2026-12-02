@@ -1,0 +1,32 @@
+02:24:15 == L_t5_V8_sc0.1_s0 plain cfg 0 (384, 6, 0.0003, 0, 0) train n 2000
+02:26:40 cfg/plain/0 {'cfg': (384, 6, 0.0003, 0, 0), 'params': 15387434, 'id': 1.0, 'w': 0.6312500238418579, 'val': {'fig': 0.0, 'gnd': 0.0, 'acc': 0.0, 'mse': 2.5100295543670654}, 'train_s': 144.38783526420593}
+02:26:41 selected cfg 0 (384, 6, 0.0003, 0, 0) layer 6 ok
+02:26:41 W {'ID/canon': 1.0, 'ID/conv': 1.0, 'W/canon': 0.627, 'W/conv': 0.662}
+02:26:41 S1 k0 {'canon': {'fig': 0.0, 'gnd': 0.0, 'mean': 0.0}, 'conv': {'fig': 0.0, 'gnd': 0.0, 'mean': 0.0}}
+02:28:55 S1 k1/k4 {'k1': {'canon': 0.425, 'conv': 0.445}, 'k4': {'canon': 0.625, 'conv': 0.628}}
+02:29:54 S2 {8: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.0, 'min_gnd_kept': 0.0}, 16: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.0, 'min_gnd_kept': 0.0}, 32: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.0, 'min_gnd_kept': 0.0}}
+02:29:54 S2 patch {'canon': {'fig_to_donor': 0.0, 'gnd_to_donor': 0.0, 'fig_kept': 0.0, 'gnd_kept': 0.0}, 'conv': {'fig_to_donor': 0.0, 'gnd_to_donor': 0.0, 'fig_kept': 0.0, 'gnd_kept': 0.0}}
+02:29:55 S3 {'canon_seen': (1.0, 0.0), 'conv_seen': (0.35, 0.0), 'canon_heldout': (1.0, 0.0), 'conv_heldout': (0.323, 0.0)}
+02:30:08 S5 {'all': 0.169}
+02:33:00 S4 {'plain': (-0.368, 1.0), 'replay': (-0.368, 1.0)}
+02:33:00 done /coc/flash10/ksingara3/compositionality-theory/experiments/results/e54/stage1f_L_t5_V8_sc0.1_s0.json
+02:33:08 == S_t5_V8_sc0.1_s0 plain cfg 0 (384, 6, 0.0003, 0, 0) train n 2000
+02:35:17 cfg/plain/0 {'cfg': (384, 6, 0.0003, 0, 0), 'params': 15370922, 'id': 0.9933333396911621, 'w': 0.9761111338933309, 'val': {'fig': 0.5133333206176758, 'gnd': 0.6155555844306946, 'acc': 0.5644444227218628, 'mse': 1.8150140047073364}, 'train_s': 126.5056893825531}
+02:35:17 selected cfg 0 (384, 6, 0.0003, 0, 0) layer 6 ok
+02:35:19 W {'ID/fixed': 1.0, 'ID/moved': 0.99, 'ID/occ': 0.998, 'W/fixed': 1.0, 'W/moved': 0.912, 'W/occ': 0.988}
+02:35:21 S1 k0 {'fixed': {'fig': 0.45781251788139343, 'gnd': 0.5453125238418579, 'mean': 0.5015625208616257}, 'moved': {'fig': 0.41875001788139343, 'gnd': 0.4781250059604645, 'mean': 0.44843751192092896}, 'occ': {'fig': 0.4765625, 'gnd': 0.5640625357627869, 'mean': 0.5203125178813934}}
+02:37:28 S1 k1/k4 {'k1': {'fixed': 0.659, 'moved': 0.587, 'occ': 0.64}, 'k4': {'fixed': 0.712, 'moved': 0.652, 'occ': 0.728}}
+02:38:22 S2 {8: {'pass_': False, 'ctrl_ok': False, 'min_fig_to_C': 0.34333333373069763, 'min_gnd_kept': 0.4633333384990692}, 16: {'pass_': False, 'ctrl_ok': False, 'min_fig_to_C': 0.3733333349227905, 'min_gnd_kept': 0.4766666889190674}, 32: {'pass_': False, 'ctrl_ok': False, 'min_fig_to_C': 0.3683333396911621, 'min_gnd_kept': 0.48500001430511475}}
+02:38:54 S5 {'fixed': 0.149, 'moved': -0.081, 'occ': 0.154}
+02:42:11 S4 {'plain': (-0.011, 0.988), 'replay': (-0.014, 0.979)}
+02:42:11 done /coc/flash10/ksingara3/compositionality-theory/experiments/results/e54/stage1f_S_t5_V8_sc0.1_s0.json
+02:42:17 == T_t5_V8_sc0.1_s0 plain cfg 0 (384, 6, 0.0003, 0, 0) train n 2000
+02:44:16 cfg/plain/0 {'cfg': (384, 6, 0.0003, 0, 0), 'params': 15369770, 'id': 1.0, 'w': 0.9891666769981384, 'val': {'fig': 0.7100000381469727, 'gnd': 0.6822222471237183, 'acc': 0.6961111426353455, 'mse': 1.5325641632080078}, 'train_s': 117.79143285751343}
+02:44:16 selected cfg 0 (384, 6, 0.0003, 0, 0) layer 6 ok
+02:44:16 W {'ID/T': 1.0, 'W/T': 0.994}
+02:44:16 S1 k0 {'T': {'fig': 0.6875, 'gnd': 0.698437511920929, 'mean': 0.6929687559604645}}
+02:46:15 S1 k1/k4 {'k1': {'T': 0.891}, 'k4': {'T': 0.975}}
+02:47:02 S2 {8: {'pass_': False, 'ctrl_ok': False, 'min_fig_to_C': 0.3516666889190674, 'min_gnd_kept': 0.3799999952316284}, 16: {'pass_': False, 'ctrl_ok': False, 'min_fig_to_C': 0.34333333373069763, 'min_gnd_kept': 0.37833333015441895}, 32: {'pass_': False, 'ctrl_ok': False, 'min_fig_to_C': 0.3516666889190674, 'min_gnd_kept': 0.3816666901111603}}
+02:47:10 S5 {'T': 0.202}
+02:49:56 S4 {'plain': (-0.008, 1.0), 'replay': (-0.008, 1.0)}
+02:49:56 done /coc/flash10/ksingara3/compositionality-theory/experiments/results/e54/stage1f_T_t5_V8_sc0.1_s0.json
