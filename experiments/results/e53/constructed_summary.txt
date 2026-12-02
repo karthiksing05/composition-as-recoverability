@@ -1,0 +1,19 @@
+E53(a) constructed states through the E43 probe protocol (mean over 3 seeds x 5 relations x fig/gnd targets; sd over those 30 cells)
+converse sentences:
+           role_acc           rec        kappa_sem        kappa_shuf        rec_shuf       
+               mean    std   mean    std      mean    std       mean    std     mean    std
+state                                                                                      
+canon         1.000  0.000  1.000  0.000     1.000  0.000      1.000  0.000    0.442  0.015
+copy          0.503  0.044  0.428  0.012    -0.041  0.019      0.004  0.031    0.425  0.012
+sum           0.504  0.021  0.450  0.008     0.000  0.000      0.009  0.010    0.445  0.008
+tensor        1.000  0.000  1.000  0.000     1.000  0.000      1.000  0.000    0.430  0.024
+tensor_pos    0.499  0.039  0.443  0.013    -0.013  0.018      0.007  0.025    0.439  0.012
+canonical sentences:
+            role_acc  kappa_sem
+state                          
+canon          1.000      1.000
+copy           0.496     -0.044
+sum            0.498      0.000
+tensor         1.000      1.000
+tensor_pos     0.495     -0.014
+reference rec: ref_sum 0.450  ref_sem 1.000 (converse, mean)

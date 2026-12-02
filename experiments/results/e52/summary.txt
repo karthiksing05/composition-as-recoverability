@@ -1,0 +1,9 @@
+E52 (FLUX.1-schnell): SKIPPED, not run.  Registered rule (notes/audit/PLAN_R10.md, Common rules): run only if released without a gated license; no gated licenses accepted.
+Check, 2026-12-01, via the Hugging Face API without credentials:
+  https://huggingface.co/api/models/black-forest-labs/FLUX.1-schnell  -> "gated":"auto"  (saved: hf_api_check.json)
+  https://huggingface.co/black-forest-labs/FLUX.1-schnell/resolve/main/model_index.json -> HTTP 401 without accepting the terms (saved: hf_anon_resolve.txt)
+  No local copy in /coc/flash10/ksingara3/hf_cache.
+The repository is gated ("auto" = access after accepting the license on the model page); the license was not accepted.
+experiments/e35_dit.py already records the same finding from round 7: "FLUX.1-schnell ... its repository is gated for this account, so Lumina-Image-2.0 takes its place."
+No E31/E35 run on FLUX.  The registered prediction (figure placed in both phrasings >= 0.65 vs <= 0.56 for SD 1.5) is therefore untested; the Lumina result (E31/E35, already logged) remains the joint-attention evidence.
+To run: the account owner accepts the license at huggingface.co/black-forest-labs/FLUX.1-schnell and provides an HF token; protocol commands are e31_diffusion_generate.py, e31_score.py, e31_analyze.py and e35_dit.py with a FLUX entry added to REPOS.

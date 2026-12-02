@@ -1,0 +1,49 @@
+=== E34 kappa (G2 readout, cond fixed and rand) against layer: per (system, layer position) the (code[, timestep]) with the best validation R2 per seed, kappa on fresh, mean over seeds
+           system  cond readout  selected_kappa  best_layer_kappa  worst_layer_kappa  n_layers
+     clip-b32-img fixed      G2           0.810             0.810              0.447         4
+     clip-h14-img fixed      G2           0.892             0.892             -0.020         4
+         dinov2-l fixed      G2           0.906             0.906              0.639         4
+           lumina fixed      G2           0.882             0.882              0.850         4
+           pixart fixed      G2           0.827             0.827              0.501         4
+rand-clip-b32-img fixed      G2           0.683             0.681              0.667         4
+    rand-dinov2-l fixed      G2           0.628             0.628              0.566         4
+             sd15 fixed      G2           0.730             0.730              0.181         5
+    siglip-so400m fixed      G2           0.933             0.933              0.661         4
+     clip-b32-img  rand      G2           0.244             0.244             -0.456         4
+     clip-h14-img  rand      G2           0.242             0.242             -0.432         4
+         dinov2-l  rand      G2           0.415             0.415             -0.064         4
+           lumina  rand      G2           0.205             0.205              0.058         4
+           pixart  rand      G2          -0.073            -0.073             -0.292         4
+rand-clip-b32-img  rand      G2          -0.662            -0.662             -0.708         4
+    rand-dinov2-l  rand      G2          -0.165            -0.165             -0.217         4
+             sd15  rand      G2          -0.056            -0.056             -0.650         5
+    siglip-so400m  rand      G2           0.449             0.449              0.167         4
+     clip-b32-img  rand    OBJr          -0.167            -0.167             -0.618         4
+     clip-h14-img  rand    OBJr          -0.166            -0.166             -0.592         4
+         dinov2-l  rand    OBJr          -0.082            -0.082             -0.220         4
+           lumina  rand    OBJr          -0.194            -0.194             -0.285         4
+           pixart  rand    OBJr          -0.376            -0.376             -0.481         4
+rand-clip-b32-img  rand    OBJr          -0.713            -0.713             -0.751         4
+    rand-dinov2-l  rand    OBJr          -0.389            -0.389             -0.415         4
+             sd15  rand    OBJr          -0.361            -0.361             -0.710         5
+    siglip-so400m  rand    OBJr          -0.124            -0.124             -0.324         4
+
+=== E43 whole probe kappa_sem (converse, figure target) against layer; code per layer by validation R2; mean over relations and seeds
+            model  selected_layer_kappa  best_layer_kappa  best_layer  worst_kappa  n_layers  role_at_best
+pythia-1.4b@step0                -0.585            -0.569           2       -0.705        12         0.494
+         Qwen3-8B                 0.065             0.068          12       -0.335        12         0.898
+   OLMo-2-1124-7B                 0.057             0.061           5       -0.181        12         0.843
+            phi-4                 0.187             0.187           7       -0.077        12         0.909
+
+=== E45 OBJr linear kappa against layer (rerun at all four extracted layers; code per layer by validation R2; mean over seeds), sum-reference and shuffled-role kappa
+           system cond  selected_kappa  selected_kappa_shuf  best_layer_kappa  worst_layer_kappa
+     clip-b32-img  occ          -0.240                0.037            -0.232             -0.638
+     clip-h14-img  occ          -0.156                0.090            -0.156             -0.598
+         dinov2-l  occ          -0.080                0.119            -0.080             -0.290
+rand-clip-b32-img  occ          -0.724                0.010            -0.724             -0.771
+    siglip-so400m  occ          -0.104                0.091            -0.104             -0.351
+     clip-b32-img  sep          -0.211                0.004            -0.211             -0.629
+     clip-h14-img  sep          -0.205                0.003            -0.205             -0.621
+         dinov2-l  sep          -0.142                0.004            -0.142             -0.235
+rand-clip-b32-img  sep          -0.717                0.001            -0.717             -0.752
+    siglip-so400m  sep          -0.151                0.004            -0.151             -0.328

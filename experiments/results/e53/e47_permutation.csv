@@ -1,0 +1,21 @@
+family,subfamily,condition,effect,n,rho,p_two,p_one
+glyph networks,"arch @ V=8, m=64","V=8 networks, new glyphs","new decoder R2 on frozen encoder (redec_trained), new glyphs",4,0.39999999999999997,0.75,0.375
+glyph networks,"arch @ V=16, m=64",k=32 sequential additions,"old pairs kept: write minus fine-tune (heldout R2, base e2)",3,1.0,0.3333333333333333,0.16666666666666666
+glyph networks,"arch @ V=16, m=64",k=32 sequential additions,added glyph rendered in a never-shown role by written vector (role2 R2),3,-1.0,0.3333333333333333,1.0
+recursive composers,"RAAM V=16, width x depth cell",deeper nesting,decomposer trained with composer (jointfresh) fresh_r2,6,0.9548637106322311,0.008333333333333333,0.008333333333333333
+image encoders,,fixed to moved photographs,"linear matcher role assignment on moved canvases (role_acc, cond rand)",6,0.8285714285714287,0.058333333333333334,0.029166666666666667
+image encoders,,fixed to moved photographs,kappa quad under moved photographs (cond rand),6,0.8857142857142858,0.03333333333333333,0.016666666666666666
+image encoders,,"caption matching, swapped places","image-text caption choice, swapped places (chance 0.50)",3,0.5,1.0,0.5
+diffusion models,,denoising classifier vs swapped places,"diffusion classifier accuracy, swapped places (mean of above, beside)",5,0.7,0.23333333333333334,0.11666666666666667
+diffusion models,,moved photographs (e34 protocol),linear matcher role assignment on moved canvases (role_acc),3,0.5,1.0,0.5
+language models,LMs,role-question states,paraphrase retrieval: converse nearest of the two-question embedding (roleq pair),6,1.0,0.002777777777777778,0.001388888888888889
+language models,LMs,harness on relation questions,"parse-harness repair, training relations: parse minus direct accuracy",5,-0.8999999999999998,0.08333333333333333,0.9916666666666667
+language models,LMs,layout harness for generation,layout-planner repair: figure in place with planner minus SD 1.5 alone (ALL),5,0.9746794344808963,0.03333333333333333,0.016666666666666666
+language models,LMs,one-role edit,"oracle edit: figure becomes C, converse sentences (fig->C)",3,1.0,0.3333333333333333,0.16666666666666666
+language models,text encoders,sentence embeddings,paraphrase retrieval: converse nearer than noun-swapped paraphrase (roles mean),8,-0.3571428571428572,0.38938492063492064,0.8200644841269841
+glyph networks,stratified,all groups,mean rho,3,0.1333333333333333,0.80485,0.40125
+recursive composers,stratified,all groups,mean rho,1,0.9548637106322311,0.0088,0.0088
+image encoders,stratified,all groups,mean rho,3,0.7380952380952381,0.009,0.0045
+diffusion models,stratified,all groups,mean rho,2,0.6,0.20755,0.1038
+language models,stratified,all groups,mean rho,5,0.3435073154676078,0.1413,0.0711
+ALL families,stratified,all groups,mean rho,14,0.46333471444685614,0.0016,0.00095

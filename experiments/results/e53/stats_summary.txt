@@ -1,0 +1,33 @@
+(1) transfer vs answer accuracy: 7 models x 4 prompts ['ground', 'main', 'reword', 'zeroshot']; r = 0.9388 (paper 0.94); within meaning models 0.9600 (paper 0.96)
+    cluster bootstrap (models, then prompts within model; 20000 draws, 20000 defined): median 0.943, 95% percentile CI [0.811, 0.992], P(r > 0.8) = 0.979
+    bootstrap over models only: 95% CI [0.816, 0.989]
+    leave-one-model-out r: -OLMo-2-1124-13B 0.932, -OLMo-2-1124-7B 0.981, -Qwen3-8B 0.926, -gpt2-large 0.932, -phi-4 0.920, -pythia-1.4b 0.942, -pythia-12b 0.933  (range 0.920 to 0.981)
+    leave-one-prompt-out r: -ground 0.937, -main 0.934, -reword 0.934, -zeroshot 0.949
+    model-level (7 prompt-averaged points): r = 0.944
+    permutation null (shuffle y over the 28 points): p(r >= obs) = 0.0000; cluster-permutation (shuffle model labels of transfer rows as blocks): 
+        block permutation over models: p(r >= obs) = 0.0010
+
+(2) E47 Spearman permutation tests (groups = family, subfamily, condition, effect measure; n >= 3)
+family | condition | effect | n | rho | p two-sided | p one-sided (rho >= obs) | permutations
+glyph networks | V=8 networks, new glyphs | new decoder R2 on frozen encoder (redec_trained), new glyphs | 4 | 0.40 | 0.750 | 0.375 | exact 24
+glyph networks | k=32 sequential additions | old pairs kept: write minus fine-tune (heldout R2, base e2) | 3 | 1.00 | 0.333 | 0.167 | exact 6
+glyph networks | k=32 sequential additions | added glyph rendered in a never-shown role by written vector (role2 R2 | 3 | -1.00 | 0.333 | 1.000 | exact 6
+recursive composers | deeper nesting | decomposer trained with composer (jointfresh) fresh_r2 | 6 | 0.95 | 0.008 | 0.008 | exact 720
+image encoders | fixed to moved photographs | linear matcher role assignment on moved canvases (role_acc, cond rand) | 6 | 0.83 | 0.058 | 0.029 | exact 720
+image encoders | fixed to moved photographs | kappa quad under moved photographs (cond rand) | 6 | 0.89 | 0.033 | 0.017 | exact 720
+image encoders | caption matching, swapped places | image-text caption choice, swapped places (chance 0.50) | 3 | 0.50 | 1.000 | 0.500 | exact 6
+diffusion models | denoising classifier vs swapped places | diffusion classifier accuracy, swapped places (mean of above, beside) | 5 | 0.70 | 0.233 | 0.117 | exact 120
+diffusion models | moved photographs (e34 protocol) | linear matcher role assignment on moved canvases (role_acc) | 3 | 0.50 | 1.000 | 0.500 | exact 6
+language models | role-question states | paraphrase retrieval: converse nearest of the two-question embedding ( | 6 | 1.00 | 0.003 | 0.001 | exact 720
+language models | harness on relation questions | parse-harness repair, training relations: parse minus direct accuracy | 5 | -0.90 | 0.083 | 0.992 | exact 120
+language models | layout harness for generation | layout-planner repair: figure in place with planner minus SD 1.5 alone | 5 | 0.97 | 0.033 | 0.017 | exact 120
+language models | one-role edit | oracle edit: figure becomes C, converse sentences (fig->C) | 3 | 1.00 | 0.333 | 0.167 | exact 6
+language models (text encoders) | sentence embeddings | paraphrase retrieval: converse nearer than noun-swapped paraphrase (ro | 8 | -0.36 | 0.389 | 0.820 | exact 40320
+
+family-level stratified permutation (statistic = mean within-group rho over groups with n >= 3; permute effect within each group; 20000 draws)
+glyph networks: groups 3, mean rho 0.133, p one-sided 0.4012, p two-sided 0.8048
+recursive composers: groups 1, mean rho 0.955, p one-sided 0.0088, p two-sided 0.0088
+image encoders: groups 3, mean rho 0.738, p one-sided 0.0045, p two-sided 0.0090
+diffusion models: groups 2, mean rho 0.600, p one-sided 0.1038, p two-sided 0.2076
+language models: groups 5, mean rho 0.344, p one-sided 0.0711, p two-sided 0.1413
+ALL families: groups 14, mean rho 0.463, p one-sided 0.0009, p two-sided 0.0016

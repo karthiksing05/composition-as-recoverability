@@ -1,0 +1,209 @@
+E53 summary (notes/audit/PLAN_R10.md; all numbers from the files named; kappa = (rec - ref_sum)/(ref_sem or ref_concat - ref_sum); "shuf" = same formula with the shuffled-role reference in place of the sum reference)
+
+(a) Constructed states through the E43 probe protocol (e53_constructed.py; no LM; 3 seeds x 5 relations x fig/gnd; details constructed_summary.txt, rows constructed_rows.json)
+E53(a) constructed states through the E43 probe protocol (mean over 3 seeds x 5 relations x fig/gnd targets; sd over those 30 cells)
+converse sentences:
+           role_acc           rec        kappa_sem        kappa_shuf        rec_shuf       
+               mean    std   mean    std      mean    std       mean    std     mean    std
+state                                                                                      
+canon         1.000  0.000  1.000  0.000     1.000  0.000      1.000  0.000    0.442  0.015
+copy          0.503  0.044  0.428  0.012    -0.041  0.019      0.004  0.031    0.425  0.012
+sum           0.504  0.021  0.450  0.008     0.000  0.000      0.009  0.010    0.445  0.008
+tensor        1.000  0.000  1.000  0.000     1.000  0.000      1.000  0.000    0.430  0.024
+tensor_pos    0.499  0.039  0.443  0.013    -0.013  0.018      0.007  0.025    0.439  0.012
+canonical sentences:
+            role_acc  kappa_sem
+state                          
+canon          1.000      1.000
+copy           0.496     -0.044
+sum            0.498      0.000
+tensor         1.000      1.000
+tensor_pos     0.495     -0.014
+reference rec: ref_sum 0.450  ref_sem 1.000 (converse, mean)
+
+(b) Shuffled-role floors (floors_summary.txt; csv: e34_floors.csv, e43_floors_*.csv, e45_floors.csv). Reruns reproduce the logged results (E34 296/296 cells, max |dkappa| 0.001; E43 whole-probe R2 max diff 0.0005; E45 30 cells, max 0.0001).
+=== E34: kappa against the sum reference and against the shuffled-role reference (selection per seed by validation R2, as agg_e34)
+reproduction vs results/e34/agg_per_seed.csv: 296 of 296 cells matched; max |kappa - kappa_orig| = 0.0010 (same layer/code in 1.00 of cells)
+readout G2:
+                         kappa_sum  kappa_shuf  ref_sum  rec_shuf  role_acc  role_acc_shuf  n
+model             cond                                                                       
+clip-b32-img      fixed      0.810       0.828    0.488     0.434     1.000          0.512  3
+                  rand       0.244       0.394    0.486     0.359     0.919          0.496  3
+clip-h14-img      fixed      0.892       0.900    0.493     0.452     1.000          0.506  3
+                  rand       0.241       0.392    0.493     0.367     0.887          0.506  3
+dinov2-l          fixed      0.906       0.913    0.487     0.448     1.000          0.522  3
+                  rand       0.415       0.512    0.488     0.387     0.973          0.507  3
+lumina            fixed      0.887       0.896    0.489     0.441     1.000          0.519  2
+                  rand       0.196       0.381    0.494     0.343     0.899          0.504  2
+pixart            fixed      0.827       0.840    0.494     0.453     1.000          0.531  3
+                  rand      -0.073       0.256    0.491     0.266     0.843          0.502  3
+rand-clip-b32-img fixed      0.683       0.731    0.487     0.396     1.000          0.517  3
+                  rand      -0.662       0.065    0.487     0.089     0.643          0.501  3
+rand-dinov2-l     fixed      0.628       0.700    0.490     0.368     1.000          0.507  3
+                  rand      -0.165       0.228    0.491     0.232     0.787          0.501  3
+sd15              fixed      0.730       0.761    0.492     0.427     1.000          0.514  3
+                  rand      -0.056       0.243    0.492     0.291     0.844          0.500  3
+siglip-so400m     fixed      0.933       0.937    0.493     0.463     1.000          0.520  3
+                  rand       0.449       0.541    0.482     0.378     0.951          0.507  3
+readout OBJr:
+                         kappa_sum  kappa_shuf  ref_sum  rec_shuf  role_acc  role_acc_shuf  n
+model             cond                                                                       
+clip-b32-img      fixed      0.343       0.395    0.488     0.443     0.990          0.496  3
+                  rand      -0.167       0.041    0.486     0.375     0.584          0.492  3
+clip-h14-img      fixed      0.233       0.286    0.493     0.455     0.973          0.489  3
+                  rand      -0.166       0.032    0.493     0.389     0.590          0.499  3
+dinov2-l          fixed      0.150       0.199    0.487     0.456     0.950          0.503  3
+                  rand      -0.082       0.054    0.487     0.413     0.655          0.499  3
+lumina            fixed      0.260       0.343    0.494     0.430     0.988          0.488  2
+                  rand      -0.203       0.060    0.494     0.352     0.680          0.504  2
+pixart            fixed      0.339       0.480    0.494     0.357     0.990          0.503  3
+                  rand      -0.376       0.016    0.491     0.287     0.525          0.499  3
+rand-clip-b32-img fixed      0.211       0.384    0.487     0.343     0.980          0.514  3
+                  rand      -0.713       0.001    0.490     0.125     0.503          0.501  3
+rand-dinov2-l     fixed     -0.243      -0.006    0.490     0.370     0.493          0.498  3
+                  rand      -0.389      -0.000    0.491     0.293     0.500          0.499  3
+sd15              fixed      0.022       0.148    0.492     0.416     0.876          0.509  3
+                  rand      -0.361       0.007    0.492     0.304     0.511          0.500  3
+siglip-so400m     fixed      0.372       0.406    0.491     0.462     0.995          0.513  3
+                  rand      -0.124       0.024    0.490     0.413     0.577          0.497  3
+readout M:
+                         kappa_sum  kappa_shuf  ref_sum  rec_shuf  role_acc  role_acc_shuf  n
+model             cond                                                                       
+clip-b32-img      fixed      0.211       0.265    0.488     0.450     0.967          0.491  3
+                  rand      -0.105       0.081    0.486     0.382     0.745          0.504  3
+clip-h14-img      fixed      0.316       0.347    0.492     0.468     0.984          0.500  3
+                  rand      -0.102       0.086    0.493     0.388     0.707          0.500  3
+dinov2-l          fixed      0.238       0.276    0.487     0.460     0.976          0.514  3
+                  rand       0.021       0.173    0.488     0.395     0.864          0.503  3
+lumina            fixed      0.426       0.483    0.494     0.438     0.996          0.501  2
+                  rand      -0.034       0.163    0.494     0.375     0.837          0.497  2
+pixart            fixed      0.390       0.513    0.494     0.366     0.993          0.502  3
+                  rand      -0.274       0.079    0.491     0.296     0.684          0.505  3
+rand-clip-b32-img fixed      0.052       0.284    0.488     0.323     0.933          0.511  3
+                  rand      -0.711      -0.000    0.490     0.127     0.499          0.501  3
+rand-dinov2-l     fixed     -0.223      -0.000    0.490     0.377     0.500          0.498  3
+                  rand      -0.473       0.004    0.491     0.248     0.501          0.498  3
+sd15              fixed      0.074       0.168    0.492     0.435     0.896          0.508  3
+                  rand      -0.321       0.016    0.492     0.318     0.545          0.494  3
+siglip-so400m     fixed      0.432       0.452    0.491     0.472     0.997          0.509  3
+                  rand      -0.042       0.111    0.491     0.404     0.759          0.498  3
+
+=== E43: whole probe at the selected (layer, code) per seed, fig+gnd targets, mean over 5 relations and seeds
+reproduction of the logged whole-probe converse R2 at the selected layer: max |diff| = 0.0005 over 12 runs
+state whole, converse sentences:
+                     rec  ref_sum  ref_sem  rec_shuf  kappa_sum  kappa_shuf   role  role_shuf  n_seeds
+model                                                                                                 
+OLMo-2-1124-7B     0.552    0.485      1.0     0.392      0.130       0.264  0.882      0.514        3
+Qwen3-8B           0.527    0.484      1.0     0.372      0.084       0.247  0.888      0.513        3
+phi-4              0.587    0.485      1.0     0.397      0.197       0.314  0.911      0.512        3
+pythia-1.4b@step0  0.164    0.469      1.0     0.165     -0.577      -0.002  0.497      0.499        3
+state period, converse sentences:
+                     rec  ref_sum  ref_sem  rec_shuf  kappa_sum  kappa_shuf   role  role_shuf  n_seeds
+model                                                                                                 
+OLMo-2-1124-7B     0.430    0.484      1.0     0.300     -0.103       0.186  0.834      0.502        3
+Qwen3-8B           0.437    0.484      1.0     0.298     -0.090       0.191  0.825      0.510        3
+phi-4              0.484    0.485      1.0     0.308     -0.003       0.243  0.897      0.505        3
+pythia-1.4b@step0  0.218    0.470      1.0     0.214     -0.477       0.004  0.506      0.498        3
+
+=== E45: OBJr linear probe, (layer, code) by validation R2 per condition and seed
+reproduction vs results/e45: 30 cells; max |kappa - kappa_orig| = 0.0001; same layer 1.00
+                        kappa  kappa_shuf  ref_sum     r2  r2_shuf  role_acc  role_acc_shuf  n
+model             cond                                                                        
+clip-b32-img      occ  -0.240       0.037    0.488  0.365    0.340     0.574          0.500  3
+                  sep  -0.211       0.004    0.488  0.379    0.377     0.497          0.492  3
+clip-h14-img      occ  -0.156       0.090    0.493  0.414    0.356     0.650          0.498  3
+                  sep  -0.205       0.003    0.493  0.389    0.387     0.490          0.491  3
+dinov2-l          occ  -0.080       0.119    0.487  0.446    0.371     0.662          0.494  3
+                  sep  -0.142       0.004    0.487  0.414    0.412     0.501          0.485  3
+rand-clip-b32-img occ  -0.724       0.010    0.490  0.120    0.111     0.525          0.499  3
+                  sep  -0.717       0.001    0.487  0.119    0.119     0.503          0.497  3
+siglip-so400m     occ  -0.104       0.091    0.492  0.439    0.383     0.662          0.499  3
+                  sep  -0.151       0.004    0.490  0.414    0.411     0.492          0.493  3
+
+(c) Statistics (stats_summary.txt, e47_permutation.csv, e16_bootstrap.json)
+(1) transfer vs answer accuracy: 7 models x 4 prompts ['ground', 'main', 'reword', 'zeroshot']; r = 0.9388 (paper 0.94); within meaning models 0.9600 (paper 0.96)
+    cluster bootstrap (models, then prompts within model; 20000 draws, 20000 defined): median 0.943, 95% percentile CI [0.811, 0.992], P(r > 0.8) = 0.979
+    bootstrap over models only: 95% CI [0.816, 0.989]
+    leave-one-model-out r: -OLMo-2-1124-13B 0.932, -OLMo-2-1124-7B 0.981, -Qwen3-8B 0.926, -gpt2-large 0.932, -phi-4 0.920, -pythia-1.4b 0.942, -pythia-12b 0.933  (range 0.920 to 0.981)
+    leave-one-prompt-out r: -ground 0.937, -main 0.934, -reword 0.934, -zeroshot 0.949
+    model-level (7 prompt-averaged points): r = 0.944
+    permutation null (shuffle y over the 28 points): p(r >= obs) = 0.0000; cluster-permutation (shuffle model labels of transfer rows as blocks): 
+        block permutation over models: p(r >= obs) = 0.0010
+
+(2) E47 Spearman permutation tests (groups = family, subfamily, condition, effect measure; n >= 3)
+family | condition | effect | n | rho | p two-sided | p one-sided (rho >= obs) | permutations
+glyph networks | V=8 networks, new glyphs | new decoder R2 on frozen encoder (redec_trained), new glyphs | 4 | 0.40 | 0.750 | 0.375 | exact 24
+glyph networks | k=32 sequential additions | old pairs kept: write minus fine-tune (heldout R2, base e2) | 3 | 1.00 | 0.333 | 0.167 | exact 6
+glyph networks | k=32 sequential additions | added glyph rendered in a never-shown role by written vector (role2 R2 | 3 | -1.00 | 0.333 | 1.000 | exact 6
+recursive composers | deeper nesting | decomposer trained with composer (jointfresh) fresh_r2 | 6 | 0.95 | 0.008 | 0.008 | exact 720
+image encoders | fixed to moved photographs | linear matcher role assignment on moved canvases (role_acc, cond rand) | 6 | 0.83 | 0.058 | 0.029 | exact 720
+image encoders | fixed to moved photographs | kappa quad under moved photographs (cond rand) | 6 | 0.89 | 0.033 | 0.017 | exact 720
+image encoders | caption matching, swapped places | image-text caption choice, swapped places (chance 0.50) | 3 | 0.50 | 1.000 | 0.500 | exact 6
+diffusion models | denoising classifier vs swapped places | diffusion classifier accuracy, swapped places (mean of above, beside) | 5 | 0.70 | 0.233 | 0.117 | exact 120
+diffusion models | moved photographs (e34 protocol) | linear matcher role assignment on moved canvases (role_acc) | 3 | 0.50 | 1.000 | 0.500 | exact 6
+language models | role-question states | paraphrase retrieval: converse nearest of the two-question embedding ( | 6 | 1.00 | 0.003 | 0.001 | exact 720
+language models | harness on relation questions | parse-harness repair, training relations: parse minus direct accuracy | 5 | -0.90 | 0.083 | 0.992 | exact 120
+language models | layout harness for generation | layout-planner repair: figure in place with planner minus SD 1.5 alone | 5 | 0.97 | 0.033 | 0.017 | exact 120
+language models | one-role edit | oracle edit: figure becomes C, converse sentences (fig->C) | 3 | 1.00 | 0.333 | 0.167 | exact 6
+language models (text encoders) | sentence embeddings | paraphrase retrieval: converse nearer than noun-swapped paraphrase (ro | 8 | -0.36 | 0.389 | 0.820 | exact 40320
+
+family-level stratified permutation (statistic = mean within-group rho over groups with n >= 3; permute effect within each group; 20000 draws)
+glyph networks: groups 3, mean rho 0.133, p one-sided 0.4012, p two-sided 0.8048
+recursive composers: groups 1, mean rho 0.955, p one-sided 0.0088, p two-sided 0.0088
+image encoders: groups 3, mean rho 0.738, p one-sided 0.0045, p two-sided 0.0090
+diffusion models: groups 2, mean rho 0.600, p one-sided 0.1038, p two-sided 0.2076
+language models: groups 5, mean rho 0.344, p one-sided 0.0711, p two-sided 0.1413
+ALL families: groups 14, mean rho 0.463, p one-sided 0.0009, p two-sided 0.0016
+
+Layer curves (layers_summary.txt; PNGs notes/audit/figs/e53_layers_{e34,e43,e45}.png)
+=== E34 kappa (G2 readout, cond fixed and rand) against layer: per (system, layer position) the (code[, timestep]) with the best validation R2 per seed, kappa on fresh, mean over seeds
+           system  cond readout  selected_kappa  best_layer_kappa  worst_layer_kappa  n_layers
+     clip-b32-img fixed      G2           0.810             0.810              0.447         4
+     clip-h14-img fixed      G2           0.892             0.892             -0.020         4
+         dinov2-l fixed      G2           0.906             0.906              0.639         4
+           lumina fixed      G2           0.882             0.882              0.850         4
+           pixart fixed      G2           0.827             0.827              0.501         4
+rand-clip-b32-img fixed      G2           0.683             0.681              0.667         4
+    rand-dinov2-l fixed      G2           0.628             0.628              0.566         4
+             sd15 fixed      G2           0.730             0.730              0.181         5
+    siglip-so400m fixed      G2           0.933             0.933              0.661         4
+     clip-b32-img  rand      G2           0.244             0.244             -0.456         4
+     clip-h14-img  rand      G2           0.242             0.242             -0.432         4
+         dinov2-l  rand      G2           0.415             0.415             -0.064         4
+           lumina  rand      G2           0.205             0.205              0.058         4
+           pixart  rand      G2          -0.073            -0.073             -0.292         4
+rand-clip-b32-img  rand      G2          -0.662            -0.662             -0.708         4
+    rand-dinov2-l  rand      G2          -0.165            -0.165             -0.217         4
+             sd15  rand      G2          -0.056            -0.056             -0.650         5
+    siglip-so400m  rand      G2           0.449             0.449              0.167         4
+     clip-b32-img  rand    OBJr          -0.167            -0.167             -0.618         4
+     clip-h14-img  rand    OBJr          -0.166            -0.166             -0.592         4
+         dinov2-l  rand    OBJr          -0.082            -0.082             -0.220         4
+           lumina  rand    OBJr          -0.194            -0.194             -0.285         4
+           pixart  rand    OBJr          -0.376            -0.376             -0.481         4
+rand-clip-b32-img  rand    OBJr          -0.713            -0.713             -0.751         4
+    rand-dinov2-l  rand    OBJr          -0.389            -0.389             -0.415         4
+             sd15  rand    OBJr          -0.361            -0.361             -0.710         5
+    siglip-so400m  rand    OBJr          -0.124            -0.124             -0.324         4
+
+=== E43 whole probe kappa_sem (converse, figure target) against layer; code per layer by validation R2; mean over relations and seeds
+            model  selected_layer_kappa  best_layer_kappa  best_layer  worst_kappa  n_layers  role_at_best
+pythia-1.4b@step0                -0.585            -0.569           2       -0.705        12         0.494
+         Qwen3-8B                 0.065             0.068          12       -0.335        12         0.898
+   OLMo-2-1124-7B                 0.057             0.061           5       -0.181        12         0.843
+            phi-4                 0.187             0.187           7       -0.077        12         0.909
+
+=== E45 OBJr linear kappa against layer (rerun at all four extracted layers; code per layer by validation R2; mean over seeds), sum-reference and shuffled-role kappa
+           system cond  selected_kappa  selected_kappa_shuf  best_layer_kappa  worst_layer_kappa
+     clip-b32-img  occ          -0.240                0.037            -0.232             -0.638
+     clip-h14-img  occ          -0.156                0.090            -0.156             -0.598
+         dinov2-l  occ          -0.080                0.119            -0.080             -0.290
+rand-clip-b32-img  occ          -0.724                0.010            -0.724             -0.771
+    siglip-so400m  occ          -0.104                0.091            -0.104             -0.351
+     clip-b32-img  sep          -0.211                0.004            -0.211             -0.629
+     clip-h14-img  sep          -0.205                0.003            -0.205             -0.621
+         dinov2-l  sep          -0.142                0.004            -0.142             -0.235
+rand-clip-b32-img  sep          -0.717                0.001            -0.717             -0.752
+    siglip-so400m  sep          -0.151                0.004            -0.151             -0.328
+
+Deviations: lumina E34 floor has 2 of 3 seeds (s2 job stayed pending ~4h and was cancelled when the session restarted; lumina rows in E34 means use seeds 0,1). E45 floor and layer curves cover the five encoders E45 logged (no diffusion). E43 features were not cached, so pass 1 of e43_falsifier was rerun (reproduction verified). E43 layer curves use the logged per-layer rows (figure target); E34 curves use block position (diffusion) or relative depth. Shuffled-role floor: role labels of fit/validation wholes swapped with prob .5 (fixed mask) and scored on true roles of fresh wholes. First constructed run used unnormalized role vectors and was discarded and rerun with unit-norm role vectors (the only edit). Cluster bootstrap resamples models then prompts within model.
