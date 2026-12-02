@@ -107,17 +107,28 @@ def interchange(hb, hs, M, r):
     return torch.cat([us[:, :r], ub[:, r:]], 1) @ M.T
 
 
+def ichg(sysm, hb, hs, M, r):
+    """interchange at rank r; frontier systems supply their own (positions where both states are statement tokens, extra channels kept)."""
+    return sysm.interchange(hb, hs, M, r) if hasattr(sysm, "interchange") else interchange(hb, hs, M, r)
+
+
 def fit_das(sysm, base, src, r, steps=300, lr=1e-2, seed=0):
     torch.manual_seed(seed)
-    lin = nn.Linear(R.DH, R.DH, bias=False).to(base["fig"].device)
+    dim = getattr(sysm, "dim", R.DH)
+    ps = [p for p in sysm.parameters() if p.requires_grad]
+    for p in ps:
+        p.requires_grad_(False)
+    lin = nn.Linear(dim, dim, bias=False).to(base["fig"].device)
     lin = nn.utils.parametrizations.orthogonal(lin)
     opt = torch.optim.Adam(lin.parameters(), lr)
     with torch.no_grad():
         hb, hs = sysm.state(base), sysm.state(src)
     for st in range(steps):
-        he = interchange(hb, hs, lin.weight.T, r)
+        he = ichg(sysm, hb, hs, lin.weight.T, r)
         loss = ((sysm.read(he, 0) - src["Tfig"]) ** 2).mean() + ((sysm.read(he, 1) - base["Tgnd"]) ** 2).mean()
         opt.zero_grad(); loss.backward(); opt.step()
+    for p in ps:
+        p.requires_grad_(True)
     return lin.weight.T.detach().clone(), float(loss)
 
 
@@ -143,13 +154,13 @@ def track_S2(ctx, fmt, sysm, rng, ranks=(8, 16, 32), n_fit=1200, n_test=600):
     tests = {gn: make_pair_batches(ctx, fmt, rng, "test", n_test, grp) for gn, grp in GROUPS[fmt]}
     for r in ranks:
         M, loss = fit_das(sysm, fb, fs, r)
-        Mr, _ = torch.linalg.qr(torch.randn(R.DH, R.DH, generator=g)); Mr = Mr.to(M.device)
+        Mr, _ = torch.linalg.qr(torch.randn(M.shape[0], M.shape[0], generator=g)); Mr = Mr.to(M.device)
         for gn, grp in GROUPS[fmt]:
             base, src = tests[gn]
             with torch.no_grad():
                 hb, hs = sysm.state(base), sysm.state(src)
-                e = edit_scores(sysm, base, src, interchange(hb, hs, M, r))
-                c = edit_scores(sysm, base, src, interchange(hb, hs, Mr, r))
+                e = edit_scores(sysm, base, src, ichg(sysm, hb, hs, M, r))
+                c = edit_scores(sysm, base, src, ichg(sysm, hb, hs, Mr, r))
             e["ctrl_fig_to_C"] = c["fig_to_C"]; e["ctrl_gnd_kept"] = c["gnd_kept"]; e["fit_loss"] = loss
             out[f"r{r}/{gn}"] = e
     # pass = some rank meets fig->C >= .8 and ground kept >= .8 in every group, with the random control <= .1
@@ -188,8 +199,9 @@ def role_acc(p, tg, ot):
 
 
 def states(sysm, b, bs=1000):
+    fn = getattr(sysm, "feat", None) or sysm.state     # frontier: E43 features (part spans, relation token, final token) at the chosen layer
     with torch.no_grad():
-        return torch.cat([sysm.state(R.sub(b, torch.arange(i, min(i + bs, b["n"]), device=b["fig"].device))) for i in range(0, b["n"], bs)])
+        return torch.cat([fn(R.sub(b, torch.arange(i, min(i + bs, b["n"]), device=b["fig"].device))) for i in range(0, b["n"], bs)])
 
 
 def mlp_r2(Xf, Tf, Xv, Tv, Xt, Tt, seed=0, epochs=120):
@@ -335,4 +347,91 @@ def track_S4(ctx, fmt, sysm, btrain, rng, steps=500, n_stage=1000, replay=0.1, n
             s.eval()
             hist.append(dict(stage=k, old_W=acc(s, bW)["acc"], added=acc(s, add_eval(k))["acc"]))
         out[mode] = dict(W_before=before, W_after=hist[-1]["old_W"], drop=before - hist[-1]["old_W"], added_after=hist[-1]["added"], stages=hist)
+    return out
+
+
+# ---------------------------------------------------------------- Amendment A1 status of the S3 held-out-pairing item
+A1_STATUS = "/coc/flash10/ksingara3/compositionality-theory/experiments/results/e54/a1_status.json"
+
+
+def s3_status():
+    """'in' (R2 >= 0.8 on held-out (word order, relation) pairings at the A1 re-gate), 'left' (item leaves the benchmark; S3 is then the
+    canonical-to-converse transfer on seen templates), or 'pending' (gate not yet run).  Written by e54_gate.py; thresholds untouched."""
+    import json, os
+    return json.load(open(A1_STATUS)).get("S3_heldout_item", "pending") if os.path.exists(A1_STATUS) else "pending"
+
+
+def s3_headline(s3):
+    """S3 headline value: min over seen cells always; held-out cells counted only while the item is not 'left'."""
+    cells = [k for k in s3 if not k.endswith("heldout") or s3_status() != "left"]
+    return min(min(s3[k]["role_transfer"], s3[k]["ans"]) for k in cells)
+
+
+# ---------------------------------------------------------------- S1 at k in {1, 4} (A6: systems whose parameters read part content)
+def _s1_score(ctx, fmt, sysm, rng, pn, pool, per=10):
+    """accuracy of the answer about the new part in its role, per group, for parts pn (same protocol as track_S1)."""
+    out = {}
+    for gn, grp in GROUPS[fmt]:
+        res = {}
+        for role in ("fig", "gnd"):
+            ip = np.repeat(np.arange(len(pn)), per); iq = rng.integers(0, len(pool), len(ip))
+            bad = np.all(pool[iq] == pn[ip], axis=tuple(range(1, pool.ndim))); iq = np.where(bad, 0, iq)
+            p, q = pn[ip], pool[iq]
+            b = wholes(ctx, fmt, rng, p if role == "fig" else q, q if role == "fig" else p, grp, pool=pool)
+            res[role] = acc(sysm, b)[role]
+        out[gn] = res
+    return out
+
+
+def track_S1_adapt(ctx, fmt, sysm, rng, ks=(1, 4), steps=100, lrs=(1e-4, 3e-4, 1e-3), grp=8, seed=0):
+    """each group of `grp` parts of P_test enters through k wholes with the part in the figure role (train partners) and a fixed budget
+    of `steps` full fine-tune steps; the lr is chosen per k on P_val parts (same protocol); then the part is queried in BOTH roles with
+    new partners.  Parts are adapted in separate groups of 8 (a deviation from one adaptation per part, flagged in the results)."""
+    PT, Pt, Pv = PA(ctx, fmt)["train"], PA(ctx, fmt)["test"], PA(ctx, fmt)["val"]
+    out = {}
+    def run(parts, k, lr, tag):
+        sc = {}; poolA = None
+        for g0 in range(0, len(parts), grp):
+            pn = parts[g0:g0 + grp]; pool = np.concatenate([PT, pn]) if tag == "val" else np.concatenate([PT, Pt])
+            ip = np.repeat(np.arange(len(pn)), k); iq = rng.integers(0, len(PT), len(ip))
+            ad = wholes(ctx, fmt, rng, pn[ip], PT[iq], None, pool=np.concatenate([PT, pn]))
+            s = copy.deepcopy(sysm); s.train()
+            R.train(s, ad, steps, bs=min(32, ad["n"]), lr=lr, seed=seed + g0)
+            s.eval()
+            r = _s1_score(ctx, fmt, s, rng, pn, pool)
+            for gn, v in r.items():
+                for role, x in v.items():
+                    sc.setdefault(gn, {}).setdefault(role, []).append(x)
+            del s
+        return {gn: {role: float(np.mean(x)) for role, x in v.items()} for gn, v in sc.items()}
+    for k in ks:
+        val = {lr: run(Pv, k, lr, "val") for lr in lrs}
+        best = max(lrs, key=lambda lr: np.mean([x for v in val[lr].values() for x in v.values()]))
+        res = run(Pt, k, best, "test")
+        for gn in res:
+            res[gn]["mean"] = (res[gn]["fig"] + res[gn]["gnd"]) / 2
+        out[f"k{k}"] = dict(lr=best, steps=steps, val_mean={str(lr): float(np.mean([x for v in val[lr].values() for x in v.values()])) for lr in lrs}, groups=res)
+    return out
+
+
+# ---------------------------------------------------------------- S2 positional patch (L, systems with token positions)
+@torch.no_grad()
+def track_S2_patch(ctx, fmt, sysm, rng, n_test=600):
+    """patch the first-mentioned span's states (layer of S2, 4 positions) with the donor whole's first-mentioned span; the donor is the
+    source's first-mentioned part.  Rates: figure answer = donor, ground answer = donor (E43: canonical edits the figure, converse the ground)."""
+    assert fmt == "L"
+    out = {}
+    for gn, grp in GROUPS[fmt]:
+        base, src = make_pair_batches(ctx, fmt, rng, "test", n_test, grp)
+        hb, hs = sysm.state(base), sysm.state(src)
+        sb = (base["span"][:, 0] > 0).float().argmax(1); ss = (src["span"][:, 0] > 0).float().argmax(1)
+        h = hb.clone(); ar = torch.arange(len(h), device=h.device); d = sysm.dim
+        for k in range(D.NA):
+            h[ar, sb + k, :d] = hs[ar, ss + k, :d]
+        p0, p1 = sysm.read(h, 0), sysm.read(h, 1)
+        pf, pg = p0.reshape(-1, D.NA, D.NV).argmax(-1), p1.reshape(-1, D.NA, D.NV).argmax(-1)
+        don = torch.where(src["fig"][:, None] == 0, src["fvals"], src["gvals"])      # the source whole's first-mentioned part
+        f = lambda x: float(x.float().mean())
+        out[gn] = dict(fig_to_donor=f((pf == don).all(1)), gnd_to_donor=f((pg == don).all(1)),
+                       fig_kept=f((pf == base["fvals"]).all(1)), gnd_kept=f((pg == base["gvals"]).all(1)))
     return out

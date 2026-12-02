@@ -185,6 +185,8 @@ class Sys(nn.Module):
 
 def train(sysm, b, steps, bs=128, lr=1e-3, seed=0, log=None):
     """R1: cross-entropy of the assigner on the true role slots.  R2: end to end MSE of the two reads."""
+    if hasattr(sysm, "fit"):   # frontier systems (e54_train.Frontier) carry their native procedure (optimizer, aux loss, jitter)
+        return sysm.fit(b, steps, bs=bs, lr=lr, seed=seed, log=log)
     g = torch.Generator(device="cpu").manual_seed(seed)
     opt = torch.optim.Adam([p for p in sysm.parameters() if p.requires_grad], lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)

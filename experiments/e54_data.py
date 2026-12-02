@@ -25,11 +25,12 @@ THE, IS, SEE, SITS, PAD, SP = 42, 43, 44, 45, 46, 47
 VOCAB = 48
 TLEN = 11
 TEMPL = {  # patterns over 'F' (figure span), 'G' (ground span), 'R' (relation word) and filler token names
-    (0, False): [["F", "R", "G"], ["THE", "F", "IS", "R", "G"], ["SEE", "F", "R", "G"]],   # canonical, seen templates
-    (1, False): [["G", "R", "F"], ["THE", "G", "IS", "R", "F"], ["SEE", "G", "R", "F"]],   # converse (relation word R' = converse)
-    (0, True): [["R", "G", "SITS", "F"]],                                                  # canonical, held-out word order
-    (1, True): [["R", "F", "SITS", "G"]],                                                  # converse, held-out word order
+    # Amendment A1: 4 word orders per phrasing, all seen in training; the held-out item is a held-out PAIRING of a word order with a
+    # relation word (WITHHELD below), every order and every relation word appearing in training with other partners.
+    0: [["F", "R", "G"], ["THE", "F", "IS", "R", "G"], ["SEE", "F", "R", "G"], ["R", "G", "SITS", "F"]],   # canonical
+    1: [["G", "R", "F"], ["THE", "G", "IS", "R", "F"], ["SEE", "G", "R", "F"], ["R", "F", "SITS", "G"]],   # converse (relation word R' = converse)
 }
+WITHHELD = {t: ((t + 3) % N_REL, (t + 4) % N_REL) for t in range(4)}   # relation indices withheld from word order t in training
 FILL = dict(THE=THE, IS=IS, SEE=SEE, SITS=SITS)
 
 CANVAS = 48
@@ -92,18 +93,21 @@ def split_pairs(V, seed=54):
 
 # ------------------------------------------------------------------ L
 def gen_L(rng, fv, gv, phr=None, held=False):
-    """fv, gv: (n, 4) figure / ground bundles.  phr (n,) 0 canonical / 1 converse (random if None); held -> held-out word order.
+    """fv, gv: (n, 4) figure / ground bundles.  phr (n,) 0 canonical / 1 converse (random if None); held -> held-out (word order, relation word) pairings (Amendment A1).
     returns dict with tok (n, 11), tok_masked, span (n, 2, 11) (rows in mention order, mean pooling), fig/gnd slot (mention order),
     first/second values, rel, phr, tmpl."""
     n = len(fv)
     phr = rng.integers(0, 2, n) if phr is None else np.broadcast_to(np.asarray(phr), (n,)).copy()
-    rel = rng.integers(0, N_REL, n)
+    rel = np.zeros(n, np.int64)
     tok = np.full((n, TLEN), PAD, np.int64); tokm = tok.copy()
     span = np.zeros((n, 2, TLEN), np.float32)
     fig = np.zeros(n, np.int64); tm = np.zeros(n, np.int64)
     for i in range(n):
-        pats = TEMPL[(int(phr[i]), bool(held))]
+        pats = TEMPL[int(phr[i])]
         t = int(rng.integers(0, len(pats))); tm[i] = t
+        wh = WITHHELD[t]
+        ok = [r for r in range(N_REL) if (r in wh) == bool(held)]      # held: only the withheld (word order, relation) pairings; else only the seen ones
+        rel[i] = ok[int(rng.integers(0, len(ok)))]
         pos, ns = 0, 0
         for el in pats[t]:
             if el in ("F", "G"):

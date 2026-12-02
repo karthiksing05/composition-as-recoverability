@@ -43,10 +43,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--V", type=int, default=8); ap.add_argument("--scale", type=float, default=0.1); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--fmts", default="L,S,T"); ap.add_argument("--steps", type=int, default=3000)
-    ap.add_argument("--kinds", default="r0,r1,r2"); ap.add_argument("--rel", action="store_true", help="DIAGNOSTIC: position-free L assigner"); ap.add_argument("--enc_steps", type=int, default=6000)
+    ap.add_argument("--suffix", default="", help="result/ckpt tag suffix (a1 = Amendment A1 held-out pairings)"); ap.add_argument("--kinds", default="r0,r1,r2"); ap.add_argument("--rel", action="store_true", help="DIAGNOSTIC: position-free L assigner"); ap.add_argument("--enc_steps", type=int, default=6000)
     a = ap.parse_args()
     dev = "cuda"
-    tag = f"V{a.V}_sc{a.scale}_s{a.seed}"
+    tag = f"V{a.V}_sc{a.scale}_s{a.seed}" + (f"_{a.suffix}" if a.suffix else "")
     os.makedirs(f"{ROOT}/experiments/results/e54", exist_ok=True)
     outp = f"{ROOT}/experiments/results/e54/stage1_{tag}.json"
     res = json.load(open(outp)) if os.path.exists(outp) else {}
