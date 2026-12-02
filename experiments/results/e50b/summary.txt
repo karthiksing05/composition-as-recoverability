@@ -1,0 +1,35 @@
+E50b: registered E50 amendment (PLAN_R10.md); mean(sd) over seeds 0-2; kappa vs floor = shuffled-role floor (5 shuffles, mean)
+
+(a) box features, linear vs MLP probe
+encoder              n      lin kappa      lin floor      MLP kappa      MLP floor MLP flr max       MLP role  E50 lin k layer/code
+clip-h14-img         3  -0.523(0.044)  -0.736(0.040)  -0.515(0.167)  -0.810(0.063)      -0.721   0.874(0.045) -0.523(0.044) L16/center,L24/full,L16/full
+dinov2-l             3  -0.353(0.084)  -0.547(0.098)   0.031(0.223)  -0.565(0.091)      -0.447   0.926(0.089) -0.353(0.084) L12/center,L6/full,L12/center
+siglip2-so400m       3  -0.365(0.212)  -0.525(0.113)   0.050(0.230)  -0.493(0.099)      -0.387   0.933(0.087) -0.365(0.212) L6/full,L13/full,L13/full
+qwen25vl-7b          3  -0.469(0.189)  -0.597(0.164)  -0.022(0.225)  -0.537(0.105)      -0.427   0.908(0.072) -0.469(0.189) L16/center,L16/full,L24/full
+llava-ov-7b          3  -0.294(0.119)  -0.536(0.103)   0.005(0.240)  -0.601(0.184)      -0.477   0.961(0.009) -0.294(0.119) L6/full,L6/full,L6/full
+rand-clip-b32-img    3  -0.965(0.092)  -0.982(0.071)  -1.014(0.066)  -1.060(0.083)      -0.987   0.542(0.038) -0.965(0.092) L9/full,L6/center,L12/full
+
+(b) constructed box states through the E50 readout (kappa, floor)
+encoder                additive lin      add floor   additive MLP      add floor     tensor lin      ten floor     tensor MLP      ten floor
+clip-h14-img           0.006(0.004)   0.006(0.009)   1.215(0.071)   0.068(0.059)   1.000(0.000)  -0.014(0.006)   1.188(0.063)   0.039(0.053)
+dinov2-l               0.011(0.011)   0.009(0.013)   1.258(0.091)   0.074(0.022)   1.000(0.000)  -0.020(0.012)   1.213(0.085)   0.037(0.018)
+siglip2-so400m         0.012(0.011)   0.011(0.013)   1.347(0.179)   0.138(0.105)   1.000(0.000)  -0.016(0.011)   1.301(0.172)   0.103(0.108)
+qwen25vl-7b            0.016(0.009)   0.018(0.009)   1.333(0.142)   0.150(0.095)   1.000(0.000)  -0.011(0.026)   1.300(0.142)   0.114(0.098)
+llava-ov-7b            0.008(0.006)   0.009(0.009)   1.258(0.101)   0.041(0.025)   1.000(0.000)  -0.021(0.003)   1.205(0.097)   0.003(0.022)
+rand-clip-b32-img      0.008(0.006)   0.009(0.012)   1.193(0.011)   0.051(0.012)   1.000(0.000)  -0.010(0.015)   1.160(0.014)   0.020(0.004)
+
+(c) VLM option-position bias (E50 per-run JSONs; forced choice A/B, both option orders, 300 queries per seed)
+qwen25vl-7b: fraction answering A 0.501(0.002); acc when gold=A 0.998(0.004), gold=B 0.996(0.004); mean logit(A)-logit(B) -0.181(0.030); per seed fracA [0.503, 0.5, 0.5]
+llava-ov-7b: fraction answering A 0.503(0.004); acc when gold=A 0.998(0.004), gold=B 0.991(0.013); mean logit(A)-logit(B) -0.172(0.026); per seed fracA [0.502, 0.508, 0.5]
+
+Registered reading (verbatim): MLP kappa >= 0.7 in trained encoders means the vision tower keeps the binding nonlinearly and the paper drops "binding in the language model" for vision; MLP kappa < 0.3 keeps the weak-form reading; between = partial.
+Expected (verbatim): (b) additive near the floor, tensor near 1.
+
+Verdict per trained encoder (MLP kappa, mean over seeds):
+  clip-h14-img: MLP kappa -0.515 (floor -0.810, excess 0.295) -> weak-form kept (<0.3)
+  dinov2-l: MLP kappa 0.031 (floor -0.565, excess 0.596) -> weak-form kept (<0.3)
+  siglip2-so400m: MLP kappa 0.050 (floor -0.493, excess 0.543) -> weak-form kept (<0.3)
+  qwen25vl-7b: MLP kappa -0.022 (floor -0.537, excess 0.514) -> weak-form kept (<0.3)
+  llava-ov-7b: MLP kappa 0.005 (floor -0.601, excess 0.606) -> weak-form kept (<0.3)
+Overall: weak-form kept (<0.3)
+Constructed-state expectation check: additive linear kappa across encoders [0.006, 0.011, 0.012, 0.016, 0.008, 0.008], tensor linear [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
