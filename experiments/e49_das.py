@@ -42,7 +42,20 @@ def layer_set(li_sel, L):
     return tags  # layer -> tags
 
 
-def make_items(ctx, st, rel, pairs, dr, tm_pair):
+PSETS = ("P1", "P2", "P3", "P4")
+
+
+def pick_pos(P, pset):
+    if pset == "P1":
+        return list(P["sent"])
+    if pset == "P2":
+        return sorted(set(P["n1"]) | set(P["n2"]) | {P["per"]})
+    if pset == "P3":
+        return [P["per"]]
+    return sorted(set(P["n1"]) | set(P["n2"]))
+
+
+def make_items(ctx, st, rel, pairs, dr, pset):
     """Items for one relation and direction dr (0: base canonical, 1: base converse).  Returns (items, drops)."""
     tok, first_tok = ctx["tok"], ctx["first_tok"]
     head = st["head"]
@@ -62,9 +75,10 @@ def make_items(ctx, st, rel, pairs, dr, tm_pair):
         PB = F.positions(ob, s0, s0 + len(sb), (s0 + a[0], s0 + a[1]), (s0 + b[0], s0 + b[1]))
         a2, b2 = spans(ts, g, f)
         PS = F.positions(os_, s0, s0 + len(ss), (s0 + a2[0], s0 + a2[1]), (s0 + b2[0], s0 + b2[1]))
-        if len(PB["sent"]) != len(PS["sent"]) or PB["sent"] != PS["sent"]:
+        pb_, ps_ = pick_pos(PB, pset), pick_pos(PS, pset)
+        if len(PB["sent"]) != len(PS["sent"]) or pb_ != ps_:
             nd["token_count"] += 1; continue
-        items.append(dict(rel=rel, f=f, g=g, pb=pb, ps=ps, pos=PB["sent"], cand=[first_tok(f), first_tok(g)]))
+        items.append(dict(rel=rel, f=f, g=g, pb=pb, ps=ps, pos=pb_, cand=[first_tok(f), first_tok(g)]))
     nd["kept"] = len(items)
     return items, nd
 
@@ -205,32 +219,36 @@ def make_pass2(outfn, args):
             te = list(st["fresh_pairs"][:args.nte])
             pairs[rel] = (tr, vv, te)
         t0 = time.time()
-        for dr in (0, 1):
+        only_l = [int(x) for x in args.only_layers.split(",")] if args.only_layers else None
+        only_d = [int(x) for x in args.only_ds.split(",")] if args.only_ds else DS
+        for pset, dr in [(p, q) for p in args.psets.split(",") for q in (0, 1)]:
             data = {"tr": [], "va": [], "te": []}
             nds = []
             for rel, st in store.items():
                 for k, pl in zip(("tr", "va", "te"), pairs[rel]):
-                    it, nd = make_items(ctx, st, rel, pl, dr, None)
+                    it, nd = make_items(ctx, st, rel, pl, dr, pset)
                     data[k] += it
-                    nds.append(dict(rel=rel, split=k, direction=dr, **nd))
-            if not any(r["direction"] == dr for r in done["drops"]):
+                    nds.append(dict(rel=rel, split=k, direction=dr, pset=pset, **nd))
+            if not any(r["direction"] == dr and r.get("pset") == pset for r in done["drops"]):
                 done["drops"] += nds
-            print(name, seed, "direction", dr, {k: len(v) for k, v in data.items()}, flush=True)
+            print(name, seed, pset, "direction", dr, {k: len(v) for k, v in data.items()}, flush=True)
             if min(len(v) for v in data.values()) == 0:
                 continue
             for li, tg in sorted(tags.items()):
-                key = f"{dr}|{li}"
+                if only_l and li not in only_l:
+                    continue
+                key = f"{pset}|{dr}|{li}"
                 if key in done["blocks"]:
                     continue
                 for k in data:
                     capture_src(tok, mod, dev, data[k], li)
-                base = dict(model=name, seed=seed, layer=li, layer_tags=tg, direction=("canon->conv", "conv->canon")[dr])
+                base = dict(model=name, seed=seed, layer=li, layer_tags=tg, pset=pset, direction=("canon->conv", "conv->canon")[dr])
                 rows, infos = [], []
                 fg, gg = evaluate(tok, mod, dev, data["te"], li, None, args.mb)
                 rows.append(summarize(data["te"], fg, gg, kind="none", d=0, **base))
                 fg, gg = evaluate(tok, mod, dev, data["te"], li, "full", args.mb)
                 rows.append(summarize(data["te"], fg, gg, kind="full", d=D, **base))
-                for d in DS:
+                for d in only_d:
                     gR = torch.Generator(device="cpu"); gR.manual_seed(seed * 1000 + li * 10 + d)
                     Qr = orth(torch.randn(D, d, generator=gR).to(dev))
                     fg, gg = evaluate(tok, mod, dev, data["te"], li, Qr, args.mb)
@@ -272,6 +290,9 @@ if __name__ == "__main__":
     ap.add_argument("--mb", type=int, default=4)
     ap.add_argument("--lr", type=float, default=0.05, help="Adam lr = lr / sqrt(D)")
     ap.add_argument("--small", action="store_true")
+    ap.add_argument("--psets", default="P1,P2,P3,P4")
+    ap.add_argument("--only_layers", default="")
+    ap.add_argument("--only_ds", default="")
     ap.add_argument("--tag", default="")
     a = ap.parse_args()
     E.ALPHAS = np.logspace(-3, 9, 25)
