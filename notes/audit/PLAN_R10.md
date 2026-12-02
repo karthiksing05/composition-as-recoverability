@@ -97,3 +97,14 @@ backbones) and E51 (SCAN models at matched in-distribution accuracy):
   beyond them.
 E49 and E50 set the language-model and vision readings (weak form vs. role variables in the state) independently of
 this rule.
+
+## E49 amendment (registered 2026-12-01 after E49 smoke runs, before any production result)
+Reason, stated openly: the smoke runs (Qwen3-8B interchange 1.00 at d = 4) swap a subspace over all sentence tokens,
+which include the relation word. With base and source sharing nouns and order of mention, the relation word alone
+fixes which noun is the figure, so an all-token swap can succeed by carrying the relation word's identity, with no
+role written onto the nouns. Added position sets, each fitted and scored separately with the same d, layers and
+controls: (P1) all sentence tokens (as registered); (P2) the two noun spans and the period, relation-word tokens and
+the words between them excluded; (P3) the period token alone; (P4) the two noun spans alone.
+Reading: the registered thresholds (>= 0.8 both directions / < 0.6 everywhere) apply to P2. A pass on P1 alone is
+reported as "the relation word's code is causal", not as a role variable in the state. P3 and P4 locate the
+variable. Full-replacement ceilings are reported per position set.
