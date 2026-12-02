@@ -1,0 +1,69 @@
+PLACEMENT (E31 scoring, thr 0.35, mean over on/above/left; both_phr = P(figure correct in canon AND conv | both detected in both), rel_acc = figure-correct share over canon+conv, conv = converse only)
+model     both_phr  rel_acc  acc_conv  detect  n_img
+sd15         0.352    0.513     0.519   0.367   3600
+sdxl         0.385    0.544     0.528   0.683    600
+pixart       0.410    0.525     0.511   0.568   1800
+lumina       0.533    0.668     0.615   0.736   1800
+sana         0.438    0.574     0.573   0.418   1800
+
+CA OF THE TEXT-CONDITIONING STATE at the layer the denoiser reads ('den'); mean over 3 relations x 3 seeds (sd in brackets)
+model    pool              CI             RS             CA    CIm(mapped)
+sd15     all    0.773(0.034)  0.421(0.079)  0.322(0.045)  0.842(0.010)
+sd15     noun   0.885(0.016)  0.181(0.025)  0.160(0.019)  0.835(0.012)
+sdxl     all    0.758(0.031)  0.372(0.082)  0.280(0.050)  0.873(0.030)
+sdxl     noun   0.913(0.015)  0.130(0.023)  0.119(0.019)  0.875(0.010)
+pixart   all    0.358(0.013)  0.524(0.038)  0.188(0.011)  0.352(0.025)
+pixart   noun   0.539(0.030)  0.338(0.042)  0.181(0.016)  0.540(0.033)
+lumina   all    0.697(0.030)  0.572(0.069)  0.397(0.030)  0.794(0.009)
+lumina   noun   0.828(0.017)  0.274(0.029)  0.227(0.019)  0.832(0.012)
+sana     all    0.699(0.029)  0.559(0.072)  0.389(0.033)  0.728(0.015)
+sana     noun   0.808(0.016)  0.304(0.019)  0.245(0.011)  0.770(0.019)
+
+CALIBRATION (constructed, same pipeline, each model's own part vectors)
+sd15: concat_meaning CA=1.000 CI=1.000 RS=1.000; sum CA=0.000 CI=1.000 RS=0.000; copy_position CA=0.497 CI=0.497 RS=1.000
+sdxl: concat_meaning CA=1.000 CI=1.000 RS=1.000; sum CA=0.000 CI=1.000 RS=0.000; copy_position CA=0.497 CI=0.497 RS=1.000
+pixart: concat_meaning CA=1.000 CI=1.000 RS=1.000; sum CA=0.000 CI=1.000 RS=0.000; copy_position CA=0.497 CI=0.497 RS=1.000
+lumina: concat_meaning CA=1.000 CI=1.000 RS=1.000; sum CA=0.000 CI=1.000 RS=0.000; copy_position CA=0.497 CI=0.497 RS=1.000
+sana: concat_meaning CA=1.000 CI=1.000 RS=1.000; sum CA=0.000 CI=1.000 RS=0.000; copy_position CA=0.498 CI=0.498 RS=1.000
+
+CA CURVES over layers (mean CA; layers q25,q50,q75,Lm1,L,den)
+sd15     all   q25=0.100 q50=0.178 q75=0.235 Lm1=0.255 L=0.301 den=0.322
+sd15     noun  q25=0.051 q50=0.113 q75=0.103 Lm1=0.105 L=0.160 den=0.160
+sdxl     all   q25=0.225 q50=0.264 q75=0.277 Lm1=0.280 L=0.320 den=0.280
+sdxl     noun  q25=0.127 q50=0.169 q75=0.130 Lm1=0.119 L=0.168 den=0.119
+pixart   all   q25=0.080 q50=0.124 q75=0.112 Lm1=0.123 L=0.188 den=0.188
+pixart   noun  q25=0.025 q50=0.067 q75=0.129 Lm1=0.175 L=0.181 den=0.181
+lumina   all   q25=0.247 q50=0.384 q75=0.358 Lm1=0.397 L=0.402 den=0.397
+lumina   noun  q25=0.112 q50=0.269 q75=0.163 Lm1=0.227 L=0.235 den=0.227
+sana     all   q25=0.287 q50=0.370 q75=0.346 Lm1=0.380 L=0.389 den=0.389
+sana     noun  q25=0.146 q50=0.278 q75=0.180 Lm1=0.214 L=0.245 den=0.245
+
+SECONDARY: CA of denoiser image tokens at a fixed mid block/timestep and fixed noise (rel 'on', one seed)
+sd15: img_grid4 CI=0.635 RS=0.232 CA=0.147; img_mean CI=0.660 RS=0.219 CA=0.145
+sdxl: img_grid4 CI=0.648 RS=0.238 CA=0.155; img_mean CI=0.684 RS=0.234 CA=0.160
+pixart: img_grid4 CI=0.615 RS=0.311 CA=0.191; img_mean CI=0.629 RS=0.295 CA=0.186
+lumina: img_grid4 CI=0.717 RS=0.215 CA=0.154; img_mean CI=0.730 RS=0.204 CA=0.149
+sana: img_grid4 CI=0.641 RS=0.516 CA=0.331; img_mean CI=0.657 RS=0.524 CA=0.344
+
+SPEARMAN rho(CA, placement) across models
+models: ['sd15', 'sdxl', 'pixart', 'lumina', 'sana'] (n=5)
+  CA[all] vs both_phr: rho=0.600 (p=0.285)
+  CA[all] vs rel_acc: rho=0.700 (p=0.188)
+  CA[all] vs rel_acc_conv: rho=0.900 (p=0.037)
+  CIm[all] vs both_phr: rho=-0.500
+  CI[all] vs both_phr: rho=-0.700
+  CA[noun] vs both_phr: rho=0.800 (p=0.104)
+  CA[noun] vs rel_acc: rho=0.600 (p=0.285)
+  CA[noun] vs rel_acc_conv: rho=0.500 (p=0.391)
+  CIm[noun] vs both_phr: rho=-0.500
+  CI[noun] vs both_phr: rho=-0.500
+  CA[img_grid4] (n=5) vs both_phr: rho=0.400
+  CA[img_mean] (n=5) vs both_phr: rho=0.400
+
+PRE-REGISTERED PREDICTIONS (PLAN_R12 E57)
+P1: rho(CA of conditioning state, both-phrasing placement) >= 0.7 over >= 5 models: n_models=5 (n>=5 met); rho(all-token)=0.6, rho(noun-token)=0.7999999999999999
+   verdict P1 (all-token CA, the headline pool): NOT supported (0.3 <= rho < 0.7)
+   verdict P1 (noun-token CA): SUPPORTED (rho >= 0.7)
+P2: lumina both-phrasing placement 0.533 vs SD1.5 0.352 (>? YES); rel_acc 0.668 vs 0.513; literal 0.56: below (both_phr), above (rel_acc)
+P2: sana both-phrasing placement 0.438 vs SD1.5 0.352 (>? YES); rel_acc 0.574 vs 0.513; literal 0.56: below (both_phr), above (rel_acc)
+P2: flux: not run (FLUX.1-schnell weights are not in the cache; repository gated for this account; no license accepted)
