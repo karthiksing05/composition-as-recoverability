@@ -144,3 +144,22 @@ Stage 4 pretrained track (Qwen3-8B, Qwen2.5-VL-7B): 4 h.  Subtotal 54 h.
 Stage 5 optional F5 DiT (V = 32, 2 seeds, S1/S3 on generated canvases scored by the frozen part encoder): 6 h, only
   if stages 0-4 finish under 54 h. Cap: 60 h.
 Scripts: experiments/e54_data.py, e54_ref.py, e54_train.py, e54_eval.py, e54_pretrained.py, e54_agg.py.
+
+## Amendment A (registered 2026-12-02 after the stage-1 gate, before any frontier model is trained)
+Gate result (efa55dc, results/e54/stage1_V8_sc0.1_s0.gate.txt): every item passes for R1 and R2 except S3 on held-out
+templates in L (R1 0.00/0.21, R2 0.00/0.00; a position-free assigner reaches 1.00 converse, 0.00-0.19 canonical).
+A1. Held-out templates as built place the figure in word orders that no training template shows, so no reference can
+    infer them; the item fails the solvability requirement. One redesign, as the gate allows: a held-out template is a
+    held-out pairing of a word order seen in training with a relation word seen in training (each word order appears
+    with some relations in training and with the others only at test). Re-gate on R2 at stage-1 scale. Below 0.8 again:
+    the held-out-template item leaves and S3 is the registered canonical-to-converse transfer on seen templates.
+A2. The perception gate applies to clean P_test glyphs (0.947 passes). Occluded readout (0.697) is reported; the S
+    occlusion items are scored relative to R0 on the same crops.
+A3. Input parity. Every frontier system that counts toward the headline receives exactly the inputs R1 and R2 receive:
+    the same frozen part codes per slot plus the same content-free side information (L: the token sequence with part
+    slots; S: box coordinates, visible fraction, scale; T: frame index). Pixel-input variants (ViT on canvases) run as
+    a secondary track and do not enter the headline count.
+A4. Budget: each frontier configuration trains for at least R2's budget (3000 steps x 128) and up to 10x it; selection
+    on validation new-part accuracy as registered.
+A5. S2 passes at the best rank in {8, 16, 32}; for L the part code is 32-dimensional, so rank 32 is the ceiling rank.
+A6. S1 at k in {1, 4} applies only to systems with parameters that read part content; R1 and R2 are scored at k = 0.
