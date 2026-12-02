@@ -163,3 +163,6 @@ A4. Budget: each frontier configuration trains for at least R2's budget (3000 st
     on validation new-part accuracy as registered.
 A5. S2 passes at the best rank in {8, 16, 32}; for L the part code is 32-dimensional, so rank 32 is the ceiling rank.
 A6. S1 at k in {1, 4} applies only to systems with parameters that read part content; R1 and R2 are scored at k = 0.
+A7. Output parity. Frontier systems answer through the same output interface as R1/R2: they emit a vector in part-code
+    space, scored against the candidates (S, T) or decoded by the same frozen attribute readout (L). A learned
+    vocabulary head over attribute words runs as a secondary variant and does not enter the headline count.
