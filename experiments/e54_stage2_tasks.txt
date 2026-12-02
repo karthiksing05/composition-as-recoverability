@@ -1,0 +1,60 @@
+e54_smoke.py --V 8 --scale 1.0 --seed 0 --suffix a1 --steps 3000
+e54_train.py --fmt L --arch llama --V 8 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt S --arch llama --V 8 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt T --arch llama --V 8 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt L --arch t5 --V 8 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt S --arch t5 --V 8 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt T --arch t5 --V 8 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt L --arch mamba --V 8 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt T --arch mamba --V 8 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt S --arch vit --V 8 --scale 1.0 --seed 0 --stage stage2
+e54_smoke.py --V 8 --scale 1.0 --seed 1 --suffix a1 --steps 3000
+e54_train.py --fmt L --arch llama --V 8 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt S --arch llama --V 8 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt T --arch llama --V 8 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt L --arch t5 --V 8 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt S --arch t5 --V 8 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt T --arch t5 --V 8 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt L --arch mamba --V 8 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt T --arch mamba --V 8 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt S --arch vit --V 8 --scale 1.0 --seed 1 --stage stage2
+e54_smoke.py --V 8 --scale 1.0 --seed 2 --suffix a1 --steps 3000
+e54_train.py --fmt L --arch llama --V 8 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt S --arch llama --V 8 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt T --arch llama --V 8 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt L --arch t5 --V 8 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt S --arch t5 --V 8 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt T --arch t5 --V 8 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt L --arch mamba --V 8 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt T --arch mamba --V 8 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt S --arch vit --V 8 --scale 1.0 --seed 2 --stage stage2
+e54_smoke.py --V 32 --scale 1.0 --seed 0 --suffix a1 --steps 3000
+e54_train.py --fmt L --arch llama --V 32 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt S --arch llama --V 32 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt T --arch llama --V 32 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt L --arch t5 --V 32 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt S --arch t5 --V 32 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt T --arch t5 --V 32 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt L --arch mamba --V 32 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt T --arch mamba --V 32 --scale 1.0 --seed 0 --stage stage2
+e54_train.py --fmt S --arch vit --V 32 --scale 1.0 --seed 0 --stage stage2
+e54_smoke.py --V 32 --scale 1.0 --seed 1 --suffix a1 --steps 3000
+e54_train.py --fmt L --arch llama --V 32 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt S --arch llama --V 32 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt T --arch llama --V 32 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt L --arch t5 --V 32 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt S --arch t5 --V 32 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt T --arch t5 --V 32 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt L --arch mamba --V 32 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt T --arch mamba --V 32 --scale 1.0 --seed 1 --stage stage2
+e54_train.py --fmt S --arch vit --V 32 --scale 1.0 --seed 1 --stage stage2
+e54_smoke.py --V 32 --scale 1.0 --seed 2 --suffix a1 --steps 3000
+e54_train.py --fmt L --arch llama --V 32 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt S --arch llama --V 32 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt T --arch llama --V 32 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt L --arch t5 --V 32 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt S --arch t5 --V 32 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt T --arch t5 --V 32 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt L --arch mamba --V 32 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt T --arch mamba --V 32 --scale 1.0 --seed 2 --stage stage2
+e54_train.py --fmt S --arch vit --V 32 --scale 1.0 --seed 2 --stage stage2

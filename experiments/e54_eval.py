@@ -152,6 +152,8 @@ def track_S2(ctx, fmt, sysm, rng, ranks=(8, 16, 32), n_fit=1200, n_test=600):
     out = {}
     g = torch.Generator().manual_seed(2)
     tests = {gn: make_pair_batches(ctx, fmt, rng, "test", n_test, grp) for gn, grp in GROUPS[fmt]}
+    # secondary (not registered): the same fitted operator on SEEN P_train parts, which separates role binding from the new-part floor of S1 at V = 8
+    tests_seen = {gn: make_pair_batches(ctx, fmt, rng, "train", n_test, grp) for gn, grp in GROUPS[fmt]}
     for r in ranks:
         M, loss = fit_das(sysm, fb, fs, r)
         Mr, _ = torch.linalg.qr(torch.randn(M.shape[0], M.shape[0], generator=g)); Mr = Mr.to(M.device)
@@ -163,6 +165,10 @@ def track_S2(ctx, fmt, sysm, rng, ranks=(8, 16, 32), n_fit=1200, n_test=600):
                 c = edit_scores(sysm, base, src, ichg(sysm, hb, hs, Mr, r))
             e["ctrl_fig_to_C"] = c["fig_to_C"]; e["ctrl_gnd_kept"] = c["gnd_kept"]; e["fit_loss"] = loss
             out[f"r{r}/{gn}"] = e
+            with torch.no_grad():
+                bs_, ss_ = tests_seen[gn]
+                es = edit_scores(sysm, bs_, ss_, ichg(sysm, sysm.state(bs_), sysm.state(ss_), M, r))
+            out[f"r{r}/{gn}@train"] = es
     # pass = some rank meets fig->C >= .8 and ground kept >= .8 in every group, with the random control <= .1
     ok = {}
     for r in ranks:
@@ -170,6 +176,7 @@ def track_S2(ctx, fmt, sysm, rng, ranks=(8, 16, 32), n_fit=1200, n_test=600):
         ok[r] = dict(pass_=all(c["fig_to_C"] >= .8 and c["gnd_kept"] >= .8 for c in cells), ctrl_ok=all(c["ctrl_fig_to_C"] <= .1 for c in cells),
                      min_fig_to_C=min(c["fig_to_C"] for c in cells), min_gnd_kept=min(c["gnd_kept"] for c in cells))
     out["summary"] = ok
+    out["summary_seen"] = {r: dict(min_fig_to_C=min(out[f"r{r}/{gn}@train"]["fig_to_C"] for gn, _ in GROUPS[fmt]), min_gnd_kept=min(out[f"r{r}/{gn}@train"]["gnd_kept"] for gn, _ in GROUPS[fmt])) for r in ranks}
     return out
 
 
