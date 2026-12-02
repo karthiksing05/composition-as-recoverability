@@ -1,0 +1,29 @@
+00:43:55 == L/r1_rel train n 2000
+00:43:58   step 0 loss 1.3856
+00:44:06   step 500 loss 0.0000
+00:44:14   step 1000 loss 0.0000
+00:44:21   step 1500 loss 0.0000
+00:44:29   step 2000 loss 0.0000
+00:44:37   step 2500 loss 0.0000
+00:44:45   step 2999 loss 0.0000
+00:44:45 L/r1_rel W {'ID/canon': 1.0, 'ID/conv': 1.0, 'W/canon': 1.0, 'W/conv': 1.0}
+00:44:45 L/r1_rel S1 {'canon': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}, 'conv': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}}
+00:44:53 L/r1_rel S2 {8: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.004999999888241291, 'min_gnd_kept': 1.0}, 16: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.19500000774860382, 'min_gnd_kept': 1.0}, 32: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 1.0}}
+00:44:54 L/r1_rel S3 {'canon_seen': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 1.0, 'ans_gnd': 1.0, 'ans': 1.0}, 'conv_seen': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 1.0, 'ans_gnd': 1.0, 'ans': 1.0}, 'canon_heldout': {'role_transfer': 0.0, 'r2_fig': -1.0389344692230225, 'ans_fig': 0.0, 'ans_gnd': 0.0, 'ans': 0.0}, 'conv_heldout': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 1.0, 'ans_gnd': 1.0, 'ans': 1.0}}
+00:45:02 L/r1_rel S5 {'all': 1.0}
+00:45:24 L/r1_rel S4 {'plain': (0.0, 1.0), 'replay': (0.0, 1.0)}
+00:45:24 == L/r2_rel train n 2000
+00:45:24   step 0 loss 1.6085
+00:45:28   step 500 loss 0.0000
+00:45:33   step 1000 loss 0.0000
+00:45:46   step 1500 loss 0.0000
+00:46:00   step 2000 loss 0.0000
+00:46:12   step 2500 loss 0.0000
+00:46:17   step 2999 loss 0.0000
+00:46:17 L/r2_rel W {'ID/canon': 1.0, 'ID/conv': 1.0, 'W/canon': 1.0, 'W/conv': 1.0}
+00:46:17 L/r2_rel S1 {'canon': {'fig': 0.996874988079071, 'gnd': 1.0, 'mean': 0.9984374940395355}, 'conv': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}}
+00:46:20 L/r2_rel S2 {8: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.011666666716337204, 'min_gnd_kept': 1.0}, 16: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.21833333373069763, 'min_gnd_kept': 0.9983333349227905}, 32: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 1.0}}
+00:46:20 L/r2_rel S3 {'canon_seen': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 1.0, 'ans_gnd': 1.0, 'ans': 1.0}, 'conv_seen': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 0.9970000386238098, 'ans_gnd': 1.0, 'ans': 0.9984999895095825}, 'canon_heldout': {'role_transfer': 0.18700000643730164, 'r2_fig': 0.4219648838043213, 'ans_fig': 0.046000003814697266, 'ans_gnd': 0.09400000423192978, 'ans': 0.07000000774860382}, 'conv_heldout': {'role_transfer': 1.0, 'r2_fig': 0.9992039203643799, 'ans_fig': 1.0, 'ans_gnd': 1.0, 'ans': 1.0}}
+00:46:26 L/r2_rel S5 {'all': 1.0}
+00:47:10 L/r2_rel S4 {'plain': (0.0, 1.0), 'replay': (0.0, 1.0)}
+00:47:10 done /coc/flash10/ksingara3/compositionality-theory/experiments/results/e54/stage1_V8_sc0.1_s0.json

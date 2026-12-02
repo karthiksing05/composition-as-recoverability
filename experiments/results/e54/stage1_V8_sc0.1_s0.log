@@ -1,0 +1,101 @@
+00:31:37 perception {'clean': {'z_linear_r2': 0.9474207125062049, 'recon_r2': 0.990866482257843, 'frac_hidden': 0.0}, 'occluded': {'z_linear_r2': 0.6974952848952182, 'recon_r2': 0.9226312637329102, 'frac_hidden': 0.415283203125}}
+/nethome/ksingara3/flash/miniconda3/envs/chunks/lib/python3.12/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet.
+  warnings.warn(
+00:31:48 checks {'attr_bundles_unique': True, 'attr_train_values_covered': True, 'glyph_min_pair_l2': 0.6716469571052802, 'glyph_injective_on_parts': True, 'position_only_mlp_acc_fixed': 1.0, 'position_only_mlp_acc_moved': 1.0, 'position_only_mlp_acc_occ': 0.485}
+00:31:48 == L/r0 train n 2000
+00:31:48 L/r0 W {'ID/canon': 1.0, 'ID/conv': 1.0, 'W/canon': 1.0, 'W/conv': 1.0}
+00:31:48 L/r0 S1 {'canon': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}, 'conv': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}}
+00:31:51 L/r0 S2 {8: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.004999999888241291, 'min_gnd_kept': 1.0}, 16: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.19500000774860382, 'min_gnd_kept': 1.0}, 32: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 1.0}}
+00:31:51 L/r0 S3 {'canon_seen': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 1.0, 'ans_gnd': 1.0, 'ans': 1.0}, 'conv_seen': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 1.0, 'ans_gnd': 1.0, 'ans': 1.0}, 'canon_heldout': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 1.0, 'ans_gnd': 1.0, 'ans': 1.0}, 'conv_heldout': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 1.0, 'ans_gnd': 1.0, 'ans': 1.0}}
+00:31:57 L/r0 S5 {'all': 1.0}
+00:31:57 == L/r1 train n 2000
+00:31:57   step 0 loss 1.3865
+00:32:01   step 500 loss 0.0000
+00:32:09   step 1000 loss 0.0000
+00:32:16   step 1500 loss 0.0000
+00:32:24   step 2000 loss 0.0000
+00:32:32   step 2500 loss 0.0000
+00:32:35   step 2999 loss 0.0000
+00:32:35 L/r1 W {'ID/canon': 1.0, 'ID/conv': 1.0, 'W/canon': 1.0, 'W/conv': 1.0}
+00:32:35 L/r1 S1 {'canon': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}, 'conv': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}}
+00:32:38 L/r1 S2 {8: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.004999999888241291, 'min_gnd_kept': 1.0}, 16: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.19500000774860382, 'min_gnd_kept': 1.0}, 32: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 1.0}}
+00:32:38 L/r1 S3 {'canon_seen': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 1.0, 'ans_gnd': 1.0, 'ans': 1.0}, 'conv_seen': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 1.0, 'ans_gnd': 1.0, 'ans': 1.0}, 'canon_heldout': {'role_transfer': 0.0, 'r2_fig': -1.0389344692230225, 'ans_fig': 0.0, 'ans_gnd': 0.0, 'ans': 0.0}, 'conv_heldout': {'role_transfer': 0.20800000429153442, 'r2_fig': -0.6326256990432739, 'ans_fig': 0.20800000429153442, 'ans_gnd': 0.20800000429153442, 'ans': 0.20800000429153442}}
+00:32:44 L/r1 S5 {'all': 1.0}
+00:33:05 L/r1 S4 {'plain': (0.0, 1.0), 'replay': (0.0, 1.0)}
+00:33:05 == L/r2 train n 2000
+00:33:05   step 0 loss 1.5527
+00:33:10   step 500 loss 0.0000
+00:33:15   step 1000 loss 0.0000
+00:33:20   step 1500 loss 0.0000
+00:33:31   step 2000 loss 0.0000
+00:33:36   step 2500 loss 0.0000
+00:33:45   step 2999 loss 0.0000
+00:33:45 L/r2 W {'ID/canon': 1.0, 'ID/conv': 1.0, 'W/canon': 1.0, 'W/conv': 1.0}
+00:33:45 L/r2 S1 {'canon': {'fig': 0.996874988079071, 'gnd': 1.0, 'mean': 0.9984374940395355}, 'conv': {'fig': 0.9921875, 'gnd': 1.0, 'mean': 0.99609375}}
+00:33:54 L/r2 S2 {8: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.013333333656191826, 'min_gnd_kept': 0.9983333349227905}, 16: {'pass_': False, 'ctrl_ok': True, 'min_fig_to_C': 0.18833333253860474, 'min_gnd_kept': 1.0}, 32: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 0.996666669845581, 'min_gnd_kept': 0.9983333349227905}}
+00:33:54 L/r2 S3 {'canon_seen': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 0.9880000352859497, 'ans_gnd': 0.9970000386238098, 'ans': 0.9925000667572021}, 'conv_seen': {'role_transfer': 1.0, 'r2_fig': 1.0, 'ans_fig': 0.9910000562667847, 'ans_gnd': 0.999000072479248, 'ans': 0.9950000643730164}, 'canon_heldout': {'role_transfer': 0.0, 'r2_fig': -0.8584818840026855, 'ans_fig': 0.0, 'ans_gnd': 0.0, 'ans': 0.0}, 'conv_heldout': {'role_transfer': 0.0, 'r2_fig': -0.5794811248779297, 'ans_fig': 0.0, 'ans_gnd': 0.0, 'ans': 0.0}}
+00:34:02 L/r2 S5 {'all': 1.0}
+00:34:41 L/r2 S4 {'plain': (0.0, 1.0), 'replay': (0.0, 1.0)}
+00:34:41 == S/r0 train n 2000
+00:34:43 S/r0 W {'ID/fixed': 1.0, 'ID/moved': 1.0, 'ID/occ': 1.0, 'W/fixed': 1.0, 'W/moved': 1.0, 'W/occ': 1.0}
+00:34:44 S/r0 S1 {'fixed': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}, 'moved': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}, 'occ': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}}
+00:34:49 S/r0 S2 {8: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9800000190734863}, 16: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9800000190734863}, 32: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9800000190734863}}
+00:35:12 S/r0 S5 {'fixed': 0.872, 'moved': 0.872, 'occ': 0.88}
+00:35:12 == S/r1 train n 2000
+00:35:12   step 0 loss 2.2345
+00:35:14   step 500 loss 0.0000
+00:35:16   step 1000 loss 0.0000
+00:35:18   step 1500 loss 0.0000
+00:35:21   step 2000 loss 0.0000
+00:35:23   step 2500 loss 0.0000
+00:35:26   step 2999 loss 0.0000
+00:35:27 S/r1 W {'ID/fixed': 1.0, 'ID/moved': 1.0, 'ID/occ': 1.0, 'W/fixed': 1.0, 'W/moved': 1.0, 'W/occ': 1.0}
+00:35:28 S/r1 S1 {'fixed': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}, 'moved': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}, 'occ': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}}
+00:35:38 S/r1 S2 {8: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9800000190734863}, 16: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9800000190734863}, 32: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9800000190734863}}
+00:36:09 S/r1 S5 {'fixed': 0.872, 'moved': 0.872, 'occ': 0.831}
+00:36:38 S/r1 S4 {'plain': (0.0, 1.0), 'replay': (0.0, 1.0)}
+00:36:38 == S/r2 train n 2000
+00:36:38   step 0 loss 1.6684
+00:36:42   step 500 loss 0.0094
+00:36:47   step 1000 loss 0.0135
+00:36:51   step 1500 loss 0.0100
+00:36:55   step 2000 loss 0.0136
+00:36:59   step 2500 loss 0.0154
+00:37:03   step 2999 loss 0.0123
+00:37:05 S/r2 W {'ID/fixed': 1.0, 'ID/moved': 1.0, 'ID/occ': 1.0, 'W/fixed': 1.0, 'W/moved': 1.0, 'W/occ': 1.0}
+00:37:06 S/r2 S1 {'fixed': {'fig': 1.0, 'gnd': 0.9984375238418579, 'mean': 0.999218761920929}, 'moved': {'fig': 1.0, 'gnd': 0.9984375238418579, 'mean': 0.999218761920929}, 'occ': {'fig': 1.0, 'gnd': 0.995312511920929, 'mean': 0.9976562559604645}}
+00:37:17 S/r2 S2 {8: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9733333587646484}, 16: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9750000238418579}, 32: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9750000238418579}}
+00:37:58 S/r2 S5 {'fixed': 0.872, 'moved': 0.875, 'occ': 0.83}
+00:39:18 S/r2 S4 {'plain': (0.0, 1.0), 'replay': (0.0, 1.0)}
+00:39:19 == T/r0 train n 2000
+00:39:19 T/r0 W {'ID/T': 1.0, 'W/T': 1.0}
+00:39:19 T/r0 S1 {'T': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}}
+00:39:23 T/r0 S2 {8: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9900000095367432}, 16: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9900000095367432}, 32: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9900000095367432}}
+00:39:31 T/r0 S5 {'T': 0.875}
+00:39:31 == T/r1 train n 2000
+00:39:31   step 0 loss 1.4949
+00:39:33   step 500 loss 0.0000
+00:39:35   step 1000 loss 0.0000
+00:39:38   step 1500 loss 0.0000
+00:39:40   step 2000 loss 0.0000
+00:39:42   step 2500 loss 0.0000
+00:39:45   step 2999 loss 0.0000
+00:39:45 T/r1 W {'ID/T': 1.0, 'W/T': 1.0}
+00:39:45 T/r1 S1 {'T': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}}
+00:39:49 T/r1 S2 {8: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9900000095367432}, 16: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9900000095367432}, 32: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9900000095367432}}
+00:39:56 T/r1 S5 {'T': 0.875}
+00:40:41 T/r1 S4 {'plain': (0.0, 1.0), 'replay': (0.0, 1.0)}
+00:40:41 == T/r2 train n 2000
+00:40:41   step 0 loss 1.5970
+00:40:45   step 500 loss 0.0000
+00:40:49   step 1000 loss 0.0000
+00:40:53   step 1500 loss 0.0000
+00:40:59   step 2000 loss 0.0000
+00:41:11   step 2500 loss 0.0000
+00:41:23   step 2999 loss 0.0000
+00:41:23 T/r2 W {'ID/T': 1.0, 'W/T': 1.0}
+00:41:23 T/r2 S1 {'T': {'fig': 1.0, 'gnd': 1.0, 'mean': 1.0}}
+00:41:30 T/r2 S2 {8: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9900000095367432}, 16: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9900000095367432}, 32: {'pass_': True, 'ctrl_ok': True, 'min_fig_to_C': 1.0, 'min_gnd_kept': 0.9900000095367432}}
+00:41:36 T/r2 S5 {'T': 0.875}
+00:42:49 T/r2 S4 {'plain': (0.0, 1.0), 'replay': (0.0, 1.0)}
+00:42:49 done /coc/flash10/ksingara3/compositionality-theory/experiments/results/e54/stage1_V8_sc0.1_s0.json

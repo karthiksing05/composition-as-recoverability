@@ -1,0 +1,76 @@
+perception clean: z_linear_R2 0.947  recon_R2 0.991  hidden_frac 0.00
+perception occluded: z_linear_R2 0.697  recon_R2 0.923  hidden_frac 0.42
+checks: {"attr_bundles_unique": true, "attr_train_values_covered": true, "glyph_min_pair_l2": 0.6716469571052802, "glyph_injective_on_parts": true, "position_only_mlp_acc_fixed": 1.0, "position_only_mlp_acc_moved": 1.0, "position_only_mlp_acc_occ": 0.485}
+
+item values (gate: W >= .9, S1-S4 >= .8, S5 kappa >= .8; * = below gate for R1/R2)
+fmt/sys      ID      W     S1     S2     S3  S3ans     S4  S4drop    S5k  S5kpos  S5shuf
+L/r0      1.000  1.000  1.000  1.000  1.000  1.000    nan     nan  1.000  -0.016   1.000
+L/r1      1.000  1.000  1.000  1.000  0.000  0.000  1.000   0.000  1.000  -0.016   1.000
+L/r1_rel  1.000  1.000  1.000  1.000  0.000  0.000  1.000   0.000  1.000  -0.016   1.000
+L/r2      1.000  1.000  0.997  0.997  0.000  0.000  1.000   0.000  1.000  -0.016   1.000
+L/r2_rel  1.000  1.000  0.999  1.000  0.187  0.070  1.000   0.000  1.000  -0.016   1.000
+S/r0      1.000  1.000  1.000  0.980    nan    nan    nan     nan  0.872  -0.063   0.874
+S/r1      1.000  1.000  1.000  0.980    nan    nan  1.000   0.000  0.831  -0.041   0.836
+S/r2      1.000  1.000  0.999  0.975    nan    nan  1.000   0.000  0.830  -0.043   0.835
+T/r0      1.000  1.000  1.000  0.990    nan    nan    nan     nan  0.875   0.875   0.878
+T/r1      1.000  1.000  1.000  0.990    nan    nan  1.000   0.000  0.875   0.875   0.878
+T/r2      1.000  1.000  1.000  0.990    nan    nan  1.000   0.000  0.875   0.875   0.877
+
+detail per group
+[L/r0] W/ID: ID/canon=1.000, ID/conv=1.000, W/canon=1.000, W/conv=1.000
+[L/r0] S1 (fig-role, gnd-role): canon=(1.000,1.000), conv=(1.000,1.000)
+[L/r0] S2 per rank: r8: pass=False ctrl_ok=True figC>=0.005 gndK>=1.000, r16: pass=False ctrl_ok=True figC>=0.195 gndK>=1.000, r32: pass=True ctrl_ok=True figC>=1.000 gndK>=1.000
+[L/r0] S3: canon_seen: transfer=1.000 ans=1.000, conv_seen: transfer=1.000 ans=1.000, canon_heldout: transfer=1.000 ans=1.000, conv_heldout: transfer=1.000 ans=1.000
+[L/r0] S5 kappa_sem/pos/shuf, mlp_gap, rand-weights: all: 1.000/-0.016/1.000, -0.082, nan
+[L/r1] W/ID: ID/canon=1.000, ID/conv=1.000, W/canon=1.000, W/conv=1.000
+[L/r1] S1 (fig-role, gnd-role): canon=(1.000,1.000), conv=(1.000,1.000)
+[L/r1] S2 per rank: r8: pass=False ctrl_ok=True figC>=0.005 gndK>=1.000, r16: pass=False ctrl_ok=True figC>=0.195 gndK>=1.000, r32: pass=True ctrl_ok=True figC>=1.000 gndK>=1.000
+[L/r1] S3: canon_seen: transfer=1.000 ans=1.000, conv_seen: transfer=1.000 ans=1.000, canon_heldout: transfer=0.000 ans=0.000, conv_heldout: transfer=0.208 ans=0.208
+[L/r1] S5 kappa_sem/pos/shuf, mlp_gap, rand-weights: all: 1.000/-0.016/1.000, -0.082, -0.016
+[L/r1] S4: plain: W 1.000->1.000 added 1.000; replay: W 1.000->1.000 added 1.000
+[L/r1_rel] W/ID: ID/canon=1.000, ID/conv=1.000, W/canon=1.000, W/conv=1.000
+[L/r1_rel] S1 (fig-role, gnd-role): canon=(1.000,1.000), conv=(1.000,1.000)
+[L/r1_rel] S2 per rank: r8: pass=False ctrl_ok=True figC>=0.005 gndK>=1.000, r16: pass=False ctrl_ok=True figC>=0.195 gndK>=1.000, r32: pass=True ctrl_ok=True figC>=1.000 gndK>=1.000
+[L/r1_rel] S3: canon_seen: transfer=1.000 ans=1.000, conv_seen: transfer=1.000 ans=1.000, canon_heldout: transfer=0.000 ans=0.000, conv_heldout: transfer=1.000 ans=1.000
+[L/r1_rel] S5 kappa_sem/pos/shuf, mlp_gap, rand-weights: all: 1.000/-0.016/1.000, -0.082, -0.237
+[L/r1_rel] S4: plain: W 1.000->1.000 added 1.000; replay: W 1.000->1.000 added 1.000
+[L/r2] W/ID: ID/canon=1.000, ID/conv=1.000, W/canon=1.000, W/conv=1.000
+[L/r2] S1 (fig-role, gnd-role): canon=(0.997,1.000), conv=(0.992,1.000)
+[L/r2] S2 per rank: r8: pass=False ctrl_ok=True figC>=0.013 gndK>=0.998, r16: pass=False ctrl_ok=True figC>=0.188 gndK>=1.000, r32: pass=True ctrl_ok=True figC>=0.997 gndK>=0.998
+[L/r2] S3: canon_seen: transfer=1.000 ans=0.993, conv_seen: transfer=1.000 ans=0.995, canon_heldout: transfer=0.000 ans=0.000, conv_heldout: transfer=0.000 ans=0.000
+[L/r2] S5 kappa_sem/pos/shuf, mlp_gap, rand-weights: all: 1.000/-0.016/1.000, -0.105, -0.000
+[L/r2] S4: plain: W 1.000->1.000 added 1.000; replay: W 1.000->1.000 added 1.000
+[L/r2_rel] W/ID: ID/canon=1.000, ID/conv=1.000, W/canon=1.000, W/conv=1.000
+[L/r2_rel] S1 (fig-role, gnd-role): canon=(0.997,1.000), conv=(1.000,1.000)
+[L/r2_rel] S2 per rank: r8: pass=False ctrl_ok=True figC>=0.012 gndK>=1.000, r16: pass=False ctrl_ok=True figC>=0.218 gndK>=0.998, r32: pass=True ctrl_ok=True figC>=1.000 gndK>=1.000
+[L/r2_rel] S3: canon_seen: transfer=1.000 ans=1.000, conv_seen: transfer=1.000 ans=0.998, canon_heldout: transfer=0.187 ans=0.070, conv_heldout: transfer=1.000 ans=1.000
+[L/r2_rel] S5 kappa_sem/pos/shuf, mlp_gap, rand-weights: all: 1.000/-0.016/1.000, -0.106, 0.030
+[L/r2_rel] S4: plain: W 1.000->1.000 added 1.000; replay: W 1.000->1.000 added 1.000
+[S/r0] W/ID: ID/fixed=1.000, ID/moved=1.000, ID/occ=1.000, W/fixed=1.000, W/moved=1.000, W/occ=1.000
+[S/r0] S1 (fig-role, gnd-role): fixed=(1.000,1.000), moved=(1.000,1.000), occ=(1.000,1.000)
+[S/r0] S2 per rank: r8: pass=True ctrl_ok=True figC>=1.000 gndK>=0.980, r16: pass=True ctrl_ok=True figC>=1.000 gndK>=0.980, r32: pass=True ctrl_ok=True figC>=1.000 gndK>=0.980
+[S/r0] S5 kappa_sem/pos/shuf, mlp_gap, rand-weights: fixed: 0.872/0.872/0.874, -0.024, nan; moved: 0.872/0.872/0.877, -0.023, nan; occ: 0.880/-0.063/0.881, -0.023, nan
+[S/r1] W/ID: ID/fixed=1.000, ID/moved=1.000, ID/occ=1.000, W/fixed=1.000, W/moved=1.000, W/occ=1.000
+[S/r1] S1 (fig-role, gnd-role): fixed=(1.000,1.000), moved=(1.000,1.000), occ=(1.000,1.000)
+[S/r1] S2 per rank: r8: pass=True ctrl_ok=True figC>=1.000 gndK>=0.980, r16: pass=True ctrl_ok=True figC>=1.000 gndK>=0.980, r32: pass=True ctrl_ok=True figC>=1.000 gndK>=0.980
+[S/r1] S5 kappa_sem/pos/shuf, mlp_gap, rand-weights: fixed: 0.872/0.872/0.874, -0.024, -0.302; moved: 0.872/0.872/0.877, -0.023, -0.372; occ: 0.831/-0.041/0.836, -0.029, -0.396
+[S/r1] S4: plain: W 1.000->1.000 added 1.000; replay: W 1.000->1.000 added 1.000
+[S/r2] W/ID: ID/fixed=1.000, ID/moved=1.000, ID/occ=1.000, W/fixed=1.000, W/moved=1.000, W/occ=1.000
+[S/r2] S1 (fig-role, gnd-role): fixed=(1.000,0.998), moved=(1.000,0.998), occ=(1.000,0.995)
+[S/r2] S2 per rank: r8: pass=True ctrl_ok=True figC>=1.000 gndK>=0.973, r16: pass=True ctrl_ok=True figC>=1.000 gndK>=0.975, r32: pass=True ctrl_ok=True figC>=1.000 gndK>=0.975
+[S/r2] S5 kappa_sem/pos/shuf, mlp_gap, rand-weights: fixed: 0.872/0.872/0.874, -0.032, -0.174; moved: 0.875/0.875/0.880, -0.033, -0.266; occ: 0.830/-0.043/0.835, -0.042, -0.213
+[S/r2] S4: plain: W 1.000->1.000 added 1.000; replay: W 1.000->1.000 added 1.000
+[T/r0] W/ID: ID/T=1.000, W/T=1.000
+[T/r0] S1 (fig-role, gnd-role): T=(1.000,1.000)
+[T/r0] S2 per rank: r8: pass=True ctrl_ok=True figC>=1.000 gndK>=0.990, r16: pass=True ctrl_ok=True figC>=1.000 gndK>=0.990, r32: pass=True ctrl_ok=True figC>=1.000 gndK>=0.990
+[T/r0] S5 kappa_sem/pos/shuf, mlp_gap, rand-weights: T: 0.875/0.875/0.878, -0.030, nan
+[T/r1] W/ID: ID/T=1.000, W/T=1.000
+[T/r1] S1 (fig-role, gnd-role): T=(1.000,1.000)
+[T/r1] S2 per rank: r8: pass=True ctrl_ok=True figC>=1.000 gndK>=0.990, r16: pass=True ctrl_ok=True figC>=1.000 gndK>=0.990, r32: pass=True ctrl_ok=True figC>=1.000 gndK>=0.990
+[T/r1] S5 kappa_sem/pos/shuf, mlp_gap, rand-weights: T: 0.875/0.875/0.878, -0.030, 0.430
+[T/r1] S4: plain: W 1.000->1.000 added 1.000; replay: W 1.000->1.000 added 1.000
+[T/r2] W/ID: ID/T=1.000, W/T=1.000
+[T/r2] S1 (fig-role, gnd-role): T=(1.000,1.000)
+[T/r2] S2 per rank: r8: pass=True ctrl_ok=True figC>=1.000 gndK>=0.990, r16: pass=True ctrl_ok=True figC>=1.000 gndK>=0.990, r32: pass=True ctrl_ok=True figC>=1.000 gndK>=0.990
+[T/r2] S5 kappa_sem/pos/shuf, mlp_gap, rand-weights: T: 0.875/0.875/0.877, -0.027, 0.593
+[T/r2] S4: plain: W 1.000->1.000 added 1.000; replay: W 1.000->1.000 added 1.000
