@@ -1,0 +1,22 @@
+E48 Prismatic VLMs (one LLM vicuna-v1.5-7B, data, recipe; vision backbone varies); seeds [0, 1, 2]; mean(sd) over seeds
+
+backbone            kNN20 |  k_fix  k_mov  k_occ | VLM_fix VLM_mov VLM_occ | k_mov(nat) k_occ(nat)
+clip-224px          0.776 |  0.164 -0.146 -0.111 |   0.832   0.690   0.530 |     -0.249     -0.287
+siglip-224px        0.846 |  0.233 -0.137 -0.140 |   0.498   0.494   0.497 |     -0.253     -0.286
+dinov2-224px        0.896 |  0.071 -0.127 -0.134 |   0.689   0.524   0.545 |     -0.271     -0.307
+in1k-224px          0.901 |  0.113 -0.108 -0.087 |   0.728   0.552   0.515 |     -0.259     -0.278
+dinosiglip-384px    0.909 |  0.412 -0.061 -0.061 |   0.858   0.756   0.553 |     -0.088     -0.096
+
+sd over seeds: clip-224px: kappa moved 0.004, VLM moved 0.004; siglip-224px: kappa moved 0.014, VLM moved 0.007; dinov2-224px: kappa moved 0.010, VLM moved 0.010; in1k-224px: kappa moved 0.008, VLM moved 0.010; dinosiglip-384px: kappa moved 0.015, VLM moved 0.009
+
+kappa_moved~vlm_moved        rho +0.400  partial rho (control kNN) +0.335  n=5
+kappa_moved_native~vlm_moved rho +0.700  partial rho (control kNN) +0.724  n=5
+kappa_occ~vlm_occ            rho +0.600  partial rho (control kNN) +0.404  n=5
+kappa_occ_native~vlm_occ     rho +0.100  partial rho (control kNN) -0.404  n=5
+kappa_fixed~vlm_fixed        rho +0.400  partial rho (control kNN) +0.356  n=5
+knn~vlm_moved                rho +0.400  n=5
+knn~kappa_moved              rho +1.000  n=5
+per-seed rho(kappa_moved, VLM_moved), partial: seed 0: +0.30/-0.15; seed 1: +0.30/-0.15; seed 2: +0.70/+0.85
+
+PREDICTION (rho >= 0.7 and partial >= 0.5): rho +0.400, partial +0.335, n=5 -> not held; neither the support nor the failure condition (in between)
+n = 5 backbones: |rho| needs >= 0.9 for a one-sided p < .05 in a permutation test; the registered thresholds are not tests of significance.
