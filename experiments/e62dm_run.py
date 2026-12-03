@@ -40,6 +40,16 @@ elif a.model == "pixart":
     P = PixArtSigmaPipeline.from_pretrained("PixArt-alpha/PixArt-Sigma-XL-2-1024-MS", torch_dtype=torch.float16, **kw).to(dev)
     gen_kw = dict(num_inference_steps=20, guidance_scale=4.5, height=SZ, width=SZ, negative_prompt=None)
     wrap = lambda s: s.lower().strip()
+elif a.model == "sana":
+    import inspect
+    from diffusers import SanaPipeline
+    P = SanaPipeline.from_pretrained("Efficient-Large-Model/Sana_1600M_1024px_diffusers", torch_dtype=torch.bfloat16, **kw).to(dev)
+    P.vae.to(torch.bfloat16)
+    gen_kw = dict(num_inference_steps=20, guidance_scale=4.5, height=SZ, width=SZ, negative_prompt=None)
+    CHI = list(inspect.signature(P.__call__).parameters["complex_human_instruction"].default)
+    CHI_S = "\n".join(CHI)
+    NCHI = len(P.tokenizer.encode(CHI_S))
+    wrap = lambda s: CHI_S + s.lower().strip()
 else:
     from diffusers import Lumina2Pipeline
     P = Lumina2Pipeline.from_pretrained("Alpha-VLLM/Lumina-Image-2.0", torch_dtype=torch.bfloat16, **kw).to(dev)
@@ -75,7 +85,11 @@ def slot_pos(tmpl, x, y, slot):
     cap, sp = build(tmpl, x, y)
     w = wrap(cap)
     off = w.index(cap)
-    return positions(w, (sp[slot][0] + off, sp[slot][1] + off))
+    q = positions(w, (sp[slot][0] + off, sp[slot][1] + off))
+    if a.model == "sana":  # encode_prompt keeps output index [0] + last 299 of (NCHI+298) positions: q -> q - NCHI + 2
+        q = [i - NCHI + 2 for i in q]
+        assert min(q) >= 1
+    return q
 
 
 @torch.no_grad()
@@ -89,6 +103,9 @@ def encode(prompts):
         return dict(prompt_embeds=pe, negative_prompt_embeds=npe, pooled_prompt_embeds=ppe, negative_pooled_prompt_embeds=nppe)
     if a.model == "pixart":
         pe, pm, npe, npm = P.encode_prompt(prompts, do_classifier_free_guidance=True, num_images_per_prompt=1, device=dev, clean_caption=False, max_sequence_length=300)
+        return dict(prompt_embeds=pe, prompt_attention_mask=pm, negative_prompt_embeds=npe, negative_prompt_attention_mask=npm)
+    if a.model == "sana":
+        pe, pm, npe, npm = P.encode_prompt(prompts, do_classifier_free_guidance=True, num_images_per_prompt=1, device=dev, clean_caption=False, max_sequence_length=300, complex_human_instruction=CHI)
         return dict(prompt_embeds=pe, prompt_attention_mask=pm, negative_prompt_embeds=npe, negative_prompt_attention_mask=npm)
     pe, pm, npe, npm = P.encode_prompt(prompts, do_classifier_free_guidance=True, device=dev, max_sequence_length=256)
     return dict(prompt_embeds=pe, prompt_attention_mask=pm, negative_prompt_embeds=npe, negative_prompt_attention_mask=npm)

@@ -1,4 +1,4 @@
-E62dm: one-object edit on four text-to-image models (R13 Phase B-DM). GroundingDINO box thr 0.35, IoU(figure,B) < 0.6.
+E62dm: one-object edit on five text-to-image models (SANA added later) (R13 Phase B-DM). GroundingDINO box thr 0.35, IoU(figure,B) < 0.6.
 Unedited rows: figure = A; 'identity' there is C detected & A not detected (a false-positive reference; A_det is the object-kept reference).
 Positional edit in the canonical phrasing patches A's slot, so it is the meaning-edit image (reused). SDXL: both encoders patched, original pooled embedding kept.
 
@@ -46,8 +46,19 @@ Positional edit in the canonical phrasing patches A's slot, so it is the meaning
     identity (C det & A not det): pooled 0.180  canon 0.360  conv 0.000   [descriptive: C det & score(C)>score(A) pooled 0.670; A detected pooled 0.790; C detected canon 0.920 conv 0.940]
     role (figure at left of B, B kept): both phrasings 0.040  canon 0.560  conv 0.100   [B detected canon 1.000 conv 0.440; fig-left given both detected canon 0.609 conv 0.250]
 
+== SANA (sana): 50 pairs, 1 skipped (no C with A's token count), 50 pairs where C also matches B's token count (positional converse edit exact)
+  unedited (figure = A)
+    identity (C det & A not det): pooled 0.050  canon 0.020  conv 0.080   [descriptive: C det & score(C)>score(A) pooled 0.340; A detected pooled 0.910; C detected canon 0.600 conv 0.640]
+    role (figure at left of B, B kept): both phrasings 0.140  canon 0.360  conv 0.200   [B detected canon 0.880 conv 0.920; fig-left given both detected canon 0.429 conv 0.250]
+  meaning edit (A -> C)
+    identity (C det & A not det): pooled 0.220  canon 0.180  conv 0.260   [descriptive: C det & score(C)>score(A) pooled 0.690; A detected pooled 0.750; C detected canon 0.900 conv 0.880]
+    role (figure at left of B, B kept): both phrasings 0.100  canon 0.340  conv 0.260   [B detected canon 0.860 conv 0.880; fig-left given both detected canon 0.447 conv 0.342]
+  positional edit (first-mentioned noun -> C)
+    identity (C det & A not det): pooled 0.150  canon 0.180  conv 0.120   [descriptive: C det & score(C)>score(A) pooled 0.560; A detected pooled 0.840; C detected canon 0.900 conv 0.900]
+    role (figure at left of B, B kept): both phrasings 0.080  canon 0.340  conv 0.120   [B detected canon 0.860 conv 0.740; fig-left given both detected canon 0.447 conv 0.188]
+
 == Scoring against R13_CLASSES.md
-Predictions (class b, all four): identity edit PASS (pooled >= 0.70); role edit FAIL (both-phrasings role < 0.50). HIT if the observed cell matches.
+Predictions (class b, all five): identity edit PASS (pooled >= 0.70); role edit FAIL (both-phrasings role < 0.50). HIT if the observed cell matches.
   SD 1.5             identity pooled 0.140 -> not PASS; predicted PASS: MISS
   SD 1.5             role both     0.020 -> FAIL; predicted FAIL: HIT
   SDXL               identity pooled 0.070 -> not PASS; predicted PASS: MISS
@@ -56,4 +67,8 @@ Predictions (class b, all four): identity edit PASS (pooled >= 0.70); role edit 
   PixArt-Sigma       role both     0.140 -> FAIL; predicted FAIL: HIT
   Lumina-Image 2.0   identity pooled 0.380 -> not PASS; predicted PASS: MISS
   Lumina-Image 2.0   role both     0.380 -> FAIL; predicted FAIL: HIT
-Total: 4 HIT of 8 cells.
+  SANA               identity pooled 0.220 -> not PASS; predicted PASS: MISS
+  SANA               role both     0.100 -> FAIL; predicted FAIL: HIT
+Total: 5 HIT of 10 cells.
+
+Note (SANA): patched state = Gemma-2 final text_encoder output (last_hidden_state, which the denoiser reads), after the pipeline's complex-human-instruction prefix and its select_index ([0] + last 299 positions); token positions remapped as q - NCHI + 2. bf16 pipeline, 20 steps, guidance 4.5, 1024 px, bf16 VAE, as in E57. SANA images in this environment show a swirly texture artefact also present in the E57 SANA images (unedited too).

@@ -298,5 +298,80 @@
    }
   },
   "n_C_matches_B": 50
+ },
+ "sana": {
+  "name": "SANA",
+  "n_pairs": 50,
+  "n_skipped": 1,
+  "n_drawn": 51,
+  "res": {
+   "orig": {
+    "canon": {
+     "identity": 0.02,
+     "A_det": 0.96,
+     "C_det": 0.6,
+     "B_det": 0.88,
+     "fig_left": 0.36,
+     "fig_left_given_det": 0.42857142857142855
+    },
+    "conv": {
+     "identity": 0.08,
+     "A_det": 0.86,
+     "C_det": 0.64,
+     "B_det": 0.92,
+     "fig_left": 0.2,
+     "fig_left_given_det": 0.25
+    },
+    "identity_pooled": 0.05,
+    "A_det_pooled": 0.91,
+    "identity_rel_pooled": 0.34,
+    "role_both": 0.14
+   },
+   "meaning": {
+    "canon": {
+     "identity": 0.18,
+     "A_det": 0.8,
+     "C_det": 0.9,
+     "B_det": 0.86,
+     "fig_left": 0.34,
+     "fig_left_given_det": 0.4473684210526316
+    },
+    "conv": {
+     "identity": 0.26,
+     "A_det": 0.7,
+     "C_det": 0.88,
+     "B_det": 0.88,
+     "fig_left": 0.26,
+     "fig_left_given_det": 0.34210526315789475
+    },
+    "identity_pooled": 0.22,
+    "A_det_pooled": 0.75,
+    "identity_rel_pooled": 0.69,
+    "role_both": 0.1
+   },
+   "pos": {
+    "canon": {
+     "identity": 0.18,
+     "A_det": 0.8,
+     "C_det": 0.9,
+     "B_det": 0.86,
+     "fig_left": 0.34,
+     "fig_left_given_det": 0.4473684210526316
+    },
+    "conv": {
+     "identity": 0.12,
+     "A_det": 0.88,
+     "C_det": 0.9,
+     "B_det": 0.74,
+     "fig_left": 0.12,
+     "fig_left_given_det": 0.1875
+    },
+    "identity_pooled": 0.15,
+    "A_det_pooled": 0.84,
+    "identity_rel_pooled": 0.56,
+    "role_both": 0.08
+   }
+  },
+  "n_C_matches_B": 50
  }
 }

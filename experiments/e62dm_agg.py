@@ -2,7 +2,7 @@
 import json, os, sys
 OUT = "/coc/flash10/ksingara3/compositionality-theory/experiments/results/e62dm"
 THR, IOU = 0.35, 0.6
-MODELS = [("sd15", "SD 1.5"), ("sdxl", "SDXL"), ("pixart", "PixArt-Sigma"), ("lumina", "Lumina-Image 2.0")]
+MODELS = [("sd15", "SD 1.5"), ("sdxl", "SDXL"), ("pixart", "PixArt-Sigma"), ("lumina", "Lumina-Image 2.0"), ("sana", "SANA")]
 tag = sys.argv[1] if len(sys.argv) > 1 else ""
 
 
@@ -67,11 +67,11 @@ for m, name in MODELS:
                  f"   [B detected canon {r['canon']['B_det']:.3f} conv {r['conv']['B_det']:.3f}; fig-left given both detected canon {r['canon']['fig_left_given_det']:.3f} conv {r['conv']['fig_left_given_det']:.3f}]")
     L.append("")
 
-L = ["E62dm: one-object edit on four text-to-image models (R13 Phase B-DM). GroundingDINO box thr %.2f, IoU(figure,B) < %.1f." % (THR, IOU),
+L = ["E62dm: one-object edit on five text-to-image models (SANA added later) (R13 Phase B-DM). GroundingDINO box thr %.2f, IoU(figure,B) < %.1f." % (THR, IOU),
      "Unedited rows: figure = A; 'identity' there is C detected & A not detected (a false-positive reference; A_det is the object-kept reference).",
      "Positional edit in the canonical phrasing patches A's slot, so it is the meaning-edit image (reused). SDXL: both encoders patched, original pooled embedding kept.", ""] + lines
 L.append("== Scoring against R13_CLASSES.md")
-L.append("Predictions (class b, all four): identity edit PASS (pooled >= 0.70); role edit FAIL (both-phrasings role < 0.50). HIT if the observed cell matches.")
+L.append("Predictions (class b, all five): identity edit PASS (pooled >= 0.70); role edit FAIL (both-phrasings role < 0.50). HIT if the observed cell matches.")
 hits = 0; tot = 0
 for m, name in MODELS:
     if m not in R: continue
