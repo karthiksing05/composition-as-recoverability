@@ -51,6 +51,8 @@
 
 \icmltitlerunning{Weak and Strong Compositionality}
 
+
+\newcommand{\ABSLM}{every failed role edit in diffusion models}% R13: update when E62 reports
 \begin{document}
 
 \twocolumn[
@@ -71,7 +73,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Compositional systems build wholes from reusable parts, from sentences and scenes to programs and plans. A system that reads the parts back out of its wholes lets every later procedure carry over to new wholes, so this decomposition is a simple inductive bias with large returns. Yet benchmarks of compositionality score only whether a model acts correctly on new combinations of known parts, and a lookup over the known parts passes every such test whose wholes keep their parts distinct. We separate weak compositionality, which recombines known parts, from strong compositionality, which also builds wholes that come apart again, and we measure decomposition by recoverability, a calibrated score of how well a linear probe, fixed in advance, returns parts new to it, as a diagnostic of which parts a state keeps for procedures added later. We hypothesize that behavioral compositionality is a subset of representational compositionality, able to do some, and not all, of the things representational compositionality can do. Across glyph networks, recursive composers, image encoders, diffusion models and language models, recoverability separates states that arrange their parts by role from states that blend them or bind roles to position: toy systems, and image systems at fixed places, keep parts that their own outputs miss, image states lose roles that position cannot carry, such as which photograph lies in front, and language models mark roles in their states before the question yet build the asked part inside the procedure that answers, the weak form. At matched benchmark scores, recoverability does not rank later reach. One-role edits fixed in advance, a test that could refute the hypothesis, leave it standing in phi-4 and Qwen3-8B, while OLMo-2 7B answers too unreliably to test it. We close with design principles for networks whose states decompose and the components of a benchmark for the strong form.
+Compositional systems build wholes from reusable parts, and a system that reads the parts back out of its wholes lets every later procedure carry over to new wholes. Benchmarks of compositionality score only behavior on new combinations of known parts, which a lookup over the known parts passes. We separate weak compositionality, which recombines known parts, from strong compositionality, which composes the same way in every context so that its wholes come apart again, and we isolate the strong form by recoverability, the calibrated recovery of parts new to a linear probe fixed in advance. We hypothesize that behavioral compositionality is a subset of representational compositionality, able to do some, and not all, of the things representational compositionality can do. One causal battery places toy networks, image encoders, five diffusion models from SD 1.5 to SANA and eleven language models from 2.8B to 14B parameters into four inductive biases: pooling, positional binding, read-time routing and explicit role structure. Image encoders and diffusion models bind roles to place, language models that answer by meaning bind roles to the order of mention before a question and build the asked part only in the procedure that answers, and only code that assigns roles and networks built with shared role codes pass a one-role edit. In a registered test, the class predicts \ABSLM, and scalar scores, recoverability included, separate the classes and leave each class unordered. We close with the components of a benchmark for the strong form.
 \end{abstract}
 
 %=====================================================================
@@ -99,18 +101,11 @@ The two notions form a weak and a strong version of composition. Behavioral comp
 
 Decomposition needs a careful test, because a lookup table over the training parts takes apart any whole that keeps them distinct, and a flexible enough probe decodes almost anything \citep{hewitt2019}. Our probe is therefore linear, fixed in advance and scored on parts new to it, and recoverability places it between 0 for the sum of the parts and 1 for a side-by-side copy.
 
-We hypothesize that behavioral compositionality is a subset of representational compositionality, able to do some, and not all, of the things representational compositionality can do. The containment holds by construction for any kind of probe that contains the system's own procedure (Observation~\ref{prop:subset}), so the hypothesis rests on its strict part, and a system whose whole, built before any question, fails our linear probe while it edits one role, adds parts without forgetting and answers every role question from one state would refute it, and we run this test on three language models. Under this probe each system shows one of four profiles (Figure~\ref{fig:ladder}): \emph{strong}, where state and behavior both reach new parts; \emph{weak over a decomposing state}, where the state keeps parts that the outputs miss and the inclusion is strict; \emph{behavior beyond the probe}, where the decomposition sits inside the procedure; and \emph{blend}, where neither returns the parts.
+We hypothesize that behavioral compositionality is a subset of representational compositionality, able to do some, and not all, of the things representational compositionality can do. The containment holds by construction for any kind of probe that contains the system's own procedure (Observation~\ref{prop:subset}), so the hypothesis rests on its strict part, and a system whose whole, built before any question, fails our linear probe while it edits one role, adds parts without forgetting and answers every role question from one state would refute it, and we run this test on three language models (Appendix Figure~\ref{fig:ladder} places every system by state and behavior).
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.92\columnwidth]{fig_ladder.pdf}
-  \caption{\textbf{Four profiles of compositionality.} Below the diagonal, behavior lags a decomposing state (toy and image systems); on it, state and behavior agree (phi-4 at the question); above it, behavior outruns the probe (OLMo-2 7B); near the origin, a blend (Pythia, GPT-2). Each system is scored on parts new to the probe, by a linear probe of its state (horizontal) and by its own output (vertical), on one scale per system: $R^2$ for glyphs and trees; $\kappa$ against $2a - 1$ for image and diffusion systems at fixed places (0 for a blend or chance); role transfer against $2a - 1$ for language models, both the share of converse sentences handled by meaning (0 for word order). A new decoder lifts glyph behavior (green); the blue arrow marks the best probe at other layers for OLMo-2 7B.}
-  \label{fig:ladder}
-\end{figure}
+To see where each system sits, we inspect architectures by their inductive biases with one causal battery, which asks where a system binds roles, how it combines parts, where it takes them apart and whether a part can be written into one role alone. Four inductive biases account for every system we test (Table~\ref{tab:anthology}). Pooling blends the parts. Positional binding keeps them by place or by order of mention, as image encoders and every diffusion model we test do, from SD 1.5 to SANA. Read-time routing keeps them by position until a question arrives and then builds the asked part by meaning, as every language model that answers by meaning does, whether autoregressive, bidirectional or a masked-diffusion model. Only explicit role structure, in code that assigns roles or in networks built with shared role codes, composes the same way in every context and passes a one-role edit.
 
-In toy systems, and in image systems for roles tied to place, the inclusion is strict: their states keep parts that their outputs miss, and a new reader of the state recovers them (Figure~\ref{fig:ladder}). Language models that answer by meaning sit at the weak form: before the question their states mark which noun fills each role and return only part of each noun, and the question sets off a procedure that builds the asked part, which a linear probe of the question state reads in phi-4 and Qwen3-8B and misses in OLMo-2 7B.
-
-\textbf{Contributions.} (i) Definitions of weak and strong compositionality by their capabilities, and recoverability $\kappa$, which isolates composition that holds in every context, with proofs that a lookup passes tests on training parts and that rank, width and depth cap $\kappa$. (ii) An account of what current benchmarks test: all of them score the weak form. (iii) Evidence across toy networks, image encoders, current diffusion models and 7B-scale language models, including a test that could refute our hypothesis. (iv) PARTS-BACK, a benchmark on which aptly trained transformers and Mamba-2 match the references on new parts yet fail a one-role edit that the references pass.
+\textbf{Contributions.} (i) Definitions of weak and strong compositionality by their capabilities, and recoverability $\kappa$, which isolates composition that holds in every context, with proofs that a lookup passes tests on training parts and that rank, width and depth cap $\kappa$. (ii) An account of what current benchmarks test: all of them score the weak form. (iii) A mechanistic battery and an anthology of four inductive biases over toy networks, image encoders, U-Net and transformer denoisers and eleven language models from 2.8B to 14B parameters, seven of them at the 7B--8B scale, including a state-space, an encoder--decoder and a masked-diffusion model. (iv) A registered test of whether the class predicts which held-out tests a system fails. (v) PARTS-BACK, a benchmark on which aptly trained transformers and Mamba-2 match the references on new parts yet fail a one-role edit that the references pass.
 
 %=====================================================================
 \section{Related Work}
@@ -120,15 +115,13 @@ In toy systems, and in image systems for roles tied to place, the inclusion is s
 
 \textbf{Tests and measures.} Probes decode constituents from states \citep{belinkov2022}, interventions and tensor-product decompositions supply part vectors \citep{geiger2021,mccoy2019}, and decodable factors need not yield a decoder that generalizes \citep{montero2021}. Compression measures score the structure that a whole adds beyond its parts \citep{andreas2019,elmoznino2024,elmoznino2026}. Ours runs from whole to parts on parts new to the probe and asks whether a system's state gives its parts back to any reader, so the two views complement each other (Appendix~\ref{app:related}).
 
-\textbf{Binding and generalization.} Language models bind entities by order of mention through binding and ordering IDs \citep{feng2024,dai2024binding}, and contrastive image encoders match captions as bags of words \citep{yuksekgonul2023}; we place these findings in one test. Networks trained on abstract or modular structure generalize to new combinations \citep{ito2022,schug2024}, and reviews separate behavioral from representational compositionality \citep{russin2024}; we add a hypothesis about how the two relate and a test of it in pretrained systems.
+\textbf{Binding and generalization.} Language models bind entities by order of mention through binding and ordering IDs \citep{feng2024,dai2024binding}, and contrastive image encoders match captions as bags of words \citep{yuksekgonul2023}; we place these findings in one battery across architectures. Reviews separate behavioral from representational compositionality \citep{russin2024}, and we add a hypothesis about how the two relate and a test of it in pretrained systems.
 
 %=====================================================================
 \section{Weak and Strong Compositionality}
 \label{sec:definition}
 
 \textbf{Parts, wholes and roles.} A part is a draw from a distribution $\D$ over possible parts, such as glyphs, nouns or photographs. A system gives each part $x$ a \emph{part vector} $e(x) \in \R^d$, and it gives a whole $r(x_1, \ldots, x_k)$, built from $k$ parts in the roles of a relation $r$, a state $h = g_r(x_1, \ldots, x_k) \in \R^m$. Training exposes the system to a finite \emph{vocabulary} $\Voc$ of \emph{training} parts. A part is \emph{new to a procedure} when no whole containing it helped fit that procedure. A glyph can be new to both a probe and the network that encodes it, whereas a noun can be new only to the probe of a pretrained model.
-
-Suppose a system maps two part vectors $x$ and $y$ to $x + 2y$. Every pair on the line $x + 2y = z$ yields the same whole, so no procedure can return the parts. A tensor-product binding $x \otimes \rho_1 + y \otimes \rho_2$ with independent role vectors \citep{smolensky1990} instead keeps one decomposition for each whole. A small vocabulary hides the difference, because few vocabulary pairs share a line and a lookup finds both parts in their roles, and a new pair exposes it.
 
 \begin{defbox}{Weak compositionality}{behcomp}
 A system is \emph{weakly compositional} with respect to a relation $r$ to the degree that its own procedures, such as a decoder, a decomposer or the answering of questions about the roles, give the correct output for new wholes, and any decomposition comes from a procedure trained for that purpose, where in-context demonstrations count as training. On new combinations of training parts, a lookup passes this test (Lemma~\ref{lem:lookup}).
@@ -153,18 +146,13 @@ The wholes of a relation $r$ \emph{decompose} under a kind of probe $\U$, fixed 
 
 Current benchmarks score the outputs of a system's own procedure on wholes built from training parts. SCAN, COGS, CFQ and SLOG score outputs on new combinations of training primitives, even in their new-role splits \citep{lake2018,kim2020cogs,keysers2020,li2023slog}; Winoground and ARO read one pooled embedding of a swapped caption \citep{thrush2022winoground,yuksekgonul2023}; T2I-CompBench and GenEval ask a detector to judge generated scenes \citep{huang2023t2i,ghosh2023geneval}; and reasoning tests chain facts that a model knows one at a time \citep{press2023}. A lookup over the training parts passes each of these tests wherever the wholes keep their parts distinct (Lemma~\ref{lem:lookup}), so they score the weak form, and a failure cannot say whether a system lost a part or failed to read it. Words defined in context reach new parts in behavior \citep{lake2023}, and mechanistic tests reach the strong form once they fix their map in advance \citep{geiger2021,mccoy2019}. The accounts behind these tests ask for five nested sets of capabilities, from a \emph{blend} through weak and strong compositionality to \emph{shared role codes}, which let an edit act on one role alone, and \emph{explicit copies} \citep{fodor1988} (Appendix Figure~\ref{fig:spectrum} and Tables~\ref{tab:spectrum}, \ref{tab:tested} and~\ref{tab:modern}).
 
-\textbf{Behavior and representation.} A state that decomposes supports every weak capability, because a procedure that starts from the returned parts can act on any new combination, and a procedure that returns the parts of new wholes is itself a probe (Observation~\ref{prop:subset}). A linear probe contains neither a nonlinear decoder nor the layers of a language model that answer, so where behavior outruns it, the system builds the parts inside its own procedure, the weak form.
+\textbf{Behavior and representation.} A state that decomposes supports every weak capability, and a procedure that returns the parts of new wholes is itself a probe (Observation~\ref{prop:subset}); where behavior outruns a linear probe, the system builds the parts inside its own procedure, the weak form.
 
 %=====================================================================
-\section{Measuring Decomposition}
+\section{A Mechanistic Battery}
 \label{sec:repcomp}
+\label{sec:battery}
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.64\textwidth]{fig_protocol.pdf}
-  \caption{\textbf{One protocol reads the same new parts through three procedures.} \textbf{a.} We split the parts before fitting anything (1). The system encodes wholes of two parts (2, 3), and linear probes fitted on the probe's training parts return each role's part from the state, with error $\varepsilon$ on new parts (4). The same steps, run on the concatenation and on the sum of the same part vectors, calibrate $\varepsilon$ into recoverability $\kappa$ (5). \textbf{b.} A \emph{broad probe} trained on many parts measures the representation, a \emph{vocabulary probe} trained on the system's training parts stands in for a typical probe, and the system's own output measures behavior. \textbf{c.} A converse paraphrase keeps the figure and reverses the order of mention. In every figure, orange marks the system's own output, blue a probe of its state, green a procedure that reads through the state, grey a control and red a blend or an answer by word order.}
-  \label{fig:protocol}
-\end{figure*}
 
 A \emph{kind of probe} $\U$ contains the procedures that may recover a part's vector from a state. Throughout the paper the probe is linear, with a bias term, because a linear reader cannot make one part's role depend on the rest of the whole: it returns a part only where the state keeps that part along fixed directions for its role, so any later linear procedure can reach the part, while a nonlinear reader that compares features to assign the roles is itself a trained decomposer. We fix it in advance because, with unrestricted coordinates, every invertible relation becomes additive (Lemma~\ref{lem:psi}), and every system would pass.
 
@@ -192,99 +180,126 @@ where the same probe, fitted and tested in the same way, gives $\varepsilon_{\ma
 
 \textbf{Shared role codes.}\label{sec:mechanics} The simplest route to recoverability gives each part one vector that enters every whole and changes only with its role: a relation has \emph{shared role codes} with residual $\delta$ when its state equals $c + \sum_i B_i\, e'(x_i)$ up to a residual of relative size $\delta$, with one injective matrix $B_i$ per role shared by all parts (Definition~\ref{def:factor}, Appendix~\ref{app:defs}).
 
-Shared role codes formalize the demand that a constituent contribute the same thing to every complex that contains it \citep{fodor1988}, which a tensor product with independent roles meets with $\delta = 0$ \citep{smolensky1990}, and with full-rank role maps one whole fixes every role reversal (Propositions~\ref{prop:systematic} and~\ref{prop:approx}). Three limits follow from standard linear algebra. A linear blend loses a computable share of its parts, half of each part for $x + y$ (Proposition~\ref{prop:ceiling}). A state of width $m$ caps any linear probe at the share of the parts' variance in their top $m$ principal components (Proposition~\ref{prop:ey}). Nesting a blend $n$ levels deep loses at least $(2^n - 1)d$ dimensions of its leaves unless the state grows with depth (Proposition~\ref{prop:depth}).
+Shared role codes formalize the demand that a constituent contribute the same thing to every complex that contains it \citep{fodor1988}, which a tensor product with independent roles meets with $\delta = 0$ \citep{smolensky1990}, and with full-rank role maps one whole fixes every role reversal (Propositions~\ref{prop:systematic} and~\ref{prop:approx}). Blending, width and depth cap $\kappa$ (Propositions~\ref{prop:ceiling}, \ref{prop:ey} and~\ref{prop:depth}).
 
+\textbf{The battery.} Recoverability is one instrument in a battery of five tests, each read on parts new to every fitted procedure and, wherever possible, by intervention. \emph{Binding locus} asks whether a role readout fitted on canonical wholes transfers to wholes that move the position and keep the meaning, such as converse sentences or moved photographs: a state that binds by position transfers below 0.30, and one that binds by meaning at 0.70 or more. \emph{Combination} asks whether swapping a part moves the state differently in each role, by role specificity (0 for a sum, 1 for a concatenation), and how much of the parts a linear probe returns, by $\kappa$. \emph{Decomposition locus} asks whether the state built before any question, or only the system's own procedure, reaches the role by meaning. The \emph{one-role edit} writes a new part into one role in both phrasings with an operator fixed in advance, and passes when the written role changes and the other role stays. The last test counts new parts in every role and additions without forgetting.
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.64\textwidth]{fig_strong_only.pdf}
-  \caption{\textbf{States keep parts that the system's own outputs miss.} \textbf{a.} Trained on 8 glyphs, an MLP misses new glyphs (orange), while a linear probe of its state recovers them (blue); trained on 64, it does both. Numbers give $R^2$ to the target. \textbf{b.} Own decoders reproduce new pairs of training glyphs (dashed, open) and fail on new glyphs at small $V$ (solid), while the probe stays high ($m = 64$). \textbf{c.} A recursive composer's decomposer fails beyond its training depths (shaded), while a probe of the root state stays near the bound of Proposition~\ref{prop:depth} (dotted). \textbf{d.} Image--text encoders match swapped-place captions at chance, while their quadrant states recover both photographs. Means over 3--9 seeds, with standard errors.}
-  \label{fig:strong}
-\end{figure*}
+\textbf{Four inductive biases.} The first three tests place each system in one of four classes, and the class alone fixes a prediction for the edits and the held-out tests (Table~\ref{tab:anthology}). \emph{Pooling} blends the parts and fails every test that needs a role. \emph{Positional binding} keeps the parts by place or by order of mention, so it passes canonical wholes and fails wholes that move the position. \emph{Read-time routing} binds by position in the state and builds the roles by meaning in the procedure that answers, so it answers converse questions yet fails every edit of the state fixed in advance. \emph{Explicit role structure} binds by meaning in the state and passes the edit. We registered the class rules, the predictions and every amendment to them before running any edit (Appendix~\ref{app:r13}).
 
 %=====================================================================
 \section{Experimental Setup}
 \label{sec:experiments}
 
-We test three hypotheses on parts new to every fitted procedure. \textbf{H1}: where a system's own procedure acts correctly on new parts, a probe of the state it reads recovers them. \textbf{H2}: behavior can lag the state, when the system's own reader is fitted on fewer parts than the state keeps or reads a pooled summary of it. \textbf{H3}: a procedure that reads a recoverable state lifts behavior to about the share of the parts that $\kappa$ says the state holds. H1 probes the state that the procedure reads, the question state in a language model, while Definition~\ref{def:decomp} judges the whole built before any question. Appendix Table~\ref{tab:verdicts} gives one verdict per hypothesis and system, with a fourth, H4, on whether training builds recoverability beyond the input and the random-weight architecture.
+\textbf{Systems.} \emph{Glyph networks} (MLP, CNN, transformer and role--filler encoders with decoders) encode two $8 \times 8$ glyphs on a canvas under three relations, trained on vocabularies of $V = 8$ to 64 glyphs, so a glyph can be new to the network itself, like a letter of an unseen alphabet. \emph{Recursive composers} \citep{pollack1990} compose trees of Gaussian leaves, trained on depths 1 and 2. \emph{Image encoders} (CLIP B/32 and H/14, DINOv2, SigLIP) and \emph{diffusion models} (the U-Nets SD 1.5 and SDXL, the transformer denoisers PixArt-$\Sigma$, Lumina-Image 2.0 and SANA) read two Tiny-ImageNet photographs on one canvas and draw prompts with two objects \citep{radford2021clip,cherti2023,oquab2024dinov2,zhai2023siglip,rombach2022,chen2024pixartsigma,qin2025lumina2,xie2025sana,le2015tiny}. \emph{Language models} read sentences such as ``a $x$ on a $y$'' over 305 concrete nouns in five asymmetric relations: the decoders phi-4, Qwen3-8B, Qwen2.5-7B, Llama-3.1-8B, Mistral-7B, OLMo-2 7B and 13B, seven Pythia models and GPT-2, the state-space model Mamba, the encoder--decoder Flan-T5-XL and the masked-diffusion model LLaDA-8B, with eleven text encoders \citep{abdin2024phi4,yang2025qwen3,qwen2025qwen25,grattafiori2024llama3,jiang2023mistral,olmo2024olmo2,biderman2023pythia,radford2019gpt2,gu2023mamba,chung2024flan,nie2025llada}. Appendix~\ref{app:setup} lists every system.
 
-\textbf{Systems.} \emph{Glyph networks} (MLP, CNN, transformer and role--filler encoders with decoders) encode two $8 \times 8$ glyphs on a canvas under three relations, trained on vocabularies of $V = 8$ to 64 glyphs, so a glyph can be new to the network itself, like a letter of an unseen alphabet. \emph{Recursive composers} \citep{pollack1990} compose trees of Gaussian leaves, trained on depths 1 and 2. \emph{Image encoders} (CLIP B/32 and H/14, DINOv2, SigLIP) and \emph{diffusion models} (SD 1.5, SDXL, PixArt-$\Sigma$ and Lumina-Image 2.0) read two Tiny-ImageNet photographs on one canvas \citep{radford2021clip,cherti2023,oquab2024dinov2,zhai2023siglip,rombach2022,chen2024pixartsigma,qin2025lumina2,le2015tiny}. \emph{Language models} (phi-4, Qwen3-8B, OLMo-2 7B and 13B, seven Pythia models, GPT-2) and eleven text encoders read sentences such as ``a $x$ on a $y$'' over 305 concrete nouns in five asymmetric relations \citep{abdin2024phi4,yang2025qwen3,olmo2024olmo2,biderman2023pythia,radford2019gpt2}. Appendix~\ref{app:setup} lists every system.
+\textbf{Roles by meaning.} Each relation has a \emph{converse} paraphrase that reverses the order of mention and keeps the meaning (Appendix Figure~\ref{fig:protocol}c), so the tulip is the \emph{figure} of ``a tulip on a barrel'' and of ``a barrel under a tulip'', and the barrel is the \emph{ground}. Language models answer ``Which object is on top?'' after four demonstrations, and the state at the final token is the \emph{question state}.
 
-\textbf{Roles by meaning.} Each relation has a \emph{converse} paraphrase that reverses the order of mention and keeps the meaning (Figure~\ref{fig:protocol}c), so the tulip is the \emph{figure} of ``a tulip on a barrel'' and of ``a barrel under a tulip'', and the barrel is the \emph{ground}. Language models answer ``Which object is on top?'' after four demonstrations, and the state at the final token is the \emph{question state}.
-
-\textbf{Protocol and metrics.} Figure~\ref{fig:protocol} shows the protocol. For a pretrained model, a part vector is the model's state for one part alone, reduced to 16 whitened principal components \citep{timkey2021}, and validation parts choose only the ridge penalty, the layer and the part vector. Each system also runs with random weights. We report recovery $R^2$, recoverability $\kappa$, \emph{role transfer} (the share of converse sentences on which a figure probe fitted on canonical sentences lands nearer the figure than the ground, so word order scores 0), answer accuracy, the flip rate under activation patches, and the role residual $\delta$ (Appendix~\ref{app:setup}).
+\textbf{Protocol and metrics.} Appendix Figure~\ref{fig:protocol} shows the protocol. For a pretrained model, a part vector is the model's state for one part alone, reduced to 16 whitened principal components \citep{timkey2021}, and validation parts choose only the ridge penalty, the layer and the part vector. Each system also runs with random weights. \emph{Role transfer} is the share of converse sentences on which a figure probe fitted on canonical sentences lands nearer the figure than the ground, so word order scores 0 (Appendix~\ref{app:setup}, which also states three hypotheses on behavior and state with one verdict per system in Table~\ref{tab:verdicts}).
 
 %=====================================================================
-\section{Results}
+\section{An Anthology of Inductive Biases}
 \label{sec:results}
+\label{sec:anthology}
 
+\newcommand{\LMEDITB}{--}\newcommand{\LMEDITC}{--}\newcommand{\MAMBASENT}{}\newcommand{\RTHREELM}{}\newcommand{\RTHREEROWS}{}\newcommand{\PREDLM}{}% R13: filled when E62 and E60 report
+\begin{table*}[t]
+  \caption{\textbf{Four inductive biases, placed by one battery.} Binding locus: transfer of a canonical-fitted role readout to wholes that move the position (converse sentences, moved photographs), or, for language models, swap displacements across phrasings against a constructed copy by position (0.49). Combination: $\kappa$ or role specificity (RS; 0 for a sum, 1 for a concatenation). Behavior: the system's own procedure on wholes that move the position. One-role edit: a new part written into the figure role in both phrasings with the other role kept, by an operator fixed in advance. Every value is on parts new to every fitted procedure; ranges span the systems in a row (Appendices~\ref{app:results} and~\ref{app:r13}).}
+  \label{tab:anthology}
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.3cm}YYYY@{}}
+    \toprule
+    Class & Systems & Binding locus & Combination & Behavior & One-role edit \\
+    \midrule
+    Pooling & CLIP, SigLIP pooled embeddings; composable diffusion & -- & blend: $\kappa = -0.45$ to $-0.15$; exact sum & swapped places at chance (0.50--0.51) & -- \\
+    \addlinespace
+    Positional & CLIP, SigLIP, DINOv2 quadrant states & place: $\kappa$ 0.81--0.94 fixed, 0.24--0.45 moved & concatenation by place & swapped places at chance & -- \\
+    & SD 1.5, SDXL & place: $\kappa \le 0$ moved & & figure placed in both phrasings 0.35, 0.39 & fails (0.02, 0.00) \\
+    & PixArt-$\Sigma$, Lumina 2.0, SANA & place: $\kappa$ $-0.07$, 0.21, 0.13 moved & & 0.41, 0.53, 0.44 & fails (0.14, 0.38, 0.10) \\
+    & Pythia (7 sizes), GPT-2 & order: transfer 0.07--0.10 & & answers 0.41--0.56 & \LMEDITB \\
+    \addlinespace
+    Read-time routing & phi-4, Qwen3-8B, Qwen2.5-7B, Llama-3.1-8B, Mistral-7B, OLMo-2 7B, 13B & order: 0.45--0.48 against 0.49 & RS 0.96--0.99 & converse answers 0.73--0.99 & fails from the state; passes with the noun chosen by meaning \\
+    & LLaDA-8B, Flan-T5-XL & order: transfer 0.13, 0.34 & RS 0.97, 0.94 & 0.87, 0.88 & \LMEDITC \\
+    \addlinespace
+    Explicit roles & parse and lexicon, layout planner & meaning, assigned in code & -- & 0.98--1.00; placement 0.92--0.93 & passes by construction \\
+    & PARTS-BACK references & meaning & concatenation (CA 0.93--1.00) & 0.98--1.00 & passes (0.98--1.00) \\
+    \midrule
+    Unplaced & glyph networks, recursive composers & no converse relation & role residual $\delta$ 0.02--0.04 & probe 0.83--0.86, own decoder 0.20--0.34 & donor written into role 1 at $R^2 = 0.78$ \\
+    & PARTS-BACK frontier, slots and pointers included & -- & CA $< 0.5$ in 33 of 44 & new parts 0.87--1.00 & fails in every format \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.74\textwidth]{fig_places.pdf}
+  \includegraphics[width=0.68\textwidth]{fig_places.pdf}
   \caption{\textbf{Image systems keep places that their own judgments ignore, and harnesses repair the judgment where code assigns the roles.} \textbf{a.} Quadrant-state $\kappa$ for photographs in fixed places (filled) and moved along one row (open), under one readout; random weights in grey. \textbf{b.} Each system's own choice of the correct caption over one with swapped places (orange) or a wrong object (grey), by matching or by the diffusion classifier at native resolution. \textbf{c.} Role answers without a harness (orange) and with parse and lexicon (green), on training relations (filled) and held-out relation phrases (open). \textbf{d.} Figure in its place in the GLIGEN layout that each planner picks, for canonical (filled) and converse (open) captions; SD 1.5 draws without a plan. Means over 3 seeds and the relations of each protocol.}
   \label{fig:places}
 \end{figure*}
 
+The battery places every system we test in one of four classes (Table~\ref{tab:anthology}). No pretrained system binds roles by meaning in the state it builds before a question, and the systems that do are built for it.
 
-\subsection{Glyph Networks Keep New Glyphs Their Decoders Cannot Draw}
-\label{sec:states}
+\subsection{Pooling Blends the Parts}
+\label{sec:images}
 
-Every architecture reproduces new pairs of training glyphs ($R^2 = 0.85$--$1.00$, apart from the transformer at $V = 8$), while its output $R^2$ on new glyphs rises from 0.20--0.34 at $V = 8$ to 0.85--0.91 at $V = 64$ (Figure~\ref{fig:strong}b). The states keep the new glyphs throughout. At $V = 8$, a broad probe of the MLP, CNN and role--filler states recovers 0.83--0.86, while a probe fitted only on the training glyphs recovers 0.23--0.29 and tracks the network's own output, as Proposition~\ref{prop:span} predicts. A new decoder trained on the frozen encoder renders new glyphs at 0.76, against 0.25 for the network's own decoder (Appendix Figure~\ref{fig:case_glyph}). The lag therefore lies in the reader's training parts, and with those matched the reader's breadth matters more than its class (Appendix~\ref{app:breadth}). The states inherit the glyphs from the input, and untrained encoders keep them (Appendix~\ref{app:origins}).
+CLIP-B/32, CLIP-H/14 and SigLIP prefer the correct caption over one with a wrong object on 0.88--0.97 of canvases, and over the caption with swapped places at chance, 0.50--0.51 (Figure~\ref{fig:places}b). The pooled embedding that matching reads keeps less than the sum of the parts ($\kappa = -0.45$ to $-0.15$), so the image tower loses the places before any text enters. Composable diffusion sums one score per concept, and swapping the two objects leaves its latent unchanged to the last bit (Appendix~\ref{app:diffusion}).
 
-The decoders also read the role codes ($\delta = 0.02$--$0.04$): writing a donor's vector into role 1 renders the donor at $R^2 = 0.78$, so the constituents act in processing \citep{fodor1990}, and thirty-two glyphs added in sequence leave old pairs at 0.99, where fine-tuning drops them to 0.18 \citep{mccloskey1989}. \label{sec:depth}Recursive composers show the same gap at depth: the own decomposer recovers new depth-3 leaves at $R^2 = 0.26$, a broad probe of the root 0.99, near the bound of Proposition~\ref{prop:depth} (Figure~\ref{fig:strong}c; Appendix~\ref{app:depth}).
+\subsection{Positional Binding Keeps Parts by Place or Order}
+
+The quadrant states of the same encoders recover both photographs in their fixed places ($\kappa = 0.81$--$0.94$, random weights 0.29--0.72), and a matcher that reads them assigns the roles on 1.00 of fixed canvases (Appendix~\ref{app:images}). With the photographs at random positions on one row they fall to $\kappa = 0.24$--$0.45$ (Figure~\ref{fig:places}a), near what absolute position alone gives, and with the figure in front, where position carries no role, to 0.04--0.12 above a role-shuffled floor (Appendix~\ref{app:occlusion}).
+
+\textbf{Denoisers.}\label{sec:diffusion} Choosing the caption with the lower denoising error \citep{li2023diffclassifier,clark2023diffclassifier}, SD 1.5, SDXL, PixArt-$\Sigma$, Lumina-Image 2.0 and SANA reject a wrong object on 0.53--0.88 of canvases and score 0.49--0.68 against swapped places (Figure~\ref{fig:places}b), while quadrant features keep both photographs in fixed places ($\kappa = 0.43$--$0.89$) and lose them when the photographs move ($\le 0.21$). Asked for ``a car to the left of a bus'' and ``a bus to the right of a car'' over 150 pairs of new nouns, they place the figure in both phrasings on 0.35 (SD 1.5), 0.39 (SDXL), 0.41 (PixArt-$\Sigma$), 0.44 (SANA) and 0.53 (Lumina) of the pairs whose objects a detector finds \citep{liu2024groundingdino} (Appendix~\ref{app:diffusion}).
+
+\textbf{The edit moves neither the role nor the object.} Writing a new noun's text states into the figure's tokens in both phrasings puts the new object in the figure's place in both on 0.00--0.38 of pairs, and changes the drawn object on only 0.07--0.44, while the old object stays in 0.51--0.79 of images. The noun's identity spreads into the text states that follow it, so the object, and not only its role, resists an edit at its own tokens.
+
+\textbf{Language models that answer by word order.} Every Pythia and GPT-2 model (160M to 12B parameters) answers at 0.41--0.56, and its question state transfers at 0.07--0.10 (Appendix~\ref{app:behavior}). \MAMBASENT
+
+\subsection{Read-Time Routing Builds Roles at the Question}
+\label{sec:behavior}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.56\textwidth]{fig_both.pdf}
+  \includegraphics[width=0.5\textwidth]{fig_both.pdf}
   \caption{\textbf{Where a model answers by meaning, the answer runs through a question state that carries the asked part.} \textbf{a.} Answers and figure probes of the question state and the token average for two pairs of new nouns. \textbf{b.} Accuracy against role transfer. \textbf{c.} Patching the question state from a source with the opposite figure flips the answer from the later layers on. \textbf{d.} The top directions of the source--target difference flip more answers than the figure probe or the top principal components. Means over 3 seeds (2 in \textbf{d}).}
   \label{fig:both}
 \end{figure*}
 
-\subsection{Image Encoders Keep Fixed Places That Their Matching Ignores}
-\label{sec:images}
+Asked which object is on top in ``a cake on a plate'' and in ``a plate under a cake'', phi-4 answers \emph{cake} both times, and a probe of its question state returns \emph{cake} both times (Figure~\ref{fig:both}a). Over new nouns and five relations, phi-4, Qwen3-8B and OLMo-2 13B answer with accuracy 0.92--0.99, and Llama-3.1-8B, Mistral-7B and Qwen2.5-7B answer converse sentences at 0.84--0.86. Across four prompts and seven models, question-state transfer tracks accuracy at $r = 0.94$ (Figure~\ref{fig:both}b), and with invented words such as \emph{blicket}, phi-4 still answers at 1.00 (Appendix~\ref{app:behavior}).
 
-CLIP-B/32, CLIP-H/14 and SigLIP prefer the correct caption over one with a wrong object on 0.88--0.97 of canvases, and over the caption with swapped places at chance, 0.50--0.51 (Figure~\ref{fig:strong}d). Their quadrant states nonetheless recover both photographs in their fixed places, at $\kappa = 0.81$--$0.94$ against 0.29--0.72 for random weights. The pooled embedding that matching reads keeps less than the sum of the parts ($\kappa = -0.45$ to $-0.15$), so the image tower loses the places before any text enters. A matcher that reads the quadrant state assigns the two photographs to their roles on 1.00 of fixed canvases, which repairs the judgment (H3; Appendix~\ref{app:images}).
+\textbf{The state before the question binds by order.} At the period that ends the sentence, a figure probe fitted on canonical sentences transfers at only 0.12--0.23 in the models that answer by meaning. Swapping one noun moves the state the same way across contexts within one phrasing (0.88--0.97) and differently across the two phrasings, so the context-free share falls to 0.45--0.48 in all seven decoders, the value of a constructed copy by position (0.49; Appendix~\ref{app:ca}). The masked-diffusion model LLaDA-8B and the bidirectional encoder of Flan-T5-XL bind the same way (period transfer 0.13 and 0.34) and answer converse sentences at 0.87 and 0.88 (Appendix~\ref{app:r13}).
 
-\textbf{Absolute position carries most of these places.} With the two photographs at random positions on one row, the left one the figure, the trained encoders fall to $\kappa = 0.24$--$0.45$ (Figure~\ref{fig:places}a), near what absolute position alone gives a nonlinear reader (Appendix~\ref{app:images}). With the figure in front, where position carries no role, box features recover the roles at $\kappa = 0.04$--$0.12$ above a role-shuffled floor (Appendix~\ref{app:occlusion}).
+\textbf{The question state holds the asked part.} At the question, the asked role transfers at 0.81--0.98 in phi-4 and Qwen3-8B and the unasked role at 0.44--0.61, and patching the question state from a source with the opposite figure flips the answer on 0.80--0.99 of pairs at three quarters of the depth (Figure~\ref{fig:both}c,d). OLMo-2 7B answers by meaning on 0.77 of pairs while its question state transfers at only 0.07--0.35, so its decomposition sits in the later layers that answer.
 
+\textbf{A test that could refute the hypothesis.} A linear probe of every token state before the question marks the figure on 0.86--0.91 of converse sentences in phi-4, Qwen3-8B and OLMo-2 7B yet returns the noun at only $\kappa = 0.06$--$0.19$, while phi-4 and Qwen3-8B answer both role questions from that cache on 0.97--0.99 of sentences. Patching the first-mentioned noun changes the figure of canonical sentences and the ground of converse ones, and only patching the noun chosen by meaning writes the figure in both phrasings (0.97--1.00), so the one-role edit needs a parser outside the state, and the hypothesis stands (Appendix~\ref{app:falsifier}).
 
-\subsection{Denoisers Keep Places Their Classifier Ignores}
-\label{sec:diffusion}
+\subsection{Explicit Role Structure Passes the Edit}
+\label{sec:states}
+\label{sec:depth}
 
-A diffusion model chooses the caption with the lower denoising error \citep{li2023diffclassifier,clark2023diffclassifier}. On the same canvases, SD 1.5, SDXL, PixArt-$\Sigma$ and Lumina-Image 2.0 \citep{chen2024pixartsigma,qin2025lumina2} reject a wrong object on 0.66--0.88 of canvases, yet score 0.49--0.68 against swapped places (Figure~\ref{fig:places}b), while quadrant features recover both photographs in fixed places at $\kappa = 0.43$--$0.89$. Under moved photographs, the places vanish from SD 1.5 and PixArt-$\Sigma$ and fall to 0.21 in Lumina.
+\textbf{Harnesses assign roles in code.}\label{sec:harness} A parse with a lexicon of training relations \citep{zhang2025rlm,zhang2026harness} lifts Pythia-1.4B to 0.98 and OLMo-2 7B to 1.00, and a planner that names the figure for GLIGEN \citep{li2023gligen,lian2024llmgrounded} places it on 0.92--0.93 of images (Figure~\ref{fig:places}c,d; Appendix~\ref{app:harness}). Networks built with shared role codes pass the one-role edit on 0.98--1.00 of PARTS-BACK items (Section~\ref{sec:partsback}).
 
-\textbf{Generation mostly ignores the relation.} Asked for prompts such as ``a car to the left of a bus'' and the converse ``a bus to the right of a car'' over 150 pairs of new nouns, SD 1.5 places the figure in both phrasings on 0.35 of the pairs whose objects a detector finds \citep{liu2024groundingdino}, SDXL on 0.39 and PixArt-$\Sigma$ on 0.41. The current transformer denoisers Lumina-Image 2.0 and SANA \citep{xie2025sana} reach 0.53 and 0.44: newer models place more figures by meaning, and none reaches two thirds of the pairs (Appendix~\ref{app:diffusion}).
-
-\subsection{Language Models Build Roles at the Question}
-\label{sec:behavior}
-
-
-Asked which object is on top in ``a cake on a plate'' and in ``a plate under a cake'', phi-4 answers \emph{cake} both times, and a probe of its question state returns \emph{cake} both times (Figure~\ref{fig:both}a). Over new nouns and five relations, phi-4, Qwen3-8B and OLMo-2 13B answer with accuracy 0.92--0.99, and their question states transfer the role at 0.98, 0.87 and 0.73 at layers chosen on validation nouns (Appendix~\ref{app:behavior}). Across four prompts and seven models, transfer tracks accuracy at $r = 0.94$, and at 0.96 within the models that answer by meaning (Figure~\ref{fig:both}b). With invented words such as \emph{blicket}, phi-4 still answers at 1.00 and transfers at 0.75 (Appendix~\ref{app:behavior}).
-
-\textbf{The question state holds the asked part.} At the period that ends the sentence, a figure probe fitted on canonical sentences transfers at only 0.12--0.23 in the models that answer by meaning. At the question, the asked role transfers at 0.81--0.98 in phi-4 and Qwen3-8B and the unasked role at 0.44--0.61, so the question state carries the answer of the procedure and no decomposition of the whole. Patching it from a source with the opposite figure flips the answer on 0.80--0.99 of pairs at three quarters of the depth (Figure~\ref{fig:both}c,d).
-
-\textbf{A test that could refute the hypothesis.} A linear probe of every token state before the question, fitted on both phrasings, marks the figure on 0.86--0.91 of converse sentences in phi-4, Qwen3-8B and OLMo-2 7B yet returns the noun at only $\kappa = 0.06$--$0.19$, while phi-4 and Qwen3-8B answer both role questions from that cache on 0.97--0.99 of sentences. No edit fixed in advance changes one role in both phrasings: patching the first-mentioned noun changes the figure of canonical sentences and the ground of converse ones. Patching the noun chosen by meaning writes the figure in both phrasings in phi-4 and Qwen3-8B (0.97--1.00), so the one-role edit needs a parser outside the state, and the hypothesis stands (Appendix~\ref{app:falsifier}).
-
-\textbf{Models that answer by word order.} Every Pythia and GPT-2 model (160M to 12B parameters) answers at 0.41--0.56, and its question state transfers at 0.07--0.10. OLMo-2 7B answers by meaning on 0.77 of pairs, yet its question state transfers at only 0.07--0.35, so H1 fails for linear probes there: the decomposition sits in the later layers that answer, the weak form (Appendix~\ref{app:behavior}).
-
-\textbf{Harnesses assign roles in code.}\label{sec:harness} A parse with a lexicon of training relations \citep{zhang2025rlm,zhang2026harness} lifts Pythia-1.4B to 0.98 and OLMo-2 7B to 1.00, and a planner that names the figure for GLIGEN \citep{li2023gligen,lian2024llmgrounded} places it on 0.92--0.93 of images (Figure~\ref{fig:places}c,d; Appendix~\ref{app:harness}).
+\textbf{Toy networks keep parts their outputs miss.} Glyph networks trained on 8 glyphs draw new glyphs at $R^2 = 0.20$--$0.34$, while a broad probe of the state recovers 0.83--0.86, and writing a donor's vector into role 1 renders the donor at 0.78, so the constituents act in processing \citep{fodor1990}; their input canvas already separates the roles, so they stay unplaced (Appendix Figure~\ref{fig:strong}; Appendix~\ref{app:depth} for recursive composers).
 
 %=====================================================================
 \section{PARTS-BACK: A Benchmark for the Strong Form}
 \label{sec:partsback}
 
-PARTS-BACK holds parts out of every fitted procedure, moves roles by paraphrase or scene and tests capabilities that need parts back, in three toy formats: attribute bundles in text, two-object scenes and frame streams, with 8 or 32 training parts. Every system reads the same frozen part codes and answers in part-code space. A Llama-style decoder, T5, Mamba-2 and a ViT, each plain and with augmentation and a recovery loss, a pointer output or slot attention, train at up to ten times the budget of three references: a lookup ceiling, constructed role codes and learned shared role codes (Appendix~\ref{app:partsback}).
+PARTS-BACK holds parts out of every fitted procedure, moves roles by paraphrase or scene and tests capabilities that need parts back, in three toy formats (attribute bundles in text, two-object scenes, frame streams) with 8 or 32 training parts and frozen part codes. A Llama-style decoder, T5, Mamba-2 and a ViT, each plain and with augmentation and a recovery loss, a pointer output or slot attention, train at up to ten times the budget of three references: a lookup ceiling, constructed role codes and learned shared role codes (Appendix~\ref{app:partsback}).
 
 The frontier systems match the references on new pairings, name new parts in scenes and streams on 0.87--1.00 of items with 32 training parts, and add parts without forgetting. A one-role edit fixed in advance, which must write a new part into one role in both phrasings and leave the other role alone, separates the forms: the references pass it on 0.98--1.00 of items, and no frontier system passes it in any format, variant or vocabulary, because writing into one role moves the other. A recovery loss lifts $\kappa$ to 0.79--0.96 and leaves the edit failing.
 
-\textbf{Identifying systems that compose in every context.} A probe-free score of composition that holds in every context, the share of a swap's effect on the state that stays the same across contexts and differs across roles, gives 0.93--1.00 for the references and less than 0.5 for 33 of 44 frontier systems. Within the frontier systems, neither this score nor $\kappa$ ranks the edit ($\rho = 0.19$ and $-0.09$), and at matched benchmark scores neither ranked later reach in glyph networks, SCAN models, vision--language models or diffusion models (Appendices~\ref{app:matched} and~\ref{app:ca}). Both scores tell which form a system has, and the edit itself tests the task.
+%=====================================================================
+\section{Predicting Failures From the Mechanism}
+\label{sec:predict}
+
+The registered class (Appendix~\ref{app:r13}) predicted every role edit in diffusion models: none of the five, all positional, puts a new object in the figure's place in both phrasings (0.00--0.38). It missed every identity edit there, because a noun's identity spreads past its own tokens, so these denoisers fail to decompose even the object at its token. \PREDLM
+
+\textbf{Scalar scores separate the classes and leave each class unordered.} A probe-free score of composition that holds in every context, the share of a swap's effect on the state that stays the same across contexts and differs across roles, gives 0.93--1.00 for the PARTS-BACK references, less than 0.5 for 33 of 44 frontier systems and 0.45--0.48 for every language model at the 7B scale. Within a class, neither this score nor $\kappa$ ranks the PARTS-BACK edit ($\rho = 0.19$ and $-0.09$) or converse answers across seven language models ($\rho = -0.07$ and $-0.21$), and at matched benchmark scores neither ranked later reach in glyph networks, SCAN models, vision--language models or diffusion models (Appendices~\ref{app:matched} and~\ref{app:ca}). The class tells which tests a system fails, and the scores leave the systems inside a class unordered.
 
 %=====================================================================
 \section{Conclusion and Limitations}
 \label{sec:discussion}
 \label{sec:benchmark}
 
-\textbf{What recoverability measures.} Compositional systems are partly compositional. Toy and image states kept parts their outputs missed, image encoders and current diffusion models bound roles to position, and language models at the 7B scale built roles by meaning only in the procedure that answers. Recovery of new parts under roles fixed by meaning isolates the composition that holds in every context, and so separates the strong form from the weak one.
+\textbf{What the anthology shows.} Compositional systems are partly compositional. Pooling blends the parts, positional binding keeps them by place or order, read-time routing builds roles by meaning only in the procedure that answers, and only explicit role structure composes the same way in every context. Recovery of new parts under roles fixed by meaning isolates that property, and a system's class predicts which compositional tests it fails, where scalar scores leave each class unordered.
 
 \textbf{Designing for decomposition.} A strongly compositional network needs room for every part (Propositions~\ref{prop:ceiling}--\ref{prop:depth}), a relation invertible on its outputs (Proposition~\ref{prop:fiber}) and role codes that follow meaning. Shared role codes give all three with one vector per part, a simple inductive bias that scaffolds later procedures.
 
@@ -334,6 +349,12 @@ We used a large language model assistant (Claude, Anthropic) throughout this pro
 \section{Setup and Protocol in Full}
 \label{app:setup}
 \label{app:protocol}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.58\textwidth]{fig_protocol.pdf}
+  \caption{\textbf{One protocol reads the same new parts through three procedures.} \textbf{a.} We split the parts before fitting anything (1). The system encodes wholes of two parts (2, 3), and linear probes fitted on the probe's training parts return each role's part from the state, with error $\varepsilon$ on new parts (4). The same steps, run on the concatenation and on the sum of the same part vectors, calibrate $\varepsilon$ into recoverability $\kappa$ (5). \textbf{b.} A \emph{broad probe} trained on many parts measures the representation, a \emph{vocabulary probe} trained on the system's training parts stands in for a typical probe, and the system's own output measures behavior. \textbf{c.} A converse paraphrase keeps the figure and reverses the order of mention. In every figure, orange marks the system's own output, blue a probe of its state, green a procedure that reads through the state, grey a control and red a blend or an answer by word order.}
+  \label{fig:protocol}
+\end{figure*}
 \subsection{Capabilities}
 The harder capabilities on the spectrum all start from a whole and need its parts back (Table~\ref{tab:capabilities}).
 \input{parts/capabilities}
@@ -341,6 +362,24 @@ The harder capabilities on the spectrum all start from a whole and need its part
 \label{app:calibration}
 \input{parts/calibration}
 \input{parts/setup}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.6\textwidth]{fig_ladder.pdf}
+  \caption{\textbf{Four profiles of compositionality.} Below the diagonal, behavior lags a decomposing state (toy and image systems); on it, state and behavior agree (phi-4 at the question); above it, behavior outruns the probe (OLMo-2 7B); near the origin, a blend (Pythia, GPT-2). Each system is scored on parts new to the probe, by a linear probe of its state (horizontal) and by its own output (vertical), on one scale per system: $R^2$ for glyphs and trees; $\kappa$ against $2a - 1$ for image and diffusion systems at fixed places (0 for a blend or chance); role transfer against $2a - 1$ for language models, both the share of converse sentences handled by meaning (0 for word order). A new decoder lifts glyph behavior (green); the blue arrow marks the best probe at other layers for OLMo-2 7B.}
+  \label{fig:ladder}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.64\textwidth]{fig_strong_only.pdf}
+  \caption{\textbf{States keep parts that the system's own outputs miss.} \textbf{a.} Trained on 8 glyphs, an MLP misses new glyphs (orange), while a linear probe of its state recovers them (blue); trained on 64, it does both. Numbers give $R^2$ to the target. \textbf{b.} Own decoders reproduce new pairs of training glyphs (dashed, open) and fail on new glyphs at small $V$ (solid), while the probe stays high ($m = 64$). \textbf{c.} A recursive composer's decomposer fails beyond its training depths (shaded), while a probe of the root state stays near the bound of Proposition~\ref{prop:depth} (dotted). \textbf{d.} Image--text encoders match swapped-place captions at chance, while their quadrant states recover both photographs. Means over 3--9 seeds, with standard errors.}
+  \label{fig:strong}
+\end{figure*}
+
+\section{The Registered Class Test}
+\label{app:r13}
+\input{parts/r13}
 
 \section{Results in Full}
 \label{app:results}
