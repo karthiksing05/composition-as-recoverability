@@ -201,7 +201,7 @@ Shared role codes formalize the demand that a constituent contribute the same th
 \label{sec:results}
 \label{sec:anthology}
 
-\newcommand{\LMEDITB}{--}\newcommand{\LMEDITR}{others pending}\newcommand{\LMEDITC}{--}\newcommand{\MAMBASENT}{}\newcommand{\RTHREELM}{}\newcommand{\RTHREEROWS}{}\newcommand{\PREDLM}{}% R13: filled when E62 and E60 report
+\newcommand{\LMEDITB}{--}\newcommand{\LMEDITR}{others pending}\newcommand{\LMEDITC}{--}\newcommand{\MAMBASENT}{The state-space model Mamba-2.8b binds the same way and names the second-mentioned noun to both role questions (converse answers 0.53, period transfer 0.15; Appendix~\ref{app:r13}).}\newcommand{\RTHREELM}{}\newcommand{\RTHREEROWS}{}\newcommand{\PREDLM}{}% R13: filled when E62 and E60 report
 \begin{table*}[t]
   \caption{\textbf{Four inductive biases, placed by one battery.} Binding locus: transfer of a canonical-fitted role readout to wholes that move the position (converse sentences, moved photographs), or, for language models, swap displacements across phrasings against a constructed copy by position (0.49). Combination: $\kappa$ or role specificity (RS; 0 for a sum, 1 for a concatenation). Behavior: the system's own procedure on wholes that move the position. One-role edit: a new part written into the figure role in both phrasings with the other role kept, by an operator fixed in advance. Every value is on parts new to every fitted procedure; ranges span the systems in a row (Appendices~\ref{app:results} and~\ref{app:r13}).}
   \label{tab:anthology}
@@ -215,7 +215,7 @@ Shared role codes formalize the demand that a constituent contribute the same th
     Positional & CLIP, SigLIP, DINOv2 quadrant states & place: $\kappa$ 0.81--0.94 fixed, 0.24--0.45 moved & concatenation by place & swapped places at chance & -- \\
     & SD 1.5, SDXL & place: $\kappa \le 0$ moved & & figure placed in both phrasings 0.35, 0.39 & fails (0.02, 0.00) \\
     & PixArt-$\Sigma$, Lumina 2.0, SANA & place: $\kappa$ $-0.07$, 0.21, 0.13 moved & & 0.41, 0.53, 0.44 & fails (0.14, 0.38, 0.10) \\
-    & Pythia (7 sizes), GPT-2 & order: transfer 0.07--0.10 & & answers 0.41--0.56 & \LMEDITB \\
+    & Pythia (7 sizes), GPT-2, Mamba-2.8b & order: transfer 0.07--0.15 & & answers 0.41--0.56 & \LMEDITB \\
     \addlinespace
     Read-time routing & phi-4, Qwen3-8B, Qwen2.5-7B, Llama-3.1-8B, Mistral-7B, OLMo-2 7B, 13B & order: 0.45--0.48 against 0.49 (OLMo-2 13B not measured) & RS 0.96--0.99 & converse answers 0.73--0.99 & phi-4, Qwen3-8B: fails from the state, passes with the noun chosen by meaning; \LMEDITR \\
     & LLaDA-8B, Flan-T5-XL & order: transfer 0.13, 0.34 & RS 0.97, 0.94 & 0.87, 0.88 & \LMEDITC \\
