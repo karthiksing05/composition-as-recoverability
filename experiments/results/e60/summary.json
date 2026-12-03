@@ -152,5 +152,67 @@
    0.9826651811599731,
    0.9887925028800965
   ]
+ },
+ "mamba-2.8b-hf": {
+  "B6 canonical figure-question acc": [
+   0.20232896652110627,
+   0.1869009584664537
+  ],
+  "B6 canonical ground-question acc": [
+   0.8457059679767104,
+   0.8881789137380192
+  ],
+  "B6 converse figure-question acc": [
+   0.7980085348506402,
+   0.8311258278145696
+  ],
+  "B6 converse ground-question acc": [
+   0.24182076813655762,
+   0.23344370860927152
+  ],
+  "B6 converse acc (mean of the two)": [
+   0.5199146514935988,
+   0.5322847682119205
+  ],
+  "B6 converse both questions right": [
+   0.07681365576102418,
+   0.0695364238410596
+  ],
+  "B1 role transfer, whole state (4 tokens), canonical-fit": [
+   0.004800000181421638,
+   0.004000000096857548
+  ],
+  "B1 role transfer (a) period state, canonical-fit": [
+   0.16320000924170017,
+   0.13640000633895397
+  ],
+  "B1 role transfer (b) question state, canonical-fit": [
+   0.1792000077664852,
+   0.07680000364780426
+  ],
+  "B3 role transfer, decoder step-0 state (t5 only)": [
+   null,
+   null
+  ],
+  "B2 ridge kappa, whole state, converse (E43 protocol)": [
+   0.10180899404135155,
+   0.08201794839477913
+  ],
+  "B2 ridge kappa, whole state, canonical": [
+   0.07791486844437014,
+   0.0675148357023782
+  ],
+  "B2 CA(P1) at headline layer": [
+   0.4754339218139648,
+   0.4748040318580763
+  ],
+  "B2 CA(P2) at headline layer": [
+   0.4718033790588379,
+   0.4715526042172655
+  ],
+  "B2 RS(P1)": [
+   1.0,
+   0.9998033523559571
+  ]
  }
 }

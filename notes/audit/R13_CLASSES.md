@@ -73,3 +73,11 @@ Phase-B predictions (same operators, metrics and thresholds as part 1; the class
 Note: the identity-edit prediction for class (b) missed on all four part-1 denoisers (E62dm, 34bf9ee); it is kept
 unchanged here because the class-to-prediction map is registered, and SANA's cell is scored like the others.
 New cells in part 2: 6 (LM) + 2 (diffusion) = 8; total with part 1: 34.
+
+# Part 3 (committed 2026-12-03 07:30, before any Mamba Phase-B run)
+Mamba-2.8b (state-spaces/mamba-2.8b-hf), E60 seeds 1-2 (seed 0 queued after a bad-node failure; it will be added to the
+table, and the class is re-checked when it reports; the margins below are wide).
+| System | B1 | B2 | B3 | Class |
+|---|---|---|---|---|
+| Mamba-2.8b | period 0.150, question 0.128; CA 0.475 vs copy-by-position 0.492, within-phrasing 0.967/0.971 -> POSITION | RS 1.000 -> not BLEND | converse acc 0.526 (names the second-mentioned noun: canonical figure 0.195, converse figure 0.815) -> no | (b) |
+Phase-B predictions (falsifier operators, Amendment 1 metric): slot1 FAIL, probe FAIL, oracle FAIL.
