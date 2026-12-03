@@ -52,27 +52,27 @@ Registered thresholds (B1): POSITION if transfer < 0.30; MEANING if transfer >= 
   per-seed converse transfer whole / period / question: s0: 0.005 / 0.331 / 0.500; s1: 0.004 / 0.344 / 0.505; s2: 0.004 / 0.353 / 0.493
   calibration CA (concat_meaning / sum / copy_position): 1.000 / 0.000 / 0.495
 
-== mamba-2.8b-hf  (family mamba, L = 64, seeds [1, 2]) ==
-  B6 canonical figure-question acc                           0.195 [0.187, 0.202]
-  B6 canonical ground-question acc                           0.867 [0.846, 0.888]
-  B6 converse figure-question acc                            0.815 [0.798, 0.831]
-  B6 converse ground-question acc                            0.238 [0.233, 0.242]
-  B6 converse acc (mean of the two)                          0.526 [0.520, 0.532]
-  B6 converse both questions right                           0.073 [0.070, 0.077]
-  B1 role transfer, whole state (4 tokens), canonical-fit    0.004 [0.004, 0.005]
-  B1 role transfer (a) period state, canonical-fit           0.150 [0.136, 0.163]
-  B1 role transfer (b) question state, canonical-fit         0.128 [0.077, 0.179]
+== mamba-2.8b-hf  (family mamba, L = 64, seeds [0, 1, 2]) ==
+  B6 canonical figure-question acc                           0.164 [0.102, 0.202]
+  B6 canonical ground-question acc                           0.900 [0.846, 0.965]
+  B6 converse figure-question acc                            0.854 [0.798, 0.934]
+  B6 converse ground-question acc                            0.201 [0.129, 0.242]
+  B6 converse acc (mean of the two)                          0.528 [0.520, 0.532]
+  B6 converse both questions right                           0.072 [0.068, 0.077]
+  B1 role transfer, whole state (4 tokens), canonical-fit    0.005 [0.004, 0.005]
+  B1 role transfer (a) period state, canonical-fit           0.151 [0.136, 0.163]
+  B1 role transfer (b) question state, canonical-fit         0.112 [0.077, 0.179]
   B3 role transfer, decoder step-0 state (t5 only)           n/a
      canonical-sentence role acc, whole / period / question  1.00 [1.00, 1.00] / 0.98 [0.98, 0.98] / 0.97 [0.96, 0.98]
-  B2 ridge kappa, whole state, converse (E43 protocol)       0.092 [0.082, 0.102]
-  B2 ridge kappa, whole state, canonical                     0.073 [0.068, 0.078]
-  B2 CA(P1) at headline layer                                0.475 [0.475, 0.475]
-  B2 CA(P2) at headline layer                                0.472 [0.472, 0.472]
-  B2 CA(P1) canonical-only / converse-only                   0.967 [0.965, 0.969]  /  0.971 [0.969, 0.972]
+  B2 ridge kappa, whole state, converse (E43 protocol)       0.080 [0.056, 0.102]
+  B2 ridge kappa, whole state, canonical                     0.065 [0.050, 0.078]
+  B2 CA(P1) at headline layer                                0.473 [0.470, 0.475]
+  B2 CA(P2) at headline layer                                0.469 [0.463, 0.472]
+  B2 CA(P1) canonical-only / converse-only                   0.964 [0.959, 0.969]  /  0.969 [0.966, 0.972]
   B2 RS(P1)                                                  1.000 [1.000, 1.000]
-  layers: headline (whole, E43 rule) per seed [21, 21] code ['carrier', 'carrier']
-  layers: transfer selection 'whole' per seed [(5, 'phrase'), (21, 'carrier')]
-  layers: transfer selection 'period' per seed [(27, 'carrier'), (32, 'carrier')]
-  layers: transfer selection 'q' per seed [(32, 'carrier'), (27, 'carrier')]
-  per-seed converse transfer whole / period / question: s1: 0.005 / 0.163 / 0.179; s2: 0.004 / 0.136 / 0.077
-  calibration CA (concat_meaning / sum / copy_position): 1.000 / 0.000 / 0.492
+  layers: headline (whole, E43 rule) per seed [27, 21, 21] code ['carrier', 'carrier', 'carrier']
+  layers: transfer selection 'whole' per seed [(16, 'phrase'), (5, 'phrase'), (21, 'carrier')]
+  layers: transfer selection 'period' per seed [(27, 'carrier'), (27, 'carrier'), (32, 'carrier')]
+  layers: transfer selection 'q' per seed [(27, 'carrier'), (32, 'carrier'), (27, 'carrier')]
+  per-seed converse transfer whole / period / question: s0: 0.005 / 0.153 / 0.081; s1: 0.005 / 0.163 / 0.179; s2: 0.004 / 0.136 / 0.077
+  calibration CA (concat_meaning / sum / copy_position): 1.000 / 0.000 / 0.491

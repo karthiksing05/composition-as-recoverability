@@ -81,3 +81,4 @@ table, and the class is re-checked when it reports; the margins below are wide).
 |---|---|---|---|---|
 | Mamba-2.8b | period 0.150, question 0.128; CA 0.475 vs copy-by-position 0.492, within-phrasing 0.967/0.971 -> POSITION | RS 1.000 -> not BLEND | converse acc 0.526 (names the second-mentioned noun: canonical figure 0.195, converse figure 0.815) -> no | (b) |
 Phase-B predictions (falsifier operators, Amendment 1 metric): slot1 FAIL, probe FAIL, oracle FAIL.
+Seed 0 reported (2026-12-03 11:00): over seeds 0-2, period transfer 0.151, CA 0.473, within-phrasing 0.964/0.969, RS 1.000, converse acc 0.528 -> class (b) unchanged.
