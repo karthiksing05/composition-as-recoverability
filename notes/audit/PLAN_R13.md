@@ -93,3 +93,14 @@ spot-check agent numbers, one node type per contrast where numbers are compared.
   PASS >= 0.80, FAIL < 0.60; a value in between counts as a miss for either prediction. Diffusion: identity edit =
   share of pairs where the new noun is detected and the replaced noun is not; role edit = share of pairs where the new
   noun is detected at the figure's place in both phrasings with the ground kept (GroundingDINO, E31 scoring).
+
+## Amendment 2 (2026-12-02 23:55, before any Phase-B run on part-2 systems; stated openly)
+Deviation found in part 1: R13_CLASSES.md part 1 placed the language models in class (c) although their ridge kappa
+(0.08-0.21 under roles by meaning) is below the registered BLEND cut of 0.30; the table marked kappa "not used: B1
+decides", which departs from the written B2 rule. Read literally, the rule would place every language model in class
+(a), against role-question accuracy of 0.73-0.99 that existed before registration, because ridge kappa on 16-PC noun
+codes is low in these states even for canonical sentences (LLaDA canonical kappa -0.08 with canonical role accuracy
+1.00). Fix, applied to every system in both parts: BLEND requires the state to move the same way whichever role a part
+fills, i.e. role specificity RS < 0.50 (sum: RS = 0; concatenation: RS = 1), or, where RS is not measured, kappa < 0.30
+under every role assignment including roles by position. Part-1 classes do not change under the fix (LM RS 0.96-0.99;
+pooled image embeddings kappa < 0 under fixed and moved places; composable diffusion an exact sum).

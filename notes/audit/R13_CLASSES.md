@@ -52,3 +52,24 @@ leaves its place to the order of mention.
 
 Cells so far: 18 (LM) + 8 (diffusion) = 26 >= 15. Scored classes: (b) (8 systems) and (c) (4 systems). Classes (a)
 and (d) have no new cells yet and are reported descriptively unless part 2 adds >= 2 systems to them.
+
+# Part 2 (committed 2026-12-02 after A2/A3 reported for these systems, before any of their Phase-B runs)
+Rules: PLAN_R13 + Amendments 1-2. Values: experiments/results/e60/summary.txt (LLaDA, Flan-T5) and
+experiments/results/e61/summary.txt (SANA). Mamba-2.8b follows when its three seeds report.
+
+| System | B1 | B2 | B3 | Class |
+|---|---|---|---|---|
+| LLaDA-8B-Base | whole 0.001, period 0.128, question 0.103; CA 0.481 vs copy-by-position 0.493, within-phrasing 0.953/0.958 -> POSITION | RS 0.968 -> not BLEND | converse acc 0.865 -> PROCEDURE | (c) |
+| Flan-T5-XL | whole 0.004, period 0.343 (between cuts), question 0.499; CA 0.447 vs copy 0.495 (difference 0.048 < 0.05), within 0.862/0.888 -> POSITION (borderline) | RS 0.938 -> not BLEND | converse acc 0.882 -> PROCEDURE | (c), borderline on B1 |
+| SANA | moved-photograph kappa 0.127 -> POSITION | quadrant kappa 0.773 -> not BLEND | placement both phrasings 0.438 -> no | (b) |
+
+Phase-B predictions (same operators, metrics and thresholds as part 1; the class-to-prediction map is unchanged):
+| System | Class | slot1 | probe | oracle |
+|---|---|---|---|---|
+| LLaDA-8B-Base | (c) | FAIL | FAIL | PASS |
+| Flan-T5-XL | (c) | FAIL | FAIL | PASS |
+| System | Class | identity edit | role edit |
+| SANA | (b) | PASS (>= 0.70) | FAIL (< 0.50) |
+Note: the identity-edit prediction for class (b) missed on all four part-1 denoisers (E62dm, 34bf9ee); it is kept
+unchanged here because the class-to-prediction map is registered, and SANA's cell is scored like the others.
+New cells in part 2: 6 (LM) + 2 (diffusion) = 8; total with part 1: 34.
