@@ -104,3 +104,13 @@ codes is low in these states even for canonical sentences (LLaDA canonical kappa
 fills, i.e. role specificity RS < 0.50 (sum: RS = 0; concatenation: RS = 1), or, where RS is not measured, kappa < 0.30
 under every role assignment including roles by position. Part-1 classes do not change under the fix (LM RS 0.96-0.99;
 pooled image embeddings kappa < 0 under fixed and moved places; composable diffusion an exact sum).
+
+## E63 (registered 2026-12-03 04:00, exploratory; not part of the class test)
+Driver: the Opus AC review of 3b9a861 (item 7): the identity-edit misses in E62dm are explained in the paper by "a noun's
+identity spreads into later text states", untested; SDXL kept its original pooled embedding; PixArt's T5 is
+bidirectional. Test, same 50 pairs, seeds, detector and metrics as E62dm, five denoisers: (i) MEANING edit as E62dm;
+(ii) MEANING+LATER: patch the figure noun's tokens and every later token with the donor prompt's states (donor identical
+except C in A's slot); (iii) for SDXL also the pooled embedding; (iv) ALL-TOKENS: the whole donor prompt's states
+(ceiling: equals generating the donor prompt). Reading fixed now: if (ii) lifts the identity edit to >= 0.70 in a model
+while (i) stays < 0.45, the account holds there; if (ii) stays within 0.10 of (i), it fails there. Reported as
+exploratory in the appendix either way.
