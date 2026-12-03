@@ -1,0 +1,43 @@
+E63 (exploratory): is the identity-edit miss a spread of the noun's identity into later text states? Same 50 pairs, seeds, detector (thr 0.35, IoU < 0.6) and metrics as E62dm.
+(i) meaning and unedited rows are the E62dm images and numbers (not regenerated). (ii) later = figure noun's tokens and every later position (incl. EOS/padding) from the donor prompt (C in A's slot).
+(iii) SDXL later_pool = (ii) + donor pooled embedding (plain later keeps the original pooled). (iv) all = every token state from the donor (ceiling; SDXL also takes the donor pooled).
+Reading (fixed): account holds where (ii) identity >= 0.70 while (i) < 0.45; fails where (ii) is within 0.10 of (i) (ii < (i) + 0.10); otherwise intermediate.
+
+== SD 1.5 (sd15): 50 pairs
+  unedited                               identity pooled 0.020 (canon 0.020, conv 0.020) [A det 0.900, C det 0.510]   role both 0.040 (canon 0.140, conv 0.140)
+  (i) meaning (E62dm)                    identity pooled 0.140 (canon 0.160, conv 0.120) [A det 0.700, C det 0.580]   role both 0.020 (canon 0.080, conv 0.140)
+  (ii) meaning+later                     identity pooled 0.340 (canon 0.320, conv 0.360) [A det 0.610, C det 0.910]   role both 0.100 (canon 0.280, conv 0.160)
+  (iv) all tokens (ceiling)              identity pooled 0.330 (canon 0.320, conv 0.340) [A det 0.620, C det 0.910]   role both 0.120 (canon 0.300, conv 0.160)
+  Reading for SD 1.5: (i) 0.140, (ii) 0.340 -> account INTERMEDIATE
+
+== SDXL (sdxl): 50 pairs
+  unedited                               identity pooled 0.020 (canon 0.020, conv 0.020) [A det 0.930, C det 0.490]   role both 0.180 (canon 0.460, conv 0.240)
+  (i) meaning (E62dm)                    identity pooled 0.070 (canon 0.060, conv 0.080) [A det 0.790, C det 0.500]   role both 0.000 (canon 0.020, conv 0.120)
+  (ii) meaning+later                     identity pooled 0.430 (canon 0.440, conv 0.420) [A det 0.450, C det 0.830]   role both 0.100 (canon 0.300, conv 0.280)
+  (iii) meaning+later+pooled (SDXL)      identity pooled 0.470 (canon 0.400, conv 0.540) [A det 0.480, C det 0.930]   role both 0.180 (canon 0.320, conv 0.400)
+  (iv) all tokens (ceiling)              identity pooled 0.480 (canon 0.400, conv 0.560) [A det 0.480, C det 0.930]   role both 0.140 (canon 0.300, conv 0.400)
+  Reading for SDXL: (i) 0.070, (ii) 0.430 -> account INTERMEDIATE
+
+== PixArt-Sigma (pixart): 50 pairs
+  unedited                               identity pooled 0.020 (canon 0.020, conv 0.020) [A det 0.940, C det 0.420]   role both 0.180 (canon 0.380, conv 0.400)
+  (i) meaning (E62dm)                    identity pooled 0.440 (canon 0.440, conv 0.440) [A det 0.510, C det 0.930]   role both 0.140 (canon 0.340, conv 0.260)
+  (ii) meaning+later                     identity pooled 0.440 (canon 0.440, conv 0.440) [A det 0.520, C det 0.940]   role both 0.160 (canon 0.360, conv 0.280)
+  (iv) all tokens (ceiling)              identity pooled 0.440 (canon 0.480, conv 0.400) [A det 0.500, C det 0.930]   role both 0.160 (canon 0.360, conv 0.320)
+  Reading for PixArt-Sigma: (i) 0.440, (ii) 0.440 -> account FAILS
+
+== Lumina-Image 2.0 (lumina): 50 pairs
+  unedited                               identity pooled 0.010 (canon 0.020, conv 0.000) [A det 0.970, C det 0.470]   role both 0.420 (canon 0.540, conv 0.680)
+  (i) meaning (E62dm)                    identity pooled 0.380 (canon 0.360, conv 0.400) [A det 0.590, C det 0.950]   role both 0.380 (canon 0.560, conv 0.600)
+  (ii) meaning+later                     identity pooled 0.420 (canon 0.440, conv 0.400) [A det 0.580, C det 0.970]   role both 0.420 (canon 0.600, conv 0.600)
+  (iv) all tokens (ceiling)              identity pooled 0.440 (canon 0.460, conv 0.420) [A det 0.550, C det 0.980]   role both 0.440 (canon 0.620, conv 0.580)
+  Reading for Lumina-Image 2.0: (i) 0.380, (ii) 0.420 -> account FAILS
+
+== SANA (sana): 50 pairs
+  unedited                               identity pooled 0.050 (canon 0.020, conv 0.080) [A det 0.910, C det 0.620]   role both 0.140 (canon 0.360, conv 0.200)
+  (i) meaning (E62dm)                    identity pooled 0.220 (canon 0.180, conv 0.260) [A det 0.750, C det 0.890]   role both 0.100 (canon 0.340, conv 0.260)
+  (ii) meaning+later                     identity pooled 0.280 (canon 0.300, conv 0.260) [A det 0.700, C det 0.900]   role both 0.140 (canon 0.400, conv 0.260)
+  (iv) all tokens (ceiling)              identity pooled 0.250 (canon 0.260, conv 0.240) [A det 0.700, C det 0.880]   role both 0.180 (canon 0.420, conv 0.300)
+  Reading for SANA: (i) 0.220, (ii) 0.280 -> account FAILS
+
+Caveat: the ALL-TOKENS ceiling (equal to generating the donor prompt, which contains no A) reaches only 0.250-0.480 pooled identity, and A is still detected in 0.48-0.70 of those images; the identity metric is therefore detector-limited at this level (GroundingDINO false positives for A), and a threshold of 0.70 for (ii) is above the ceiling in every model.
+Rule note: SDXL (iv) also uses the donor pooled embedding. Smoke outputs were overwritten by the production runs (same file names).

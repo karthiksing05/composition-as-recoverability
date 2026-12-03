@@ -1,0 +1,242 @@
+{
+ "sd15": {
+  "name": "SD 1.5",
+  "res": {
+   "orig": {
+    "identity_pooled": 0.02,
+    "identity_canon": 0.02,
+    "identity_conv": 0.02,
+    "A_det": 0.9,
+    "C_det": 0.51,
+    "role_both": 0.04,
+    "role_canon": 0.14,
+    "role_conv": 0.14
+   },
+   "meaning": {
+    "identity_pooled": 0.14,
+    "identity_canon": 0.16,
+    "identity_conv": 0.12,
+    "A_det": 0.7,
+    "C_det": 0.58,
+    "role_both": 0.02,
+    "role_canon": 0.08,
+    "role_conv": 0.14
+   },
+   "later": {
+    "identity_pooled": 0.34,
+    "identity_canon": 0.32,
+    "identity_conv": 0.36,
+    "A_det": 0.61,
+    "C_det": 0.91,
+    "role_both": 0.1,
+    "role_canon": 0.28,
+    "role_conv": 0.16
+   },
+   "all": {
+    "identity_pooled": 0.33,
+    "identity_canon": 0.32,
+    "identity_conv": 0.34,
+    "A_det": 0.62,
+    "C_det": 0.91,
+    "role_both": 0.12,
+    "role_canon": 0.3,
+    "role_conv": 0.16
+   }
+  },
+  "reading": "INTERMEDIATE"
+ },
+ "sdxl": {
+  "name": "SDXL",
+  "res": {
+   "orig": {
+    "identity_pooled": 0.02,
+    "identity_canon": 0.02,
+    "identity_conv": 0.02,
+    "A_det": 0.93,
+    "C_det": 0.49,
+    "role_both": 0.18,
+    "role_canon": 0.46,
+    "role_conv": 0.24
+   },
+   "meaning": {
+    "identity_pooled": 0.07,
+    "identity_canon": 0.06,
+    "identity_conv": 0.08,
+    "A_det": 0.79,
+    "C_det": 0.5,
+    "role_both": 0.0,
+    "role_canon": 0.02,
+    "role_conv": 0.12
+   },
+   "later": {
+    "identity_pooled": 0.43,
+    "identity_canon": 0.44,
+    "identity_conv": 0.42,
+    "A_det": 0.45,
+    "C_det": 0.83,
+    "role_both": 0.1,
+    "role_canon": 0.3,
+    "role_conv": 0.28
+   },
+   "later_pool": {
+    "identity_pooled": 0.47,
+    "identity_canon": 0.4,
+    "identity_conv": 0.54,
+    "A_det": 0.48,
+    "C_det": 0.93,
+    "role_both": 0.18,
+    "role_canon": 0.32,
+    "role_conv": 0.4
+   },
+   "all": {
+    "identity_pooled": 0.48,
+    "identity_canon": 0.4,
+    "identity_conv": 0.56,
+    "A_det": 0.48,
+    "C_det": 0.93,
+    "role_both": 0.14,
+    "role_canon": 0.3,
+    "role_conv": 0.4
+   }
+  },
+  "reading": "INTERMEDIATE"
+ },
+ "pixart": {
+  "name": "PixArt-Sigma",
+  "res": {
+   "orig": {
+    "identity_pooled": 0.02,
+    "identity_canon": 0.02,
+    "identity_conv": 0.02,
+    "A_det": 0.94,
+    "C_det": 0.42,
+    "role_both": 0.18,
+    "role_canon": 0.38,
+    "role_conv": 0.4
+   },
+   "meaning": {
+    "identity_pooled": 0.44,
+    "identity_canon": 0.44,
+    "identity_conv": 0.44,
+    "A_det": 0.51,
+    "C_det": 0.93,
+    "role_both": 0.14,
+    "role_canon": 0.34,
+    "role_conv": 0.26
+   },
+   "later": {
+    "identity_pooled": 0.44,
+    "identity_canon": 0.44,
+    "identity_conv": 0.44,
+    "A_det": 0.52,
+    "C_det": 0.94,
+    "role_both": 0.16,
+    "role_canon": 0.36,
+    "role_conv": 0.28
+   },
+   "all": {
+    "identity_pooled": 0.44,
+    "identity_canon": 0.48,
+    "identity_conv": 0.4,
+    "A_det": 0.5,
+    "C_det": 0.93,
+    "role_both": 0.16,
+    "role_canon": 0.36,
+    "role_conv": 0.32
+   }
+  },
+  "reading": "FAILS"
+ },
+ "lumina": {
+  "name": "Lumina-Image 2.0",
+  "res": {
+   "orig": {
+    "identity_pooled": 0.01,
+    "identity_canon": 0.02,
+    "identity_conv": 0.0,
+    "A_det": 0.97,
+    "C_det": 0.47,
+    "role_both": 0.42,
+    "role_canon": 0.54,
+    "role_conv": 0.68
+   },
+   "meaning": {
+    "identity_pooled": 0.38,
+    "identity_canon": 0.36,
+    "identity_conv": 0.4,
+    "A_det": 0.59,
+    "C_det": 0.95,
+    "role_both": 0.38,
+    "role_canon": 0.56,
+    "role_conv": 0.6
+   },
+   "later": {
+    "identity_pooled": 0.42,
+    "identity_canon": 0.44,
+    "identity_conv": 0.4,
+    "A_det": 0.58,
+    "C_det": 0.97,
+    "role_both": 0.42,
+    "role_canon": 0.6,
+    "role_conv": 0.6
+   },
+   "all": {
+    "identity_pooled": 0.44,
+    "identity_canon": 0.46,
+    "identity_conv": 0.42,
+    "A_det": 0.55,
+    "C_det": 0.98,
+    "role_both": 0.44,
+    "role_canon": 0.62,
+    "role_conv": 0.58
+   }
+  },
+  "reading": "FAILS"
+ },
+ "sana": {
+  "name": "SANA",
+  "res": {
+   "orig": {
+    "identity_pooled": 0.05,
+    "identity_canon": 0.02,
+    "identity_conv": 0.08,
+    "A_det": 0.91,
+    "C_det": 0.62,
+    "role_both": 0.14,
+    "role_canon": 0.36,
+    "role_conv": 0.2
+   },
+   "meaning": {
+    "identity_pooled": 0.22,
+    "identity_canon": 0.18,
+    "identity_conv": 0.26,
+    "A_det": 0.75,
+    "C_det": 0.89,
+    "role_both": 0.1,
+    "role_canon": 0.34,
+    "role_conv": 0.26
+   },
+   "later": {
+    "identity_pooled": 0.28,
+    "identity_canon": 0.3,
+    "identity_conv": 0.26,
+    "A_det": 0.7,
+    "C_det": 0.9,
+    "role_both": 0.14,
+    "role_canon": 0.4,
+    "role_conv": 0.26
+   },
+   "all": {
+    "identity_pooled": 0.25,
+    "identity_canon": 0.26,
+    "identity_conv": 0.24,
+    "A_det": 0.7,
+    "C_det": 0.88,
+    "role_both": 0.18,
+    "role_canon": 0.42,
+    "role_conv": 0.3
+   }
+  },
+  "reading": "FAILS"
+ }
+}
