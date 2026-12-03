@@ -1,0 +1,302 @@
+{
+ "sd15": {
+  "name": "SD 1.5",
+  "n_pairs": 50,
+  "n_skipped": 1,
+  "n_drawn": 51,
+  "res": {
+   "orig": {
+    "canon": {
+     "identity": 0.02,
+     "A_det": 0.92,
+     "C_det": 0.54,
+     "B_det": 0.86,
+     "fig_left": 0.14,
+     "fig_left_given_det": 0.1794871794871795
+    },
+    "conv": {
+     "identity": 0.02,
+     "A_det": 0.88,
+     "C_det": 0.48,
+     "B_det": 0.88,
+     "fig_left": 0.14,
+     "fig_left_given_det": 0.18421052631578946
+    },
+    "identity_pooled": 0.02,
+    "A_det_pooled": 0.9,
+    "identity_rel_pooled": 0.14,
+    "role_both": 0.04
+   },
+   "meaning": {
+    "canon": {
+     "identity": 0.16,
+     "A_det": 0.74,
+     "C_det": 0.64,
+     "B_det": 0.94,
+     "fig_left": 0.08,
+     "fig_left_given_det": 0.13793103448275862
+    },
+    "conv": {
+     "identity": 0.12,
+     "A_det": 0.66,
+     "C_det": 0.52,
+     "B_det": 0.98,
+     "fig_left": 0.14,
+     "fig_left_given_det": 0.2692307692307692
+    },
+    "identity_pooled": 0.14,
+    "A_det_pooled": 0.7,
+    "identity_rel_pooled": 0.4,
+    "role_both": 0.02
+   },
+   "pos": {
+    "canon": {
+     "identity": 0.16,
+     "A_det": 0.74,
+     "C_det": 0.64,
+     "B_det": 0.94,
+     "fig_left": 0.08,
+     "fig_left_given_det": 0.13793103448275862
+    },
+    "conv": {
+     "identity": 0.02,
+     "A_det": 0.98,
+     "C_det": 0.58,
+     "B_det": 0.66,
+     "fig_left": 0.12,
+     "fig_left_given_det": 0.3157894736842105
+    },
+    "identity_pooled": 0.09,
+    "A_det_pooled": 0.86,
+    "identity_rel_pooled": 0.29,
+    "role_both": 0.04
+   }
+  },
+  "n_C_matches_B": 50
+ },
+ "sdxl": {
+  "name": "SDXL",
+  "n_pairs": 50,
+  "n_skipped": 1,
+  "n_drawn": 51,
+  "res": {
+   "orig": {
+    "canon": {
+     "identity": 0.02,
+     "A_det": 0.92,
+     "C_det": 0.5,
+     "B_det": 0.92,
+     "fig_left": 0.46,
+     "fig_left_given_det": 0.5476190476190477
+    },
+    "conv": {
+     "identity": 0.02,
+     "A_det": 0.94,
+     "C_det": 0.48,
+     "B_det": 0.92,
+     "fig_left": 0.24,
+     "fig_left_given_det": 0.27906976744186046
+    },
+    "identity_pooled": 0.02,
+    "A_det_pooled": 0.93,
+    "identity_rel_pooled": 0.09,
+    "role_both": 0.18
+   },
+   "meaning": {
+    "canon": {
+     "identity": 0.06,
+     "A_det": 0.74,
+     "C_det": 0.44,
+     "B_det": 0.92,
+     "fig_left": 0.02,
+     "fig_left_given_det": 0.05263157894736842
+    },
+    "conv": {
+     "identity": 0.08,
+     "A_det": 0.84,
+     "C_det": 0.56,
+     "B_det": 0.96,
+     "fig_left": 0.12,
+     "fig_left_given_det": 0.23076923076923078
+    },
+    "identity_pooled": 0.07,
+    "A_det_pooled": 0.79,
+    "identity_rel_pooled": 0.21,
+    "role_both": 0.0
+   },
+   "pos": {
+    "canon": {
+     "identity": 0.06,
+     "A_det": 0.74,
+     "C_det": 0.44,
+     "B_det": 0.92,
+     "fig_left": 0.02,
+     "fig_left_given_det": 0.05263157894736842
+    },
+    "conv": {
+     "identity": 0.02,
+     "A_det": 0.96,
+     "C_det": 0.62,
+     "B_det": 0.76,
+     "fig_left": 0.08,
+     "fig_left_given_det": 0.17391304347826086
+    },
+    "identity_pooled": 0.04,
+    "A_det_pooled": 0.85,
+    "identity_rel_pooled": 0.14,
+    "role_both": 0.0
+   }
+  },
+  "n_C_matches_B": 50
+ },
+ "pixart": {
+  "name": "PixArt-Sigma",
+  "n_pairs": 50,
+  "n_skipped": 0,
+  "n_drawn": 50,
+  "res": {
+   "orig": {
+    "canon": {
+     "identity": 0.02,
+     "A_det": 0.96,
+     "C_det": 0.42,
+     "B_det": 0.96,
+     "fig_left": 0.38,
+     "fig_left_given_det": 0.41304347826086957
+    },
+    "conv": {
+     "identity": 0.02,
+     "A_det": 0.92,
+     "C_det": 0.42,
+     "B_det": 0.96,
+     "fig_left": 0.4,
+     "fig_left_given_det": 0.45454545454545453
+    },
+    "identity_pooled": 0.02,
+    "A_det_pooled": 0.94,
+    "identity_rel_pooled": 0.11,
+    "role_both": 0.18
+   },
+   "meaning": {
+    "canon": {
+     "identity": 0.44,
+     "A_det": 0.52,
+     "C_det": 0.96,
+     "B_det": 0.94,
+     "fig_left": 0.34,
+     "fig_left_given_det": 0.37777777777777777
+    },
+    "conv": {
+     "identity": 0.44,
+     "A_det": 0.5,
+     "C_det": 0.9,
+     "B_det": 0.98,
+     "fig_left": 0.26,
+     "fig_left_given_det": 0.29545454545454547
+    },
+    "identity_pooled": 0.44,
+    "A_det_pooled": 0.51,
+    "identity_rel_pooled": 0.8,
+    "role_both": 0.14
+   },
+   "pos": {
+    "canon": {
+     "identity": 0.44,
+     "A_det": 0.52,
+     "C_det": 0.96,
+     "B_det": 0.94,
+     "fig_left": 0.34,
+     "fig_left_given_det": 0.37777777777777777
+    },
+    "conv": {
+     "identity": 0.04,
+     "A_det": 0.96,
+     "C_det": 0.78,
+     "B_det": 0.46,
+     "fig_left": 0.14,
+     "fig_left_given_det": 0.3684210526315789
+    },
+    "identity_pooled": 0.24,
+    "A_det_pooled": 0.74,
+    "identity_rel_pooled": 0.66,
+    "role_both": 0.06
+   }
+  },
+  "n_C_matches_B": 36
+ },
+ "lumina": {
+  "name": "Lumina-Image 2.0",
+  "n_pairs": 50,
+  "n_skipped": 1,
+  "n_drawn": 51,
+  "res": {
+   "orig": {
+    "canon": {
+     "identity": 0.02,
+     "A_det": 0.96,
+     "C_det": 0.5,
+     "B_det": 0.96,
+     "fig_left": 0.54,
+     "fig_left_given_det": 0.5869565217391305
+    },
+    "conv": {
+     "identity": 0.0,
+     "A_det": 0.98,
+     "C_det": 0.44,
+     "B_det": 1.0,
+     "fig_left": 0.68,
+     "fig_left_given_det": 0.6938775510204082
+    },
+    "identity_pooled": 0.01,
+    "A_det_pooled": 0.97,
+    "identity_rel_pooled": 0.04,
+    "role_both": 0.42
+   },
+   "meaning": {
+    "canon": {
+     "identity": 0.36,
+     "A_det": 0.58,
+     "C_det": 0.92,
+     "B_det": 1.0,
+     "fig_left": 0.56,
+     "fig_left_given_det": 0.6086956521739131
+    },
+    "conv": {
+     "identity": 0.4,
+     "A_det": 0.6,
+     "C_det": 0.98,
+     "B_det": 1.0,
+     "fig_left": 0.6,
+     "fig_left_given_det": 0.6122448979591837
+    },
+    "identity_pooled": 0.38,
+    "A_det_pooled": 0.59,
+    "identity_rel_pooled": 0.87,
+    "role_both": 0.38
+   },
+   "pos": {
+    "canon": {
+     "identity": 0.36,
+     "A_det": 0.58,
+     "C_det": 0.92,
+     "B_det": 1.0,
+     "fig_left": 0.56,
+     "fig_left_given_det": 0.6086956521739131
+    },
+    "conv": {
+     "identity": 0.0,
+     "A_det": 1.0,
+     "C_det": 0.94,
+     "B_det": 0.44,
+     "fig_left": 0.1,
+     "fig_left_given_det": 0.25
+    },
+    "identity_pooled": 0.18,
+    "A_det_pooled": 0.79,
+    "identity_rel_pooled": 0.67,
+    "role_both": 0.04
+   }
+  },
+  "n_C_matches_B": 50
+ }
+}

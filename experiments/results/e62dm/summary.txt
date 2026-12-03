@@ -1,0 +1,59 @@
+E62dm: one-object edit on four text-to-image models (R13 Phase B-DM). GroundingDINO box thr 0.35, IoU(figure,B) < 0.6.
+Unedited rows: figure = A; 'identity' there is C detected & A not detected (a false-positive reference; A_det is the object-kept reference).
+Positional edit in the canonical phrasing patches A's slot, so it is the meaning-edit image (reused). SDXL: both encoders patched, original pooled embedding kept.
+
+== SD 1.5 (sd15): 50 pairs, 1 skipped (no C with A's token count), 50 pairs where C also matches B's token count (positional converse edit exact)
+  unedited (figure = A)
+    identity (C det & A not det): pooled 0.020  canon 0.020  conv 0.020   [descriptive: C det & score(C)>score(A) pooled 0.140; A detected pooled 0.900; C detected canon 0.540 conv 0.480]
+    role (figure at left of B, B kept): both phrasings 0.040  canon 0.140  conv 0.140   [B detected canon 0.860 conv 0.880; fig-left given both detected canon 0.179 conv 0.184]
+  meaning edit (A -> C)
+    identity (C det & A not det): pooled 0.140  canon 0.160  conv 0.120   [descriptive: C det & score(C)>score(A) pooled 0.400; A detected pooled 0.700; C detected canon 0.640 conv 0.520]
+    role (figure at left of B, B kept): both phrasings 0.020  canon 0.080  conv 0.140   [B detected canon 0.940 conv 0.980; fig-left given both detected canon 0.138 conv 0.269]
+  positional edit (first-mentioned noun -> C)
+    identity (C det & A not det): pooled 0.090  canon 0.160  conv 0.020   [descriptive: C det & score(C)>score(A) pooled 0.290; A detected pooled 0.860; C detected canon 0.640 conv 0.580]
+    role (figure at left of B, B kept): both phrasings 0.040  canon 0.080  conv 0.120   [B detected canon 0.940 conv 0.660; fig-left given both detected canon 0.138 conv 0.316]
+
+== SDXL (sdxl): 50 pairs, 1 skipped (no C with A's token count), 50 pairs where C also matches B's token count (positional converse edit exact)
+  unedited (figure = A)
+    identity (C det & A not det): pooled 0.020  canon 0.020  conv 0.020   [descriptive: C det & score(C)>score(A) pooled 0.090; A detected pooled 0.930; C detected canon 0.500 conv 0.480]
+    role (figure at left of B, B kept): both phrasings 0.180  canon 0.460  conv 0.240   [B detected canon 0.920 conv 0.920; fig-left given both detected canon 0.548 conv 0.279]
+  meaning edit (A -> C)
+    identity (C det & A not det): pooled 0.070  canon 0.060  conv 0.080   [descriptive: C det & score(C)>score(A) pooled 0.210; A detected pooled 0.790; C detected canon 0.440 conv 0.560]
+    role (figure at left of B, B kept): both phrasings 0.000  canon 0.020  conv 0.120   [B detected canon 0.920 conv 0.960; fig-left given both detected canon 0.053 conv 0.231]
+  positional edit (first-mentioned noun -> C)
+    identity (C det & A not det): pooled 0.040  canon 0.060  conv 0.020   [descriptive: C det & score(C)>score(A) pooled 0.140; A detected pooled 0.850; C detected canon 0.440 conv 0.620]
+    role (figure at left of B, B kept): both phrasings 0.000  canon 0.020  conv 0.080   [B detected canon 0.920 conv 0.760; fig-left given both detected canon 0.053 conv 0.174]
+
+== PixArt-Sigma (pixart): 50 pairs, 0 skipped (no C with A's token count), 36 pairs where C also matches B's token count (positional converse edit exact)
+  unedited (figure = A)
+    identity (C det & A not det): pooled 0.020  canon 0.020  conv 0.020   [descriptive: C det & score(C)>score(A) pooled 0.110; A detected pooled 0.940; C detected canon 0.420 conv 0.420]
+    role (figure at left of B, B kept): both phrasings 0.180  canon 0.380  conv 0.400   [B detected canon 0.960 conv 0.960; fig-left given both detected canon 0.413 conv 0.455]
+  meaning edit (A -> C)
+    identity (C det & A not det): pooled 0.440  canon 0.440  conv 0.440   [descriptive: C det & score(C)>score(A) pooled 0.800; A detected pooled 0.510; C detected canon 0.960 conv 0.900]
+    role (figure at left of B, B kept): both phrasings 0.140  canon 0.340  conv 0.260   [B detected canon 0.940 conv 0.980; fig-left given both detected canon 0.378 conv 0.295]
+  positional edit (first-mentioned noun -> C)
+    identity (C det & A not det): pooled 0.240  canon 0.440  conv 0.040   [descriptive: C det & score(C)>score(A) pooled 0.660; A detected pooled 0.740; C detected canon 0.960 conv 0.780]
+    role (figure at left of B, B kept): both phrasings 0.060  canon 0.340  conv 0.140   [B detected canon 0.940 conv 0.460; fig-left given both detected canon 0.378 conv 0.368]
+
+== Lumina-Image 2.0 (lumina): 50 pairs, 1 skipped (no C with A's token count), 50 pairs where C also matches B's token count (positional converse edit exact)
+  unedited (figure = A)
+    identity (C det & A not det): pooled 0.010  canon 0.020  conv 0.000   [descriptive: C det & score(C)>score(A) pooled 0.040; A detected pooled 0.970; C detected canon 0.500 conv 0.440]
+    role (figure at left of B, B kept): both phrasings 0.420  canon 0.540  conv 0.680   [B detected canon 0.960 conv 1.000; fig-left given both detected canon 0.587 conv 0.694]
+  meaning edit (A -> C)
+    identity (C det & A not det): pooled 0.380  canon 0.360  conv 0.400   [descriptive: C det & score(C)>score(A) pooled 0.870; A detected pooled 0.590; C detected canon 0.920 conv 0.980]
+    role (figure at left of B, B kept): both phrasings 0.380  canon 0.560  conv 0.600   [B detected canon 1.000 conv 1.000; fig-left given both detected canon 0.609 conv 0.612]
+  positional edit (first-mentioned noun -> C)
+    identity (C det & A not det): pooled 0.180  canon 0.360  conv 0.000   [descriptive: C det & score(C)>score(A) pooled 0.670; A detected pooled 0.790; C detected canon 0.920 conv 0.940]
+    role (figure at left of B, B kept): both phrasings 0.040  canon 0.560  conv 0.100   [B detected canon 1.000 conv 0.440; fig-left given both detected canon 0.609 conv 0.250]
+
+== Scoring against R13_CLASSES.md
+Predictions (class b, all four): identity edit PASS (pooled >= 0.70); role edit FAIL (both-phrasings role < 0.50). HIT if the observed cell matches.
+  SD 1.5             identity pooled 0.140 -> not PASS; predicted PASS: MISS
+  SD 1.5             role both     0.020 -> FAIL; predicted FAIL: HIT
+  SDXL               identity pooled 0.070 -> not PASS; predicted PASS: MISS
+  SDXL               role both     0.000 -> FAIL; predicted FAIL: HIT
+  PixArt-Sigma       identity pooled 0.440 -> not PASS; predicted PASS: MISS
+  PixArt-Sigma       role both     0.140 -> FAIL; predicted FAIL: HIT
+  Lumina-Image 2.0   identity pooled 0.380 -> not PASS; predicted PASS: MISS
+  Lumina-Image 2.0   role both     0.380 -> FAIL; predicted FAIL: HIT
+Total: 4 HIT of 8 cells.
