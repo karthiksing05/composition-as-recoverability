@@ -147,3 +147,9 @@ W6 <= 0.35 on M2; all count checks of "Final generator check" still hold. p_pref
 class check and is fixed before the final data is generated. Predictions, contrasts and thresholds are unchanged. If S*
 then clears C1 on the test seeds, that is a replication on new seeds of a property tuned on validation worlds, and is
 reported as such.
+Amendment 1 check (2026-12-04, validation worlds S+1000, S* selected on a second world S+2000; no test split scored):
+p_pref 0.7 (not raised). Per seed 0-4: S*-oracle min over splits 0.985-0.995; S* exact variant pairing 0.95, 0.95,
+0.958, 1.00, 0.95; W6 on M2 0.277-0.306; S* M2 0.993-1.00. Test-world counts: 100 new chunks per k unseen before P3,
+ratio 0.833, M2 >= 370 per cell, M3 465-491, M3ctl 544-599, M4a 355-371. New split M4c (level-1 retention probe for
+new-chunk entities) gives the join for M2_ret. Final data: experiments/results/e66/data_final_a1/seed{0..4}; the
+pre-amendment data_final was deleted unscored.

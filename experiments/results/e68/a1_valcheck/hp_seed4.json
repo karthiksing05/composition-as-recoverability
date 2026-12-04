@@ -1,0 +1,195 @@
+{
+ "S*": {
+  "theta": 5.0,
+  "k_min": 2
+ },
+ "S*_grid": [
+  {
+   "theta": null,
+   "k_min": 1,
+   "score": 0.898
+  },
+  {
+   "theta": null,
+   "k_min": 2,
+   "score": 0.898
+  },
+  {
+   "theta": null,
+   "k_min": 3,
+   "score": 0.8407
+  },
+  {
+   "theta": null,
+   "k_min": 4,
+   "score": 0.8407
+  },
+  {
+   "theta": null,
+   "k_min": 6,
+   "score": 0.7753
+  },
+  {
+   "theta": null,
+   "k_min": 8,
+   "score": 0.7753
+  },
+  {
+   "theta": 12.0,
+   "k_min": 1,
+   "score": 0.914
+  },
+  {
+   "theta": 12.0,
+   "k_min": 2,
+   "score": 0.914
+  },
+  {
+   "theta": 12.0,
+   "k_min": 3,
+   "score": 0.8653
+  },
+  {
+   "theta": 12.0,
+   "k_min": 4,
+   "score": 0.8653
+  },
+  {
+   "theta": 12.0,
+   "k_min": 6,
+   "score": 0.7873
+  },
+  {
+   "theta": 12.0,
+   "k_min": 8,
+   "score": 0.7873
+  },
+  {
+   "theta": 8.0,
+   "k_min": 1,
+   "score": 0.984
+  },
+  {
+   "theta": 8.0,
+   "k_min": 2,
+   "score": 0.984
+  },
+  {
+   "theta": 8.0,
+   "k_min": 3,
+   "score": 0.8973
+  },
+  {
+   "theta": 8.0,
+   "k_min": 4,
+   "score": 0.8973
+  },
+  {
+   "theta": 8.0,
+   "k_min": 6,
+   "score": 0.8
+  },
+  {
+   "theta": 8.0,
+   "k_min": 8,
+   "score": 0.8
+  },
+  {
+   "theta": 5.0,
+   "k_min": 1,
+   "score": 0.996
+  },
+  {
+   "theta": 5.0,
+   "k_min": 2,
+   "score": 0.996
+  },
+  {
+   "theta": 5.0,
+   "k_min": 3,
+   "score": 0.9113
+  },
+  {
+   "theta": 5.0,
+   "k_min": 4,
+   "score": 0.9113
+  },
+  {
+   "theta": 5.0,
+   "k_min": 6,
+   "score": 0.8093
+  },
+  {
+   "theta": 5.0,
+   "k_min": 8,
+   "score": 0.8093
+  },
+  {
+   "theta": 3.0,
+   "k_min": 1,
+   "score": 0.9733
+  },
+  {
+   "theta": 3.0,
+   "k_min": 2,
+   "score": 0.9733
+  },
+  {
+   "theta": 3.0,
+   "k_min": 3,
+   "score": 0.898
+  },
+  {
+   "theta": 3.0,
+   "k_min": 4,
+   "score": 0.898
+  },
+  {
+   "theta": 3.0,
+   "k_min": 6,
+   "score": 0.784
+  },
+  {
+   "theta": 3.0,
+   "k_min": 8,
+   "score": 0.798
+  }
+ ],
+ "W4": {
+  "n_merges": 1600
+ },
+ "W4_grid": [
+  {
+   "n_merges": 0,
+   "score": 0.5013
+  },
+  {
+   "n_merges": 25,
+   "score": 0.5453
+  },
+  {
+   "n_merges": 50,
+   "score": 0.5547
+  },
+  {
+   "n_merges": 100,
+   "score": 0.5873
+  },
+  {
+   "n_merges": 200,
+   "score": 0.6053
+  },
+  {
+   "n_merges": 400,
+   "score": 0.63
+  },
+  {
+   "n_merges": 800,
+   "score": 0.6493
+  },
+  {
+   "n_merges": 1600,
+   "score": 0.6813
+  }
+ ]
+}

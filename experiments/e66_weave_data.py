@@ -23,6 +23,7 @@ NE, NH = 120, 60
 REL = [f"r{i}" for i in range(4)] + [f"c{i}" for i in range(4)]
 CONV = {REL[i]: REL[(i + 4) % 8] for i in range(8)}
 CANON = set(REL[:4])
+AMB_SPLITS = {"M2", "M3", "M3ctl", "M4a", "F2a", "Fabs"}
 FLIP = {"a": "b", "b": "a"}
 
 
@@ -58,6 +59,18 @@ class World:
         s.pool[:, :4, :] = p
         s.pool[:, 4:, :] = p.transpose(2, 1, 0)  # fact (t1,R,t2) == (t2,R+4,t1)
         s.used_facts = set()
+        # Amendment 1: preferred partner sets (5 types per type, shared by both variants); held-out entities get one too
+        s.pref = [s.rng.choice([t for t in range(NE) if t != u], 5, replace=False).tolist() for u in range(NE)]
+        s.pref_h = [s.rng.choice(NE, 5, replace=False).tolist() for _ in range(NH)]
+
+    def ptype(s, t1, excl=(), pref=None):
+        """partner type for a level-1 statement: preferred set w.p. p_pref, else drawn like any entity."""
+        pref = s.pref[t1] if pref is None else pref
+        if s.rng.random() < s.a.p_pref:
+            c = [t for t in pref if t not in excl and t != t1]
+            if c:
+                return c[int(s.rng.integers(len(c)))]
+        return s.etype(tuple(excl) + (t1,))
 
     # ------------------------------------------------------------ sampling
     def etype(s, excl=()):
@@ -90,7 +103,8 @@ class World:
             if uniform:
                 t1, t2 = int(s.rng.integers(NE)), int(s.rng.integers(NE))
             else:
-                t1, t2 = s.etype(), s.etype()
+                t1 = s.etype()
+                t2 = s.ptype(t1)
             if t1 == t2:
                 continue
             R = s.rel()
@@ -118,7 +132,8 @@ class World:
 
     def l1_background(s, e2, phase):
         while True:
-            t1, t2 = s.etype(), s.etype()
+            t1 = s.etype()
+            t2 = s.ptype(t1)
             R = s.rel()
             if t1 != t2 and s.pool[t1, REL.index(R), t2] == 0:
                 break
@@ -185,7 +200,7 @@ class World:
             v = int(s.rng.integers(2))
             ht = f"h{h:02d}{'ab'[v]}"
             R = s.rel()
-            y = [s.etok()]
+            y = [s.etok(s.ptype(-1, pref=s.pref_h[h]))]
             side = "L" if s.rng.random() < 0.5 else "R"
             s.held.append(dict(tok=ht, type=h, v=v, R=R, side=side))
             new_exps.append(s.E([ht], R, y, True, "P3", 1, f"h{h}") if side == "L" else s.E(y, R, [ht], True, "P3", 1, f"h{h}"))
@@ -203,6 +218,12 @@ class World:
                     tri[tuple(t[i:i + 3])] += 1
         for e in s.all:
             s.exp_set.add(tuple(e["tokens"]))
+        s.tri_t = Counter()
+        for e in s.all:
+            t = s.tt(e["tokens"])
+            for i in range(len(t) - 2):
+                s.tri_t[t[i:i + 3]] += 1
+        s.lib = {s.tt(c["toks"]) for c in s.old + s.new}
         s.p3_win5 = set()
         for e in s.P3:
             t = e["tokens"]
@@ -210,16 +231,72 @@ class World:
                 s.p3_win5.add(tuple(t[i:i + 5]))
 
     # ------------------------------------------------------------ items
+    @staticmethod
+    def tkey(t):
+        return t[:-1] if (len(t) > 2 and t[0] in "eh") else t
+
+    def tt(s, seq):
+        return tuple(s.tkey(t) for t in seq)
+
     def leak_of(s, seqs, skip):
-        """competing brackets: every e-R-e window of the given sequences except chunk windows in skip."""
-        bad = []
+        """competing brackets (Amendment 1: at the TYPE level, any variant combination): every e-R-e window of the given
+        sequences except chunk windows in skip that occurs anywhere in the stream."""
+        skip = {s.tt(x) for x in skip}
         for q in seqs:
             for wdw in even_windows(q):
-                if wdw in skip:
+                w = s.tt(wdw)
+                if w in skip:
                     continue
-                if s.tri[wdw] > 0:
-                    bad.append(wdw)
-        return bool(bad)
+                if s.tri_t[w] > 0:
+                    return True
+        return False
+
+    def top_parses(s, toks):
+        """tops m (relation positions) of minimum-cost parses under the library of true chunks (type level): args = entity |
+        library unit | composite (not two bare entities), cost 1 per composite; top = any two args. Returns (mins, cost)."""
+        INF = float("inf")
+        n = len(toks)
+        rel = [is_rel(t) for t in toks]
+        key = s.tt(toks)
+        memo = {}
+
+        def arg(i, j):
+            r = memo.get((i, j))
+            if r is not None:
+                return r
+            if j - i == 1:
+                v = INF if rel[i] or toks[i] == SEP else 0.0
+            elif key[i:j] in s.lib:
+                v = 0.0
+            else:
+                v = INF
+                for m in range(i + 1, j - 1):
+                    if rel[m] and not (m - i == 1 and j - m == 2):
+                        a, b = arg(i, m), arg(m + 1, j)
+                        if a < INF and b < INF:
+                            v = min(v, 1.0 + a + b)
+            memo[(i, j)] = v
+            return v
+        opts = []
+        for m in range(1, n - 1):
+            if rel[m]:
+                a, b = arg(0, m), arg(m + 1, n)
+                if a < INF and b < INF:
+                    opts.append((a + b, m))
+        if not opts:
+            return [], INF
+        best = min(o[0] for o in opts)
+        return [m for c, m in opts if c == best], best
+
+    def ambiguous(s, prefix, cands, ftypes):
+        """True when the item's meaning cannot be recovered uniquely by an ideal library parser (tie, or a boundary-break foil that also parses)."""
+        if prefix:
+            ms, c = s.top_parses(prefix[:-1])
+            return len(ms) > 1
+        for cd, f in zip(cands, ftypes):
+            if f == "boundary_break" and s.top_parses(list(cd))[0]:
+                return True
+        return False
 
     def item(s, split, prefix, correct, foils, meta, leak_seqs=None, skip=(), k=None, variant=None, idx=0):
         cands = [correct] + [f[1] for f in foils]
@@ -233,7 +310,7 @@ class World:
         ms = [sorted(c) == sorted(correct) for c in cands]
         leak = False
         if leak_seqs is not None:
-            leak = s.leak_of(leak_seqs, set(skip))
+            leak = s.leak_of(leak_seqs, set(skip)) or (split in AMB_SPLITS and s.ambiguous(prefix, cands, ft))
         return dict(id=f"{split}_{k}_{variant}_{idx}", split=split, k=k, variant=variant, prefix=prefix, cands=cands,
                     label=label, ftypes=ft, same_multiset=ms, meta=meta, leak=leak)
 
@@ -337,10 +414,10 @@ class World:
             c = s.old[s.pick_old()]
             Rq, R2 = s.rel(), s.rel()
             z = s.etok(excl=(s.ty(c["toks"][0]), s.ty(c["toks"][2])))
-            u5 = c["toks"] + [R2, z]
+            side = "L" if s.rng.random() < 0.5 else "R"
+            u5 = c["toks"] + [R2, z] if side == "L" else [z, R2] + c["toks"]
             w = s.etok()
             ws = s.etok(excl=(s.ty(w),))
-            side = "L" if s.rng.random() < 0.5 else "R"
             a1, a2 = (u5, [w]) if side == "L" else ([w], u5)
             a1s, a2s = (u5, [ws]) if side == "L" else ([ws], u5)
             st = a1 + [Rq] + a2
@@ -371,7 +448,7 @@ class World:
             T["M4a"].append(s.item("M4a", st + [SEP], swap_para(a1, c["Rp"], a2),
                                    [("noswap", a1 + [CONV[c["Rp"]]] + a2), ("swap_noconv", a2 + [c["Rp"]] + a1),
                                     ("wrongcopy", swap_para(a1, c["Rp"], [zs])), ("unitbreak", s.break_top(swap_para(a1, c["Rp"], a2), 1))],
-                                   dict(chunk=c["id"]), idx=j))
+                                   dict(chunk=c["id"]), leak_seqs=[st, swap_para(a1, c["Rp"], a2)], skip=[tuple(c["toks"])], idx=j))
             e = s.P1[int(s.rng.integers(len(s.P1)))]
             while e["level"] != 1 or e["unit"] != -1:
                 e = s.P1[int(s.rng.integers(len(s.P1)))]
@@ -379,6 +456,25 @@ class World:
             ys = s.etok(excl=(s.ty(x), s.ty(y)))
             T["M4b"].append(s.item("M4b", [x, R, y, SEP], [y, CONV[R], x],
                                    [("noswap", [x, CONV[R], y]), ("swap_noconv", [y, R, x]), ("wrongcopy", [ys, CONV[R], x])], {}, idx=j))
+        # M4c (Amendment 1): level-1 retention probe per new chunk = P1 level-1 statements that contain one of the chunk's
+        # entity types; meta.chunk is the new chunk id, so M2 can be reported on chunks whose level-1 statements are still answered
+        by_type = {}
+        for e in s.P1:
+            if e["level"] == 1 and e["unit"] == -1:
+                for tk in (e["tokens"][0], e["tokens"][2]):
+                    by_type.setdefault(s.ty(tk), []).append(e)
+        T["M4c"] = []
+        for c in new:
+            for ti, tk in enumerate((c["toks"][0], c["toks"][2])):
+                pool_ = by_type.get(s.ty(tk), [])
+                if not pool_:
+                    continue
+                e = pool_[int(s.rng.integers(len(pool_)))]
+                x, R, y = e["tokens"][:3]
+                ys = s.etok(excl=(s.ty(x), s.ty(y)))
+                T["M4c"].append(s.item("M4c", [x, R, y, SEP], [y, CONV[R], x],
+                                       [("noswap", [x, CONV[R], y]), ("swap_noconv", [y, R, x]), ("wrongcopy", [ys, CONV[R], x])],
+                                       dict(chunk=c["id"], ent=s.ty(tk)), k=c["k"], variant="ret", idx=len(T["M4c"])))
         s.tests = T
 
     def build_U_E(s):
@@ -571,7 +667,9 @@ def make_parser():
     ap.add_argument("--pool_old", type=float, default=0.6); ap.add_argument("--pool_p3", type=float, default=0.15)
     ap.add_argument("--items_per_chunk", type=int, default=6)
     ap.add_argument("--n_f0", type=int, default=500); ap.add_argument("--m1_roles", type=int, default=4)
-    ap.add_argument("--n_m3", type=int, default=1000); ap.add_argument("--n_m4", type=int, default=300)
+    ap.add_argument("--n_m3", type=int, default=1000); ap.add_argument("--n_m4", type=int, default=600)
+    ap.add_argument("--p_pref", type=float, default=0.7, help="Amendment 1: prob a level-1 partner is drawn from the type-s preferred set of 5")
+    ap.add_argument("--val2", action="store_true", help="also write an extra selection world seed+2000 to seed{S}/val2")
     ap.add_argument("--n_u", type=int, default=600); ap.add_argument("--n_e", type=int, default=300)
     return ap
 
@@ -590,6 +688,8 @@ def main():
         w = build(a, S)
         d = os.path.join(a.out_root, f"seed{S}")
         w.write(d, a.stats_only)
+        if a.val2:
+            build(a, S + 2000).write(os.path.join(d, "val2"), a.stats_only)
         if not a.no_val:
             build(a, S + a.val_offset).write(os.path.join(d, "val"), a.stats_only)
         print(f"seed {S} done in {time.time()-t0:.1f}s -> {d}")
