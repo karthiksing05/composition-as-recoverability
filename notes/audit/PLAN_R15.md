@@ -153,3 +153,17 @@ p_pref 0.7 (not raised). Per seed 0-4: S*-oracle min over splits 0.985-0.995; S*
 ratio 0.833, M2 >= 370 per cell, M3 465-491, M3ctl 544-599, M4a 355-371. New split M4c (level-1 retention probe for
 new-chunk entities) gives the join for M2_ret. Final data: experiments/results/e66/data_final_a1/seed{0..4}; the
 pre-amendment data_final was deleted unscored.
+
+## Amendment 2 (2026-12-04, neural training protocol; before any neural run on a test split)
+- Epochs: P1 and P2 train 6 epochs each (batch 128, fresh AdamW, warmup + cosine per phase); P3 trains ONE pass, so a
+  new chunk is seen exactly k times as registered. Secondary, plain regime only: P3 at 6 epochs (6k exposures), reported
+  as a sensitivity check against undertraining, never in C2-C4.
+- EWC: 2 architecture configs x lambda {0.1, 10, 1000} on a Fisher normalised to mean 1 (256 per-experience gradients
+  per phase end, penalties to every earlier anchor). Replay: 3 configs x buffer share {0.25, 0.5}, up to 5000
+  experiences per earlier phase (out of rules, upper bound).
+- U: logistic probes on the last-token state at one layer (layer and L2 chosen on chunk-held-out P1/P2 wholes) read the
+  unit side and the figure-by-meaning; score = 4 of 4 read-outs (2 x 2 phrasings), chance 1/16.
+- E: DAS (e49 form, d in {8, 32}) at the U layer, nL/4 and nL/2, fitted on P1/P2 old-chunk swaps; headline (layer, d)
+  chosen on fit-validation units; success = the edited whole wins a 3-way choice (target, unedited, wrong ground) in both
+  directions; controls random subspace, no edit, full replacement.
+- Every run records node and GPU type; contrasts between neural systems are checked for node-type confounds.
