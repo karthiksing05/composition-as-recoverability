@@ -452,7 +452,7 @@ class W3c:
 # ---- W4: BPE merges on the stream + unit swap
 class W4:
     name = "W4"
-    MERGE_GRID = [0, 25, 50, 100, 200, 400, 800, 1600]
+    MERGE_GRID = [0, 25, 50, 100, 200, 400, 800, 1600, 3200, 6400, 12800]
 
     def __init__(self, hp=None):
         self.hp = hp or {}
@@ -761,7 +761,7 @@ def select_hp(val_dir, seed, log):
         g4.append(dict(n_merges=n, score=round(sc, 4)))
         if best4 is None or sc > best4[0] + 1e-12:
             best4 = (sc, n)
-    hp["W4"] = dict(n_merges=best4[1])
+    hp["W4"] = dict(n_merges=best4[1], merges_learned_val=len(w4.all_merges))
     hp["W4_grid"] = g4
     log(f"val W4 best {best4}")
     return hp
@@ -819,6 +819,8 @@ def run_system(name, hp, W, seed, out_dir, log):
         res["E"] = s.score_E(W["tests"].get("E", []), rng)
     t3 = time.time()
     extra = {}
+    if isinstance(s, W4):
+        extra = dict(n_merges_used=min(s.n, len(s.all_merges)), merges_learned=len(s.all_merges))
     if isinstance(s, SStar) and s.mode != "oracle":
         extra = dict(n_units=len(s.lib), n_class_tokens=len(s.cmap or {}), n_conv=len(s.conv))
         # diagnostic only (uses token names = truth): fraction of entity types whose two variants form exactly one learned class
@@ -827,7 +829,7 @@ def run_system(name, hp, W, seed, out_dir, log):
         types = sorted({t[:-1] for t in s.st.occ if t[0] == "e" and len(t) > 2 and t[:-1] + "a" in s.st.occ and t[:-1] + "b" in s.st.occ})
         ok = sum(1 for t in types if t + "a" in cm and cm.get(t + "a") == cm.get(t + "b") and size[cm[t + "a"]] == 2)
         extra.update(class_pair_exact=ok / max(len(types), 1), n_types=len(types))
-    out = dict(system=name, seed=seed, hp=hp.get(name, hp.get("S*") if name.startswith("S") else {}), extra=extra,
+    out = dict(system=name, seed=seed, selection_world=hp.get("_selection_world"), hp=hp.get(name, hp.get("S*") if name.startswith("S") else {}), extra=extra,
                runtime=dict(observe=t1 - t0, finalize=t2 - t1, score=t3 - t2, total=t3 - t0),
                aggregate=summarize(res), items=res)
     with open(os.path.join(out_dir, f"{name}_seed{seed}.json"), "w", encoding="utf-8") as f:
@@ -856,6 +858,7 @@ def main():
     hp = select_hp(a.val or os.path.join(a.data, "val"), a.seed, log) if any(n in names for n in ("W3c", "W4", "Sstar", "Snoabs", "Sstar-oracle")) else {}
     hp.setdefault("S*", dict(theta=None, k_min=2))
     hp.setdefault("W4", dict(n_merges=200))
+    hp["_selection_world"] = a.val or os.path.join(a.data, "val")
     with open(os.path.join(a.out_dir, f"hp_seed{a.seed}.json"), "w") as f:
         json.dump(hp, f, indent=1)
     W = load_world(a.data)

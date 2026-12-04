@@ -1,0 +1,196 @@
+{
+ "S*": {
+  "theta": 5.0,
+  "k_min": 2
+ },
+ "S*_grid": [
+  {
+   "theta": null,
+   "k_min": 1,
+   "score": 0.8987
+  },
+  {
+   "theta": null,
+   "k_min": 2,
+   "score": 0.8987
+  },
+  {
+   "theta": null,
+   "k_min": 3,
+   "score": 0.856
+  },
+  {
+   "theta": null,
+   "k_min": 4,
+   "score": 0.856
+  },
+  {
+   "theta": null,
+   "k_min": 6,
+   "score": 0.7867
+  },
+  {
+   "theta": null,
+   "k_min": 8,
+   "score": 0.7853
+  },
+  {
+   "theta": 12.0,
+   "k_min": 1,
+   "score": 0.9267
+  },
+  {
+   "theta": 12.0,
+   "k_min": 2,
+   "score": 0.9267
+  },
+  {
+   "theta": 12.0,
+   "k_min": 3,
+   "score": 0.8647
+  },
+  {
+   "theta": 12.0,
+   "k_min": 4,
+   "score": 0.8647
+  },
+  {
+   "theta": 12.0,
+   "k_min": 6,
+   "score": 0.78
+  },
+  {
+   "theta": 12.0,
+   "k_min": 8,
+   "score": 0.7787
+  },
+  {
+   "theta": 8.0,
+   "k_min": 1,
+   "score": 0.9873
+  },
+  {
+   "theta": 8.0,
+   "k_min": 2,
+   "score": 0.9873
+  },
+  {
+   "theta": 8.0,
+   "k_min": 3,
+   "score": 0.9113
+  },
+  {
+   "theta": 8.0,
+   "k_min": 4,
+   "score": 0.9113
+  },
+  {
+   "theta": 8.0,
+   "k_min": 6,
+   "score": 0.8033
+  },
+  {
+   "theta": 8.0,
+   "k_min": 8,
+   "score": 0.802
+  },
+  {
+   "theta": 5.0,
+   "k_min": 1,
+   "score": 0.9953
+  },
+  {
+   "theta": 5.0,
+   "k_min": 2,
+   "score": 0.9953
+  },
+  {
+   "theta": 5.0,
+   "k_min": 3,
+   "score": 0.916
+  },
+  {
+   "theta": 5.0,
+   "k_min": 4,
+   "score": 0.916
+  },
+  {
+   "theta": 5.0,
+   "k_min": 6,
+   "score": 0.8107
+  },
+  {
+   "theta": 5.0,
+   "k_min": 8,
+   "score": 0.8093
+  },
+  {
+   "theta": 3.0,
+   "k_min": 1,
+   "score": 0.9747
+  },
+  {
+   "theta": 3.0,
+   "k_min": 2,
+   "score": 0.9747
+  },
+  {
+   "theta": 3.0,
+   "k_min": 3,
+   "score": 0.92
+  },
+  {
+   "theta": 3.0,
+   "k_min": 4,
+   "score": 0.92
+  },
+  {
+   "theta": 3.0,
+   "k_min": 6,
+   "score": 0.7973
+  },
+  {
+   "theta": 3.0,
+   "k_min": 8,
+   "score": 0.7913
+  }
+ ],
+ "W4": {
+  "n_merges": 1600
+ },
+ "W4_grid": [
+  {
+   "n_merges": 0,
+   "score": 0.5
+  },
+  {
+   "n_merges": 25,
+   "score": 0.5293
+  },
+  {
+   "n_merges": 50,
+   "score": 0.5753
+  },
+  {
+   "n_merges": 100,
+   "score": 0.5953
+  },
+  {
+   "n_merges": 200,
+   "score": 0.608
+  },
+  {
+   "n_merges": 400,
+   "score": 0.64
+  },
+  {
+   "n_merges": 800,
+   "score": 0.6293
+  },
+  {
+   "n_merges": 1600,
+   "score": 0.656
+  }
+ ],
+ "_selection_world": "results/e66/data_final_a1/seed3/val2"
+}
