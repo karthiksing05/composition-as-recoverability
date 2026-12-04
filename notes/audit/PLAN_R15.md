@@ -126,3 +126,24 @@ Controls expected: F0, M0, M1 >= 0.85 for neural systems; replay lifts M4 only.
 - Counts per seed (seeds 0-4): 100 new chunks per k unseen before P3; M2 450-502 items per (k, variant) cell; F2a
   372-451 per k; F-abs 410-442 per cell; M3 621-671 (control 670-755); M4 300+300; F0/M0/M1 500/500/480; experiences
   <= 11 tokens. W0 at chance, W1 0.00 and W2 0.44-0.54 on M2. Data: experiments/results/e66/data_final/seed{0..4}.
+
+## Amendment 1 (2026-12-04, before any system run on the final test splits)
+Found while building the references, on pilot seed 1 and the seed-0 validation world only (data_final test splits
+untouched; data_final is regenerated under this amendment and the earlier copy is never scored):
+1. Variant classes were unlearnable: statement partners are drawn uniformly, so the two variants of a type share no
+   context beyond chance (S* class learning reached top-1 partner 25% even given the true class count), and every
+   new-variant cell was unsolvable by any stream learner. Fix: each entity type gets a preferred partner set of 5 types
+   (fixed per world); a level-1 statement draws its partner from that set with probability p_pref (default 0.7), else
+   uniformly; both variants of a type share the set. Abstraction stays easy by design; the split scores test composition.
+2. M3 right-side items were structurally ambiguous ("w Rq c R2 z" parses two ways at equal cost; S*-oracle 0.78). Fix:
+   build the depth-3 item so that only one bracketing uses library units, and drop items where two do.
+3. The leak filter ignored variants and skipped M4a. Fix: competing brackets are checked at the type level (any variant
+   combination) for every split, M4a included.
+4. Reporting (review item 4, not built before): M2 per system is also reported on the chunks whose level-1 statements
+   the system still answers after P3 (M4a items sharing the chunk's entities), next to the unconditional score.
+Design checks, all on validation worlds (seed S+1000) and data statistics only, before any test split is scored:
+S*-oracle >= 0.97 on every split; S*'s learned variant classes pair >= 0.90 of entity types correctly (top-1);
+W6 <= 0.35 on M2; all count checks of "Final generator check" still hold. p_pref may be adjusted only to meet the
+class check and is fixed before the final data is generated. Predictions, contrasts and thresholds are unchanged. If S*
+then clears C1 on the test seeds, that is a replication on new seeds of a property tuned on validation worlds, and is
+reported as such.
