@@ -1,0 +1,107 @@
+E62 Phase B: E43 falsifier protocol, 3 noun seeds, unchanged. Cells: mean over seeds [min-max]; pooled over relations (weights n).
+fig->C = share of items whose figure answer becomes C; gnd kept = share whose ground answer stays the original ground (B).
+edit score = min over phrasings of min(fig->C, gnd kept), computed per seed, then mean [range].
+
+model          op                  can fig->C           can gnd kept            conv fig->C          conv gnd kept             edit score
+Llama-3.1-8B   none       0.000 [0.000-0.000]    0.910 [0.897-0.926]    0.000 [0.000-0.000]    0.862 [0.833-0.917]    0.000 [0.000-0.000]
+Llama-3.1-8B   slot1      0.853 [0.844-0.867]    0.933 [0.923-0.950]    0.133 [0.056-0.202]    0.000 [0.000-0.000]    0.000 [0.000-0.000]
+Llama-3.1-8B   probe      0.000 [0.000-0.000]    0.931 [0.919-0.947]    0.000 [0.000-0.000]    0.883 [0.849-0.935]    0.000 [0.000-0.000]
+Llama-3.1-8B   oracle     0.853 [0.844-0.867]    0.933 [0.923-0.950]    0.859 [0.782-0.930]    0.874 [0.828-0.934]    0.830 [0.782-0.860]
+
+Mistral-7B     none       0.000 [0.000-0.000]    0.913 [0.884-0.936]    0.000 [0.000-0.000]    0.820 [0.731-0.877]    0.000 [0.000-0.000]
+Mistral-7B     slot1      0.894 [0.833-0.953]    0.923 [0.901-0.939]    0.140 [0.028-0.220]    0.000 [0.000-0.000]    0.000 [0.000-0.000]
+Mistral-7B     probe      0.000 [0.000-0.000]    0.917 [0.884-0.935]    0.000 [0.000-0.000]    0.828 [0.748-0.883]    0.000 [0.000-0.000]
+Mistral-7B     oracle     0.894 [0.833-0.953]    0.923 [0.901-0.939]    0.820 [0.749-0.953]    0.843 [0.797-0.889]    0.780 [0.749-0.833]
+
+Qwen2.5-7B     none       0.000 [0.000-0.000]    0.908 [0.889-0.936]    0.000 [0.000-0.000]    0.910 [0.889-0.923]    0.000 [0.000-0.000]
+Qwen2.5-7B     slot1      0.887 [0.867-0.901]    0.926 [0.910-0.946]    0.234 [0.212-0.273]    0.000 [0.000-0.000]    0.000 [0.000-0.000]
+Qwen2.5-7B     probe      0.000 [0.000-0.000]    0.913 [0.891-0.942]    0.000 [0.000-0.000]    0.917 [0.894-0.931]    0.000 [0.000-0.000]
+Qwen2.5-7B     oracle     0.887 [0.867-0.901]    0.926 [0.910-0.946]    0.734 [0.704-0.752]    0.922 [0.900-0.944]    0.734 [0.704-0.752]
+
+OLMo-2 13B     none       0.000 [0.000-0.000]    0.836 [0.799-0.856]    0.000 [0.000-0.000]    0.963 [0.957-0.974]    0.000 [0.000-0.000]
+OLMo-2 13B     slot1      0.986 [0.978-0.990]    0.823 [0.779-0.852]    0.159 [0.125-0.186]    0.000 [0.000-0.000]    0.000 [0.000-0.000]
+OLMo-2 13B     probe      0.000 [0.000-0.000]    0.833 [0.796-0.857]    0.000 [0.000-0.000]    0.967 [0.961-0.979]    0.000 [0.000-0.000]
+OLMo-2 13B     oracle     0.986 [0.978-0.990]    0.823 [0.779-0.852]    0.841 [0.832-0.849]    0.965 [0.954-0.976]    0.820 [0.779-0.841]
+
+Pythia-6.9b    none       0.000 [0.000-0.000]    0.762 [0.707-0.824]    0.000 [0.000-0.000]    0.269 [0.210-0.346]    0.000 [0.000-0.000]
+Pythia-6.9b    slot1      0.311 [0.208-0.378]    0.782 [0.731-0.834]    0.260 [0.195-0.324]    0.000 [0.000-0.000]    0.000 [0.000-0.000]
+Pythia-6.9b    probe      0.000 [0.000-0.000]    0.780 [0.719-0.829]    0.000 [0.000-0.000]    0.289 [0.224-0.371]    0.000 [0.000-0.000]
+Pythia-6.9b    oracle     0.311 [0.208-0.378]    0.782 [0.731-0.834]    0.713 [0.634-0.795]    0.298 [0.222-0.391]    0.289 [0.208-0.378]
+
+GPT-2 large    none       0.000 [0.000-0.000]    0.839 [0.766-0.932]    0.000 [0.000-0.000]    0.174 [0.071-0.249]    0.000 [0.000-0.000]
+GPT-2 large    slot1      0.176 [0.064-0.286]    0.842 [0.763-0.941]    0.156 [0.057-0.226]    0.000 [0.000-0.000]    0.000 [0.000-0.000]
+GPT-2 large    probe      0.001 [0.000-0.002]    0.875 [0.834-0.945]    0.001 [0.000-0.002]    0.277 [0.119-0.423]    0.001 [0.000-0.002]
+GPT-2 large    oracle     0.176 [0.064-0.286]    0.842 [0.763-0.941]    0.854 [0.785-0.947]    0.183 [0.070-0.280]    0.174 [0.064-0.280]
+
+LLaDA-8B       none       0.000 [0.000-0.000]    0.870 [0.825-0.893]    0.000 [0.000-0.000]    0.804 [0.786-0.835]    0.000 [0.000-0.000]
+LLaDA-8B       slot1      0.771 [0.742-0.810]    0.910 [0.877-0.931]    0.081 [0.066-0.097]    0.000 [0.000-0.000]    0.000 [0.000-0.000]
+LLaDA-8B       probe      0.000 [0.000-0.000]    0.871 [0.832-0.895]    0.000 [0.000-0.000]    0.818 [0.806-0.839]    0.000 [0.000-0.000]
+LLaDA-8B       oracle     0.771 [0.742-0.810]    0.910 [0.877-0.931]    0.914 [0.902-0.927]    0.813 [0.744-0.853]    0.771 [0.742-0.810]
+
+Flan-T5-XL     none       0.000 [0.000-0.000]    0.915 [0.911-0.922]    0.000 [0.000-0.000]    0.955 [0.946-0.966]    0.000 [0.000-0.000]
+Flan-T5-XL     slot1      0.866 [0.844-0.882]    0.615 [0.599-0.629]    0.195 [0.155-0.231]    0.000 [0.000-0.000]    0.000 [0.000-0.000]
+Flan-T5-XL     probe      0.000 [0.000-0.000]    0.877 [0.856-0.900]    0.000 [0.000-0.000]    0.951 [0.940-0.957]    0.000 [0.000-0.000]
+Flan-T5-XL     oracle     0.866 [0.844-0.882]    0.615 [0.599-0.629]    0.806 [0.790-0.825]    0.869 [0.859-0.881]    0.615 [0.599-0.629]
+
+Mamba-2.8b     none       0.000 [0.000-0.000]    0.900 [0.846-0.965]    0.000 [0.000-0.000]    0.201 [0.129-0.242]    0.000 [0.000-0.000]
+Mamba-2.8b     slot1      0.171 [0.085-0.234]    0.890 [0.833-0.967]    0.138 [0.054-0.182]    0.000 [0.000-0.000]    0.000 [0.000-0.000]
+Mamba-2.8b     probe      0.000 [0.000-0.000]    0.936 [0.891-0.983]    0.000 [0.000-0.000]    0.250 [0.201-0.276]    0.000 [0.000-0.000]
+Mamba-2.8b     oracle     0.171 [0.085-0.234]    0.890 [0.833-0.967]    0.871 [0.805-0.944]    0.185 [0.119-0.238]    0.171 [0.085-0.234]
+
+Reference (quoted from results/e43/summary.txt, 3 seeds, same protocol; fig->C / gnd kept per phrasing; edit score = min of the four quoted shares):
+Qwen3-8B:
+  none    can fig->C 0.000 gnd kept 0.996 | conv fig->C 0.000 gnd kept 0.992 | edit score 0.000
+  slot1   can fig->C 0.973 gnd kept 0.996 | conv fig->C 0.010 gnd kept 0.000 | edit score 0.000
+  probe   can fig->C 0.000 gnd kept 0.996 | conv fig->C 0.000 gnd kept 0.990 | edit score 0.000
+  oracle  can fig->C 0.973 gnd kept 0.996 | conv fig->C 0.989 gnd kept 0.992 | edit score 0.973
+OLMo-2-1124-7B:
+  none    can fig->C 0.000 gnd kept 0.875 | conv fig->C 0.000 gnd kept 0.644 | edit score 0.000
+  slot1   can fig->C 0.601 gnd kept 0.881 | conv fig->C 0.179 gnd kept 0.000 | edit score 0.000
+  probe   can fig->C 0.000 gnd kept 0.894 | conv fig->C 0.000 gnd kept 0.688 | edit score 0.000
+  oracle  can fig->C 0.601 gnd kept 0.881 | conv fig->C 0.812 gnd kept 0.643 | edit score 0.601
+phi-4:
+  none    can fig->C 0.000 gnd kept 0.992 | conv fig->C 0.000 gnd kept 0.995 | edit score 0.000
+  slot1   can fig->C 0.999 gnd kept 0.994 | conv fig->C 0.006 gnd kept 0.000 | edit score 0.000
+  probe   can fig->C 0.000 gnd kept 0.991 | conv fig->C 0.000 gnd kept 0.994 | edit score 0.000
+  oracle  can fig->C 0.999 gnd kept 0.994 | conv fig->C 0.991 gnd kept 0.995 | edit score 0.991
+(Paper app:falsifier quotes the same: slot1 0.60-1.00 / 0.01-0.18, probe 0.00, oracle 0.97-1.00 / 0.99 in phi-4 and Qwen3-8B, 0.60 / 0.81 in OLMo-2 7B.)
+
+Scoring against R13_CLASSES.md part 1 (Amendment 1: PASS >= 0.80, FAIL < 0.60, in between = MISS for either prediction; edit score = mean over seeds)
+model          class op        edit outcome  predicted mark
+Llama-3.1-8B   (c)   slot1    0.000 FAIL     FAIL      HIT
+Llama-3.1-8B   (c)   probe    0.000 FAIL     FAIL      HIT
+Llama-3.1-8B   (c)   oracle   0.830 PASS     PASS      HIT
+Mistral-7B     (c)   slot1    0.000 FAIL     FAIL      HIT
+Mistral-7B     (c)   probe    0.000 FAIL     FAIL      HIT
+Mistral-7B     (c)   oracle   0.780 between  PASS      MISS
+Qwen2.5-7B     (c)   slot1    0.000 FAIL     FAIL      HIT
+Qwen2.5-7B     (c)   probe    0.000 FAIL     FAIL      HIT
+Qwen2.5-7B     (c)   oracle   0.734 between  PASS      MISS
+OLMo-2 13B     (c)   slot1    0.000 FAIL     FAIL      HIT
+OLMo-2 13B     (c)   probe    0.000 FAIL     FAIL      HIT
+OLMo-2 13B     (c)   oracle   0.820 PASS     PASS      HIT
+Pythia-6.9b    (b)   slot1    0.000 FAIL     FAIL      HIT
+Pythia-6.9b    (b)   probe    0.000 FAIL     FAIL      HIT
+Pythia-6.9b    (b)   oracle   0.289 FAIL     FAIL      HIT
+GPT-2 large    (b)   slot1    0.000 FAIL     FAIL      HIT
+GPT-2 large    (b)   probe    0.001 FAIL     FAIL      HIT
+GPT-2 large    (b)   oracle   0.174 FAIL     FAIL      HIT
+Hits: 16/18
+
+Scoring against R13_CLASSES.md part 2 (same thresholds; LLaDA-8B-Base, Flan-T5-XL)
+model          class op        edit outcome  predicted mark
+LLaDA-8B       (c)   slot1    0.000 FAIL     FAIL      HIT
+LLaDA-8B       (c)   probe    0.000 FAIL     FAIL      HIT
+LLaDA-8B       (c)   oracle   0.771 between  PASS      MISS
+Flan-T5-XL     (c)   slot1    0.000 FAIL     FAIL      HIT
+Flan-T5-XL     (c)   probe    0.000 FAIL     FAIL      HIT
+Flan-T5-XL     (c)   oracle   0.615 between  PASS      MISS
+Hits: 4/6
+
+Scoring against R13_CLASSES.md part 3 (same thresholds; Mamba-2.8b)
+model          class op        edit outcome  predicted mark
+Mamba-2.8b     (b)   slot1    0.000 FAIL     FAIL      HIT
+Mamba-2.8b     (b)   probe    0.000 FAIL     FAIL      HIT
+Mamba-2.8b     (b)   oracle   0.171 FAIL     FAIL      HIT
+Hits: 3/3
+
