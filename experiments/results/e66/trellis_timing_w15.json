@@ -1,0 +1,63 @@
+{
+ "window": 15,
+ "cfg": {
+  "children": false,
+  "spine": false,
+  "heights": false,
+  "naming": "bands",
+  "tree": "cu",
+  "refresh": "verify",
+  "refresh_budget": 0,
+  "store": "posterior",
+  "restructure": "sample",
+  "type_names": false,
+  "word_cc": false,
+  "repair_path": true,
+  "repair_use": 700,
+  "exact_alone": "content",
+  "window": 15
+ },
+ "learn": [
+  {
+   "n": 500,
+   "cum_s": 45.71,
+   "s_per_exp_cum": 0.0914,
+   "s_per_exp_segment": 0.0914,
+   "rss_mb": 649.2
+  },
+  {
+   "n": 1000,
+   "cum_s": 160.16,
+   "s_per_exp_cum": 0.1602,
+   "s_per_exp_segment": 0.2289,
+   "rss_mb": 1282.0
+  },
+  {
+   "n": 2000,
+   "cum_s": 530.45,
+   "s_per_exp_cum": 0.2652,
+   "s_per_exp_segment": 0.3703,
+   "rss_mb": 2204.2
+  }
+ ],
+ "python": "3.12.13",
+ "powerlaw_exponent": 1.768,
+ "extrapolate_s": {
+  "20000": {
+   "powerlaw": 31408,
+   "linear_last_segment": 7196
+  },
+  "60000": {
+   "powerlaw": 219149,
+   "linear_last_segment": 22008
+  }
+ },
+ "parse": {
+  "n": 200,
+  "total_s": 43.3,
+  "s_per_seq": 0.2165,
+  "finite": 200,
+  "len_mean": 11.0
+ },
+ "peak_rss_mb": 2220.0
+}

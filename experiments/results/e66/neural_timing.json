@@ -1,0 +1,11 @@
+{
+ "gpu": "NVIDIA TITAN Xp",
+ "params_trainable": 7254080,
+ "vocab": 251,
+ "bs": 128,
+ "steps": 2000,
+ "steps_per_s": 2.36,
+ "peak_gpu_mem_gb": 0.41,
+ "final_train_loss": 1.665,
+ "torch": "2.7.1+cu126"
+}
