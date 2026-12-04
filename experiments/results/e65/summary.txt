@@ -1,0 +1,24 @@
+== e5-mistral-7b-instruct  (base Mistral-7B-v0.1) ==
+  seed 0: n=1500 meaning share 0.004  BoW 0.000  positional 0.000  mean cos qA/qB/qC 0.939/0.976/0.952  B-top 0.875  C-top 0.121
+    per relation: on 0.000; left 0.000; inside 0.007; behind 0.000; hit 0.013
+  seed 1: n=1500 meaning share 0.006  BoW 0.000  positional 0.000  mean cos qA/qB/qC 0.938/0.976/0.952  B-top 0.873  C-top 0.121
+    per relation: on 0.000; left 0.000; inside 0.003; behind 0.000; hit 0.027
+  seed 2: n=1500 meaning share 0.002  BoW 0.000  positional 0.000  mean cos qA/qB/qC 0.940/0.977/0.953  B-top 0.886  C-top 0.112
+    per relation: on 0.000; left 0.000; inside 0.007; behind 0.000; hit 0.003
+  meaning share mean 0.004 [0.002, 0.006]
+  base Mistral-7B-v0.1 converse answer acc (mean of figure/ground questions) per seed: [0.836, 0.759, 0.912]  mean 0.836
+  instruction: 'Instruct: Retrieve semantically similar text.\nQuery: <sentence>'
+== gte-Qwen2-7B-instruct  (base Qwen2-7B) ==
+  seed 0: n=1500 meaning share 0.058  BoW 0.000  positional 0.000  mean cos qA/qB/qC 0.919/0.961/0.931  B-top 0.840  C-top 0.102
+    per relation: on 0.003; left 0.000; inside 0.090; behind 0.000; hit 0.197
+  seed 1: n=1500 meaning share 0.063  BoW 0.000  positional 0.000  mean cos qA/qB/qC 0.916/0.961/0.928  B-top 0.839  C-top 0.097
+    per relation: on 0.007; left 0.000; inside 0.077; behind 0.000; hit 0.233
+  seed 2: n=1500 meaning share 0.054  BoW 0.000  positional 0.000  mean cos qA/qB/qC 0.918/0.962/0.931  B-top 0.827  C-top 0.119
+    per relation: on 0.010; left 0.000; inside 0.093; behind 0.000; hit 0.167
+  meaning share mean 0.058 [0.054, 0.063]
+  base Qwen2-7B converse answer acc (mean of figure/ground questions) per seed: [0.819, 0.798, 0.843]  mean 0.820
+  instruction: 'Instruct: Retrieve semantically similar text.\nQuery: <sentence>'
+
+Scored table (P65: meaning share < 0.60 while base converse acc >= 0.80; 0.60-0.80 inconclusive; >= 0.80 -> run follow-up)
+  e5-mistral-7b-instruct     meaning share 0.004  base acc 0.836  -> P65 HOLDS
+  gte-Qwen2-7B-instruct      meaning share 0.058  base acc 0.82  -> P65 HOLDS

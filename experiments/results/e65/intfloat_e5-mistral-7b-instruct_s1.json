@@ -1,0 +1,69 @@
+{
+ "model": "intfloat/e5-mistral-7b-instruct",
+ "seed": 1,
+ "followup": false,
+ "n": 1500,
+ "instruction": "Instruct: Retrieve semantically similar text.\nQuery: <sentence>",
+ "meaning_share": 0.006,
+ "bow_share": 0.0,
+ "pos_share": 0.0,
+ "mean_cos": {
+  "qA": 0.9382977805932363,
+  "qB": 0.9757174589633941,
+  "qC": 0.951571549018224
+ },
+ "share_B_top": 0.8733333333333333,
+ "share_C_top": 0.12066666666666667,
+ "per_rel": {
+  "on": {
+   "n": 300,
+   "emb": 0.0,
+   "bow": 0.0,
+   "pos": 0.0
+  },
+  "left": {
+   "n": 300,
+   "emb": 0.0,
+   "bow": 0.0,
+   "pos": 0.0
+  },
+  "inside": {
+   "n": 300,
+   "emb": 0.0033333333333333335,
+   "bow": 0.0,
+   "pos": 0.0
+  },
+  "behind": {
+   "n": 300,
+   "emb": 0.0,
+   "bow": 0.0,
+   "pos": 0.0
+  },
+  "hit": {
+   "n": 300,
+   "emb": 0.02666666666666667,
+   "bow": 0.0,
+   "pos": 0.0
+  }
+ },
+ "examples": [
+  {
+   "q": "a tomato on a coin",
+   "A": "a coin under a tomato",
+   "B": "a coin on a tomato",
+   "C": "a tomato under a coin"
+  },
+  {
+   "q": "a crown on a coin",
+   "A": "a coin under a crown",
+   "B": "a coin on a crown",
+   "C": "a crown under a coin"
+  },
+  {
+   "q": "a moon on a bin",
+   "A": "a bin under a moon",
+   "B": "a bin on a moon",
+   "C": "a moon under a bin"
+  }
+ ]
+}

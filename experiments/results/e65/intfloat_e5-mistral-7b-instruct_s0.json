@@ -1,0 +1,69 @@
+{
+ "model": "intfloat/e5-mistral-7b-instruct",
+ "seed": 0,
+ "followup": false,
+ "n": 1500,
+ "instruction": "Instruct: Retrieve semantically similar text.\nQuery: <sentence>",
+ "meaning_share": 0.004,
+ "bow_share": 0.0,
+ "pos_share": 0.0,
+ "mean_cos": {
+  "qA": 0.9394133928219477,
+  "qB": 0.976040750781695,
+  "qC": 0.9521620410680771
+ },
+ "share_B_top": 0.8746666666666667,
+ "share_C_top": 0.12133333333333333,
+ "per_rel": {
+  "on": {
+   "n": 300,
+   "emb": 0.0,
+   "bow": 0.0,
+   "pos": 0.0
+  },
+  "left": {
+   "n": 300,
+   "emb": 0.0,
+   "bow": 0.0,
+   "pos": 0.0
+  },
+  "inside": {
+   "n": 300,
+   "emb": 0.006666666666666667,
+   "bow": 0.0,
+   "pos": 0.0
+  },
+  "behind": {
+   "n": 300,
+   "emb": 0.0,
+   "bow": 0.0,
+   "pos": 0.0
+  },
+  "hit": {
+   "n": 300,
+   "emb": 0.013333333333333334,
+   "bow": 0.0,
+   "pos": 0.0
+  }
+ },
+ "examples": [
+  {
+   "q": "a nest on a sofa",
+   "A": "a sofa under a nest",
+   "B": "a sofa on a nest",
+   "C": "a nest under a sofa"
+  },
+  {
+   "q": "a yacht on a saw",
+   "A": "a saw under a yacht",
+   "B": "a saw on a yacht",
+   "C": "a yacht under a saw"
+  },
+  {
+   "q": "a basket on a carrot",
+   "A": "a carrot under a basket",
+   "B": "a carrot on a basket",
+   "C": "a basket under a carrot"
+  }
+ ]
+}

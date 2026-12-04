@@ -1,0 +1,69 @@
+{
+ "model": "intfloat/e5-mistral-7b-instruct",
+ "seed": 2,
+ "followup": false,
+ "n": 1500,
+ "instruction": "Instruct: Retrieve semantically similar text.\nQuery: <sentence>",
+ "meaning_share": 0.002,
+ "bow_share": 0.0,
+ "pos_share": 0.0,
+ "mean_cos": {
+  "qA": 0.9398027523358663,
+  "qB": 0.9765229974587758,
+  "qC": 0.9525172884464264
+ },
+ "share_B_top": 0.886,
+ "share_C_top": 0.112,
+ "per_rel": {
+  "on": {
+   "n": 300,
+   "emb": 0.0,
+   "bow": 0.0,
+   "pos": 0.0
+  },
+  "left": {
+   "n": 300,
+   "emb": 0.0,
+   "bow": 0.0,
+   "pos": 0.0
+  },
+  "inside": {
+   "n": 300,
+   "emb": 0.006666666666666667,
+   "bow": 0.0,
+   "pos": 0.0
+  },
+  "behind": {
+   "n": 300,
+   "emb": 0.0,
+   "bow": 0.0,
+   "pos": 0.0
+  },
+  "hit": {
+   "n": 300,
+   "emb": 0.0033333333333333335,
+   "bow": 0.0,
+   "pos": 0.0
+  }
+ },
+ "examples": [
+  {
+   "q": "a pizza on a statue",
+   "A": "a statue under a pizza",
+   "B": "a statue on a pizza",
+   "C": "a pizza under a statue"
+  },
+  {
+   "q": "a frog on a sword",
+   "A": "a sword under a frog",
+   "B": "a sword on a frog",
+   "C": "a frog under a sword"
+  },
+  {
+   "q": "a teapot on a shoe",
+   "A": "a shoe under a teapot",
+   "B": "a shoe on a teapot",
+   "C": "a teapot under a shoe"
+  }
+ ]
+}

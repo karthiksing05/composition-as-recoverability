@@ -58,3 +58,17 @@ is not verified and is not needed for the claim. The bundle is a Gemma2Model wit
 input embeddings as the output head (Gemma-2 ties them). Sanity check before scoring: no weights other than lm_head
 newly initialized, and canonical accuracy reported as is. Predictions, thresholds and the overall verdict rule are
 unchanged; with the Lumina pair unscorable, "supported" now needs all 3 remaining pairs.
+
+## Verdict (2026-12-04)
+- E64 gemma-2-2b / Lumina: P64a fails (converse acc 0.669, class b); pair not scored.
+- E64 SANA bundled gemma-2-2b-it (Amendment 1): P64a holds (0.827, class c); P64b FAILS (placement ratio 0.998; SANA
+  places the figure at 0.574 canonical, 0.573 converse, near the 0.50 floor: its denoiser uses roles little in either
+  phrasing, so the miss does not show a denoiser reading roles by meaning; scored as registered, against).
+- E65 e5-mistral-7b-instruct: P65 holds (meaning share 0.004, base Mistral-7B converse acc 0.836).
+- E65 gte-Qwen2-7B-instruct: P65 holds (meaning share 0.058, base Qwen2-7B 0.820; seed 1 alone 0.798).
+- Overall: 2 of 3 scorable pairs meet their prediction (4 registered, 1 unscorable) -> INCONCLUSIVE by the registered
+  rule (supported needs >= 3 of 4, against <= 1).
+- Registered mechanism reading corrected: the embedders do not read roles by order. Both prefer B (same words, nouns
+  swapped; B-top 0.83-0.89) over A (same meaning, converse words): they rank by shared words, a pooling-class reader
+  (R13 class a), although their base models answer converse questions by meaning. The reader, not the state, sets the
+  class. This was not the registered reading and is reported as a miss of the mechanism description.
