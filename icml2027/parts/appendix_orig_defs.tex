@@ -1,3 +1,30 @@
+\subsection{Recoverability, a diagnostic of where a state keeps its parts}
+\label{sec:mechanics}
+
+Recoverability asks how much of the parts a probe fixed in advance returns from a state. It locates the parts and says nothing about whether the system uses them (Section~\ref{sec:definition}). The probe is linear with a bias term, because a linear reader returns a part only where the state keeps it along fixed directions for its role, while a nonlinear reader that compares features to assign the roles is itself a trained decomposer. We fix the kind of probe $\U$ in advance because, with unrestricted coordinates, every invertible relation becomes additive (Lemma~\ref{lem:psi}). A system gives each part $x$ a \emph{part vector} $e(x) \in \R^d$; for a pretrained model it is the model's state for the part alone, reduced to 16 whitened principal components \citep{timkey2021}.
+
+\begin{defbox}{Recoverable relations}{recoverable}
+Fix a part distribution $\D$, a part vector $e$ and a kind of probe $\U$. A relation $r$, which a system realizes by $g_r$, is \emph{$\varepsilon$-recoverable} if for every role $i$ some $u_i \in \U$ satisfies, for parts drawn independently from $\D$,
+\begin{equation}
+  \frac{\mathbb{E}\,\lVert u_i(g_r(x_1,\ldots,x_k)) - e(x_i) \rVert^2}{\mathbb{E}\,\lVert e(x) - \mathbb{E}\,e(x) \rVert^2} \;\le\; \varepsilon .
+  \label{eq:recover}
+\end{equation}
+We fit $u_i$ on wholes built from the \emph{probe's training parts} and evaluate it on wholes built from other parts.
+\end{defbox}
+
+A symmetric blend already scores $R^2 = 1/2$, because the probe can return the average of the two parts, so we place each system between two references built from the same part vectors.
+
+\begin{defbox}{Recoverability}{repcomp}
+A system's \emph{recoverability} for a relation $r$ is
+\begin{equation}
+  \kappa = \frac{\varepsilon_{\mathrm{blend}} - \varepsilon}{\varepsilon_{\mathrm{blend}} - \varepsilon_{\mathrm{ref}}},
+  \label{eq:kappa}
+\end{equation}
+where the same probe, fitted and tested in the same way, gives $\varepsilon_{\mathrm{ref}}$ for the concatenation and $\varepsilon_{\mathrm{blend}}$ for the sum of the same part vectors.
+\end{defbox}
+
+\textbf{Shared role codes.} The simplest state that keeps its parts gives each part one vector that enters every whole and changes only with its role (Definition~\ref{def:factor}). Shared role codes formalize the demand that a constituent contribute the same thing to every complex that contains it \citep{fodor1988}, which a tensor product with independent roles meets with $\delta = 0$ \citep{smolensky1990}; with full-rank role maps one whole fixes every role reversal (Propositions~\ref{prop:systematic} and~\ref{prop:approx}), and a transplant at the role's site then succeeds by construction.
+
 
 \begin{defbox}{Shared role codes}{factor}
 A relation $r$ has \emph{shared role codes} with residual $\delta$ if, for some vector $e'$ of which $e$ is a linear function, some $c \in \R^m$ and injective matrices $B_1, \ldots, B_k$, one per role and shared by all parts,
@@ -8,7 +35,7 @@ A relation $r$ has \emph{shared role codes} with residual $\delta$ if, for some 
 with $\mathbb{E}\,\lVert \eta \rVert^2 \le \delta\, \mathbb{E}\,\lVert g_r - \mathbb{E}\,g_r \rVert^2$.
 \end{defbox}
 
-A system is \emph{strongly compositional} at tolerance $\tau$ if the state it builds before any question reaches $\kappa \ge 1 - \tau$ (Definition~\ref{def:repcomp}) under the roles of Definition~\ref{def:decomp} and an informative part vector.
+A state \emph{keeps its parts} at tolerance $\tau$ if the state built before any question reaches $\kappa \ge 1 - \tau$ (Definition~\ref{def:repcomp}) under roles fixed by meaning and an informative part vector.
 
 \begin{defbox}{Informative part vectors and productivity}{informative}
 A part vector $e$ is \emph{informative} at tolerance $\tau$ if a linear probe of $e$ recovers a description $z(x)$ of the parts that does not depend on the system, with $R^2 \ge 1 - \tau$ on new parts. A relation is \emph{productive to depth $n$} if $\kappa \ge 1 - \tau$ holds when the parts are themselves wholes of depth up to $n - 1$, with the state of each whole as its part vector.
