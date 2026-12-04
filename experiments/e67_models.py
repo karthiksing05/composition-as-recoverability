@@ -161,9 +161,9 @@ CONFIGS = dict(
     mlp=_six(dict(d=256, H=1024, extra=3, wd=0.0, drop=0.0), [dict(d=192, H=1024, extra=4, wd=0.0, drop=0.0), dict(d=320, H=768, extra=4, wd=0.0, drop=0.0)]),
     slot=_six(dict(d=384, L=3, K=8, wd=0.0, drop=0.0), [dict(d=320, L=4, K=10, wd=0.0, drop=0.0), dict(d=448, L=2, K=8, wd=0.0, drop=0.0)]),
 )
-EWC_LAMBDAS = (0.01, 1.0)     # Fisher normalised to mean 1; untuned grid, selected like any config
+EWC_LAMBDAS = (0.1, 10.0, 1000.0)   # Amendment 2; Fisher normalised to mean 1
 REPLAY_FRACS = (0.25, 0.5)
-BASE_IDS = (0, 1, 4)          # architecture configs crossed with the regime parameter for ewc / replay
+BASE_IDS = (0, 1, 4)          # replay: 3 architecture configs x 2 shares; ewc: first 2 x 3 lambdas
 
 
 def get_config(arch, regime, cid):
@@ -171,11 +171,10 @@ def get_config(arch, regime, cid):
     if regime == "plain":
         c = dict(CONFIGS[arch][cid])
     else:
-        c = dict(CONFIGS[arch][BASE_IDS[cid // 2]])
         if regime == "ewc":
-            c["ewc_lambda"] = EWC_LAMBDAS[cid % 2]
+            c = dict(CONFIGS[arch][BASE_IDS[cid // 3]]); c["ewc_lambda"] = EWC_LAMBDAS[cid % 3]
         elif regime == "replay":
-            c["replay_frac"] = REPLAY_FRACS[cid % 2]
+            c = dict(CONFIGS[arch][BASE_IDS[cid // 2]]); c["replay_frac"] = REPLAY_FRACS[cid % 2]
         else:
             raise ValueError(regime)
     c["cid"] = cid

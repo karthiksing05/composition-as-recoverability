@@ -1,0 +1,257 @@
+{
+ "run": "qwen25_7b_incontext_s4",
+ "model": "Qwen/Qwen2.5-7B",
+ "world": "data_final_a1/seed4",
+ "excerpt_experiences": 780,
+ "excerpt_qwen_tokens": 18098,
+ "chunks": [
+  "n2_56",
+  "n2_27",
+  "n2_60",
+  "n2_3",
+  "n2_98",
+  "n2_73",
+  "n4_58",
+  "n4_53",
+  "n4_17",
+  "n4_72",
+  "n4_46",
+  "n4_5",
+  "n8_15",
+  "n8_59",
+  "n8_0",
+  "n8_76",
+  "n8_44",
+  "n8_38"
+ ],
+ "n_items": 628,
+ "splits": {
+  "F0": {
+   "n": 150,
+   "acc": 1.0,
+   "acc_all": 1.0,
+   "pred_ftype": {
+    "correct": 150
+   }
+  },
+  "F2a": {
+   "n": 58,
+   "acc": 0.7413793103448276,
+   "acc_all": 0.7413793103448276,
+   "pred_ftype": {
+    "correct": 43,
+    "boundary_break": 15
+   }
+  },
+  "Fabs": {
+   "n": 119,
+   "acc": 0.6554621848739496,
+   "acc_all": 0.6554621848739496,
+   "pred_ftype": {
+    "boundary_break": 41,
+    "correct": 78
+   }
+  },
+  "M0": {
+   "n": 150,
+   "acc": 0.9,
+   "acc_all": 0.9,
+   "pred_ftype": {
+    "correct": 135,
+    "swap_noconv": 15
+   }
+  },
+  "M2": {
+   "n": 151,
+   "acc": 0.3841059602649007,
+   "acc_all": 0.3841059602649007,
+   "acc4": 0.3841059602649007,
+   "bin_unitbreak": 0.7152317880794702,
+   "pred_ftype": {
+    "unitbreak": 7,
+    "correct": 58,
+    "noswap": 18,
+    "swap_noconv": 68
+   }
+  }
+ },
+ "cells": {
+  "F0|k=None|None": {
+   "n": 150,
+   "acc": 1.0,
+   "acc_all": 1.0,
+   "pred_ftype": {
+    "correct": 150
+   }
+  },
+  "F2a|k=2|same": {
+   "n": 9,
+   "acc": 0.7777777777777778,
+   "acc_all": 0.7777777777777778,
+   "pred_ftype": {
+    "correct": 7,
+    "boundary_break": 2
+   }
+  },
+  "F2a|k=4|same": {
+   "n": 22,
+   "acc": 0.7727272727272727,
+   "acc_all": 0.7727272727272727,
+   "pred_ftype": {
+    "correct": 17,
+    "boundary_break": 5
+   }
+  },
+  "F2a|k=8|same": {
+   "n": 27,
+   "acc": 0.7037037037037037,
+   "acc_all": 0.7037037037037037,
+   "pred_ftype": {
+    "boundary_break": 8,
+    "correct": 19
+   }
+  },
+  "Fabs|k=2|new": {
+   "n": 24,
+   "acc": 0.4166666666666667,
+   "acc_all": 0.4166666666666667,
+   "pred_ftype": {
+    "boundary_break": 14,
+    "correct": 10
+   }
+  },
+  "Fabs|k=2|same": {
+   "n": 18,
+   "acc": 0.7222222222222222,
+   "acc_all": 0.7222222222222222,
+   "pred_ftype": {
+    "correct": 13,
+    "boundary_break": 5
+   }
+  },
+  "Fabs|k=4|new": {
+   "n": 15,
+   "acc": 0.5333333333333333,
+   "acc_all": 0.5333333333333333,
+   "pred_ftype": {
+    "boundary_break": 7,
+    "correct": 8
+   }
+  },
+  "Fabs|k=4|same": {
+   "n": 17,
+   "acc": 0.8235294117647058,
+   "acc_all": 0.8235294117647058,
+   "pred_ftype": {
+    "correct": 14,
+    "boundary_break": 3
+   }
+  },
+  "Fabs|k=8|new": {
+   "n": 21,
+   "acc": 0.7142857142857143,
+   "acc_all": 0.7142857142857143,
+   "pred_ftype": {
+    "correct": 15,
+    "boundary_break": 6
+   }
+  },
+  "Fabs|k=8|same": {
+   "n": 24,
+   "acc": 0.75,
+   "acc_all": 0.75,
+   "pred_ftype": {
+    "correct": 18,
+    "boundary_break": 6
+   }
+  },
+  "M0|k=None|None": {
+   "n": 150,
+   "acc": 0.9,
+   "acc_all": 0.9,
+   "pred_ftype": {
+    "correct": 135,
+    "swap_noconv": 15
+   }
+  },
+  "M2|k=2|new": {
+   "n": 25,
+   "acc": 0.32,
+   "acc_all": 0.32,
+   "acc4": 0.32,
+   "bin_unitbreak": 0.6,
+   "pred_ftype": {
+    "unitbreak": 3,
+    "correct": 8,
+    "noswap": 3,
+    "swap_noconv": 11
+   }
+  },
+  "M2|k=2|same": {
+   "n": 21,
+   "acc": 0.3333333333333333,
+   "acc_all": 0.3333333333333333,
+   "acc4": 0.3333333333333333,
+   "bin_unitbreak": 0.6190476190476191,
+   "pred_ftype": {
+    "correct": 7,
+    "noswap": 3,
+    "swap_noconv": 10,
+    "unitbreak": 1
+   }
+  },
+  "M2|k=4|new": {
+   "n": 23,
+   "acc": 0.5217391304347826,
+   "acc_all": 0.5217391304347826,
+   "acc4": 0.5217391304347826,
+   "bin_unitbreak": 0.782608695652174,
+   "pred_ftype": {
+    "noswap": 3,
+    "swap_noconv": 8,
+    "correct": 12
+   }
+  },
+  "M2|k=4|same": {
+   "n": 22,
+   "acc": 0.4090909090909091,
+   "acc_all": 0.4090909090909091,
+   "acc4": 0.4090909090909091,
+   "bin_unitbreak": 0.7272727272727273,
+   "pred_ftype": {
+    "noswap": 4,
+    "correct": 9,
+    "swap_noconv": 9
+   }
+  },
+  "M2|k=8|new": {
+   "n": 29,
+   "acc": 0.3448275862068966,
+   "acc_all": 0.3448275862068966,
+   "acc4": 0.3448275862068966,
+   "bin_unitbreak": 0.7241379310344828,
+   "pred_ftype": {
+    "correct": 10,
+    "noswap": 4,
+    "swap_noconv": 13,
+    "unitbreak": 2
+   }
+  },
+  "M2|k=8|same": {
+   "n": 31,
+   "acc": 0.3870967741935484,
+   "acc_all": 0.3870967741935484,
+   "acc4": 0.3870967741935484,
+   "bin_unitbreak": 0.8064516129032258,
+   "pred_ftype": {
+    "swap_noconv": 17,
+    "correct": 12,
+    "noswap": 1,
+    "unitbreak": 1
+   }
+  }
+ },
+ "wall_sec": 209.5,
+ "gpu": "NVIDIA A40",
+ "exploratory": true
+}

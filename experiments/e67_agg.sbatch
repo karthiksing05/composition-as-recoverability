@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH -p overcap
 #SBATCH -A overcap
-#SBATCH --gres=gpu:1
+#SBATCH --gres=gpu:titan_x:1
 #SBATCH --mem=8G
 #SBATCH -t 00:20:00
 #SBATCH -J e67agg

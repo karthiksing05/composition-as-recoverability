@@ -1,0 +1,206 @@
+{
+ "spec": {
+  "stage": "selection",
+  "arch": "knn",
+  "emb": "none",
+  "regime": "retrieval",
+  "cid": 3,
+  "seed": 1000,
+  "world": "data_final_a1/seed0/val"
+ },
+ "run": "knn_none_retrieval_c3_s1000",
+ "config": {
+  "w": 15,
+  "k": 32,
+  "tau": 0.5,
+  "eps": 0.1,
+  "cid": 3
+ },
+ "params_trainable": 0,
+ "params_total": 0,
+ "datastore_unique_keys": 47698,
+ "wall_sec": 33.7,
+ "splits": {
+  "F0": {
+   "n": 500,
+   "acc": 0.986,
+   "acc_all": 0.986,
+   "pred_ftype": {
+    "correct": 493,
+    "scramble_a": 6,
+    "scramble_b": 1
+   }
+  },
+  "F2a": {
+   "n": 996,
+   "acc": 0.9156626506024096,
+   "acc_all": 0.9156626506024096,
+   "pred_ftype": {
+    "correct": 912,
+    "boundary_break": 84
+   }
+  },
+  "M0": {
+   "n": 500,
+   "acc": 0.836,
+   "acc_all": 0.836,
+   "pred_ftype": {
+    "correct": 418,
+    "swap_noconv": 26,
+    "wrongcopy": 48,
+    "noswap": 8
+   }
+  },
+  "M2": {
+   "n": 2333,
+   "acc": 0.3994856408058294,
+   "acc_all": 0.37591084440634376,
+   "acc4": 0.3994856408058294,
+   "bin_unitbreak": 0.8234033433347621,
+   "pred_ftype": {
+    "wrongcopy": 351,
+    "correct": 877,
+    "swap_noconv": 385,
+    "noswap": 528,
+    "unitbreak": 192
+   }
+  }
+ },
+ "cells": {
+  "F0|k=None|None": {
+   "n": 500,
+   "acc": 0.986,
+   "acc_all": 0.986,
+   "pred_ftype": {
+    "correct": 493,
+    "scramble_a": 6,
+    "scramble_b": 1
+   }
+  },
+  "F2a|k=2|same": {
+   "n": 337,
+   "acc": 0.9198813056379822,
+   "acc_all": 0.9198813056379822,
+   "pred_ftype": {
+    "correct": 310,
+    "boundary_break": 27
+   }
+  },
+  "F2a|k=4|same": {
+   "n": 319,
+   "acc": 0.9153605015673981,
+   "acc_all": 0.9153605015673981,
+   "pred_ftype": {
+    "correct": 292,
+    "boundary_break": 27
+   }
+  },
+  "F2a|k=8|same": {
+   "n": 340,
+   "acc": 0.9117647058823529,
+   "acc_all": 0.9117647058823529,
+   "pred_ftype": {
+    "correct": 310,
+    "boundary_break": 30
+   }
+  },
+  "M0|k=None|None": {
+   "n": 500,
+   "acc": 0.836,
+   "acc_all": 0.836,
+   "pred_ftype": {
+    "correct": 418,
+    "swap_noconv": 26,
+    "wrongcopy": 48,
+    "noswap": 8
+   }
+  },
+  "M2|k=2|new": {
+   "n": 382,
+   "acc": 0.46335078534031415,
+   "acc_all": 0.4214659685863874,
+   "acc4": 0.46335078534031415,
+   "bin_unitbreak": 0.643979057591623,
+   "pred_ftype": {
+    "correct": 161,
+    "swap_noconv": 22,
+    "noswap": 74,
+    "unitbreak": 74,
+    "wrongcopy": 51
+   }
+  },
+  "M2|k=2|same": {
+   "n": 380,
+   "acc": 0.35526315789473684,
+   "acc_all": 0.3526315789473684,
+   "acc4": 0.35526315789473684,
+   "bin_unitbreak": 0.9473684210526315,
+   "pred_ftype": {
+    "wrongcopy": 53,
+    "swap_noconv": 85,
+    "correct": 134,
+    "noswap": 101,
+    "unitbreak": 7
+   }
+  },
+  "M2|k=4|new": {
+   "n": 391,
+   "acc": 0.4629156010230179,
+   "acc_all": 0.4092071611253197,
+   "acc4": 0.4629156010230179,
+   "bin_unitbreak": 0.7212276214833759,
+   "pred_ftype": {
+    "correct": 160,
+    "wrongcopy": 55,
+    "unitbreak": 53,
+    "noswap": 80,
+    "swap_noconv": 43
+   }
+  },
+  "M2|k=4|same": {
+   "n": 395,
+   "acc": 0.30886075949367087,
+   "acc_all": 0.30632911392405066,
+   "acc4": 0.30886075949367087,
+   "bin_unitbreak": 0.9569620253164557,
+   "pred_ftype": {
+    "correct": 121,
+    "swap_noconv": 103,
+    "noswap": 100,
+    "wrongcopy": 67,
+    "unitbreak": 4
+   }
+  },
+  "M2|k=8|new": {
+   "n": 396,
+   "acc": 0.47474747474747475,
+   "acc_all": 0.43434343434343436,
+   "acc4": 0.47474747474747475,
+   "bin_unitbreak": 0.7171717171717171,
+   "pred_ftype": {
+    "correct": 172,
+    "wrongcopy": 59,
+    "swap_noconv": 37,
+    "noswap": 76,
+    "unitbreak": 52
+   }
+  },
+  "M2|k=8|same": {
+   "n": 389,
+   "acc": 0.33161953727506427,
+   "acc_all": 0.33161953727506427,
+   "acc4": 0.33161953727506427,
+   "bin_unitbreak": 0.9537275064267352,
+   "pred_ftype": {
+    "correct": 129,
+    "noswap": 97,
+    "wrongcopy": 66,
+    "swap_noconv": 95,
+    "unitbreak": 2
+   }
+  }
+ },
+ "selection_score": 0.7842870728520597,
+ "world": "data_final_a1/seed0/val",
+ "gpu": "NVIDIA TITAN Xp"
+}

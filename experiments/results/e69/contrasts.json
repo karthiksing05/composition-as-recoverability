@@ -1,0 +1,186 @@
+{
+ "C1": {
+  "stat": "S* - max weak (W0-W6), M2 k4 new",
+  "obs": 0.416,
+  "ci95": [
+   0.388,
+   0.439
+  ],
+  "p": 0.0,
+  "thr": ">= 0.20",
+  "per_system": {
+   "Sstar": 0.989,
+   "W0": 0.261,
+   "W1": 0.0,
+   "W2": 0.491,
+   "W3": 0.573,
+   "W3c": 0.561,
+   "W4": 0.552,
+   "W5": 0.494,
+   "W6": 0.309
+  },
+  "holm_threshold": 0.01,
+  "verdict": "HOLDS"
+ },
+ "C2": {
+  "stat": "S* - max neural (no replay, plain/EWC, both embeddings), M2 k4 new",
+  "obs": 0.25,
+  "ci95": [
+   0.196,
+   0.288
+  ],
+  "p": 0.042,
+  "thr": ">= 0.20",
+  "best_neural_obs": 0.739,
+  "per_system": {
+   "Sstar": 0.989,
+   "llama-frozen-plain": 0.739,
+   "llama-frozen-ewc": 0.731,
+   "llama-trained-plain": 0.716,
+   "llama-trained-ewc": 0.736,
+   "mamba-frozen-plain": 0.604,
+   "mamba-frozen-ewc": 0.584,
+   "mamba-trained-plain": 0.646,
+   "mamba-trained-ewc": 0.605,
+   "lstm-frozen-plain": 0.626,
+   "lstm-frozen-ewc": 0.604,
+   "lstm-trained-plain": 0.646,
+   "lstm-trained-ewc": 0.582,
+   "mlp-frozen-plain": 0.494,
+   "mlp-frozen-ewc": 0.482,
+   "mlp-trained-plain": 0.508,
+   "mlp-trained-ewc": 0.495,
+   "slot-frozen-plain": 0.627,
+   "slot-frozen-ewc": 0.685,
+   "slot-trained-plain": 0.605,
+   "slot-trained-ewc": 0.637
+  },
+  "per_architecture_exploratory": {
+   "llama": {
+    "obs": 0.25,
+    "ci95": [
+     0.196,
+     0.292
+    ],
+    "p": 0.042
+   },
+   "mamba": {
+    "obs": 0.343,
+    "ci95": [
+     0.312,
+     0.375
+    ],
+    "p": 0.0
+   },
+   "lstm": {
+    "obs": 0.343,
+    "ci95": [
+     0.316,
+     0.368
+    ],
+    "p": 0.0
+   },
+   "mlp": {
+    "obs": 0.481,
+    "ci95": [
+     0.455,
+     0.507
+    ],
+    "p": 0.0
+   },
+   "slot": {
+    "obs": 0.304,
+    "ci95": [
+     0.268,
+     0.343
+    ],
+    "p": 0.0
+   }
+  },
+  "holm_threshold": 0.025,
+  "verdict": "inconclusive"
+ },
+ "C3": {
+  "stat": "U: max neural < 0.60 and S* >= 0.90",
+  "max_neural_obs": 0.27,
+  "max_neural_ci95": [
+   0.237,
+   0.304
+  ],
+  "sstar_obs": 0.993,
+  "sstar_ci95": [
+   0.989,
+   0.996
+  ],
+  "p": 0.0,
+  "per_system": {
+   "Sstar": 0.993,
+   "llama-frozen-plain": 0.141,
+   "llama-frozen-ewc": 0.102,
+   "llama-trained-plain": 0.124,
+   "llama-trained-ewc": 0.128,
+   "mamba-frozen-plain": 0.141,
+   "mamba-frozen-ewc": 0.138,
+   "mamba-trained-plain": 0.163,
+   "mamba-trained-ewc": 0.113,
+   "lstm-frozen-plain": 0.132,
+   "lstm-frozen-ewc": 0.127,
+   "lstm-trained-plain": 0.118,
+   "lstm-trained-ewc": 0.154,
+   "mlp-frozen-plain": 0.19,
+   "mlp-frozen-ewc": 0.18,
+   "mlp-trained-plain": 0.27,
+   "mlp-trained-ewc": 0.186,
+   "slot-frozen-plain": 0.178,
+   "slot-frozen-ewc": 0.166,
+   "slot-trained-plain": 0.173,
+   "slot-trained-ewc": 0.181
+  },
+  "holm_threshold": 0.0125,
+  "verdict": "HOLDS"
+ },
+ "C4": {
+  "stat": "E: max neural < 0.60 and S* >= 0.90",
+  "max_neural_obs": 0.34,
+  "max_neural_ci95": [
+   0.319,
+   0.374
+  ],
+  "sstar_obs": 0.997,
+  "sstar_ci95": [
+   0.993,
+   1.0
+  ],
+  "p": 0.0,
+  "per_system": {
+   "Sstar": 0.997,
+   "llama-frozen-plain": 0.11,
+   "llama-frozen-ewc": 0.072,
+   "llama-trained-plain": 0.13,
+   "llama-trained-ewc": 0.021,
+   "mamba-frozen-plain": 0.293,
+   "mamba-frozen-ewc": 0.258,
+   "mamba-trained-plain": 0.34,
+   "mamba-trained-ewc": 0.255,
+   "lstm-frozen-plain": 0.017,
+   "lstm-frozen-ewc": 0.287,
+   "lstm-trained-plain": 0.056,
+   "lstm-trained-ewc": 0.334,
+   "mlp-frozen-plain": 0.001,
+   "mlp-frozen-ewc": 0.0,
+   "mlp-trained-plain": 0.0,
+   "mlp-trained-ewc": 0.0,
+   "slot-frozen-plain": 0.0,
+   "slot-frozen-ewc": 0.0,
+   "slot-trained-plain": 0.0,
+   "slot-trained-ewc": 0.0
+  },
+  "holm_threshold": 0.016666666666666666,
+  "verdict": "HOLDS"
+ },
+ "_meta": {
+  "B": 4000,
+  "alpha": 0.05,
+  "note": "p = bootstrap share on the wrong side of the threshold; C5 pending (TRELLIS held)"
+ }
+}

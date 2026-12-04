@@ -46,8 +46,12 @@ def select():
 
 def plan_scored():
     sel = json.load(open(os.path.join(OUT, "selected.json"), encoding="utf-8"))
-    return [dict(stage="scored", arch=a, emb=e, regime=r, cid=sel[f"{a}|{e}|{r}"]["cid"], seed=s, world=f"data_final_a1/seed{s}")
-            for s in SEEDS for r in REGIMES for e in EMBS for a in ARCHS]
+    out = [dict(stage="scored", arch=a, emb=e, regime=r, cid=sel[f"{a}|{e}|{r}"]["cid"], seed=s, world=f"data_final_a1/seed{s}")
+           for s in SEEDS for r in REGIMES for e in EMBS for a in ARCHS]
+    # Amendment 2 secondary arm: plain regime with the plain-selected config, P3 for 6 epochs ("plain6")
+    out += [dict(stage="scored", arch=a, emb=e, regime="plain6", cid=sel[f"{a}|{e}|plain"]["cid"], seed=s, world=f"data_final_a1/seed{s}")
+            for s in SEEDS for e in EMBS for a in ARCHS]
+    return out
 
 
 if __name__ == "__main__":

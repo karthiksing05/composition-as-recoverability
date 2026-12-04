@@ -167,3 +167,18 @@ pre-amendment data_final was deleted unscored.
   chosen on fit-validation units; success = the edited whole wins a 3-way choice (target, unedited, wrong ground) in both
   directions; controls random subspace, no edit, full replacement.
 - Every run records node and GPU type; contrasts between neural systems are checked for node-type confounds.
+
+## Verdict on C1-C4 (2026-12-04; experiments/e69_stats.py, B = 4000 paired cluster-bootstrap replicates over seeds and
+## chunks; Holm over five with C5 pending and last; results/e69/contrasts.json)
+- C1 HOLDS: S* - max weak (W0-W6) on M2 k4 new-variant = 0.416, 95% CI [0.388, 0.439], p < 1/4000.
+- C2 INCONCLUSIVE: S* - best neural without replay = 0.250, CI [0.196, 0.288], p = 0.042 > Holm 0.025. The best neural
+  system is llama-frozen-plain (0.739); per architecture (exploratory) the gap is llama 0.25, slot 0.30, mamba 0.34,
+  lstm 0.34, mlp 0.48, each p < 0.001 except llama.
+- C3 HOLDS: U, max neural 0.270 [0.237, 0.304] (chance 1/16) vs S* 0.993 [0.989, 0.996].
+- C4 HOLDS as registered: E, max neural 0.340 [0.319, 0.374] vs S* 0.997. Caveat for the write-up: the full-replacement
+  control (exact source state at the edit layer) reaches only 0.0-0.89, and 0 for mlp and slot, so for those two the edit
+  test cannot succeed and their E = 0 is uninformative; for llama, mamba and lstm, E sits at about half of the
+  full-replacement ceiling.
+- Secondary: P3 at 6 epochs (plain6) moves M2 by at most +0.03, so the single pass does not explain the gap. Neural
+  systems often choose the unit-breaking foil when it is offered (M2 correct-vs-unitbreak 0.55-0.82). M2_ret equals M2
+  (M4c ~ 1.0): forgetting of level 1 does not explain M2. Qwen2.5-7B in context (exploratory): M2 0.32-0.38.

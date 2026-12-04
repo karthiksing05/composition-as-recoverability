@@ -11,4 +11,4 @@
 cd /coc/flash10/ksingara3/compositionality-theory/experiments
 export HF_HOME=/coc/flash10/ksingara3/home_cache/huggingface HF_HUB_OFFLINE=1
 i=0
-for w in $WORLDS; do ~/flash/miniconda3/envs/chunks/bin/python e67_qwen.py --world $w --seed $i --tag ${TAG:-}; i=$((i+1)); done
+for w in $WORLDS; do ~/flash/miniconda3/envs/chunks/bin/python e67_qwen.py --world $w --seed $i --tag "${TAG:-}"; i=$((i+1)); done

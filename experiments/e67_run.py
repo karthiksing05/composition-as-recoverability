@@ -5,7 +5,7 @@ Regimes: plain (P1, P2, P3 in sequence, no replay), ewc (Fisher at each phase en
 buffer mixed into each batch; out-of-rules upper bound).  Every phase trains for `epochs` passes over its experiences at batch 128
 (steps = epochs x ceil(N/128), identical across regimes); a fresh AdamW with warmup + cosine per phase.  Stage 'selection' scores only
 F0/F2a/M0/M2 (the selection mean); stage 'scored' scores every split and runs U and E.  Results: results/e67/<stage>/<run>.json (+ items)."""
-import argparse, json, math, os, sys, time, traceback
+import argparse, json, math, os, socket, sys, time, traceback
 import numpy as np
 import torch, torch.nn.functional as F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -57,13 +57,14 @@ def fisher(model, X, n, seed):
     return [f / n / (mean + 1e-30) for f in Fi]
 
 
-def train(model, data, cfg, regime, a, dev, seed, log):
+def train(model, data, cfg, regime, a, dev, seed, log, plain6=False):
     amp = a.amp
     ps = [p for p in model.parameters() if p.requires_grad]
     anchors, stores, stats = [], [], []
     for pi, name in enumerate(PHASES):
         X = data[name].to(dev); N = len(X)
-        steps = a.epochs * math.ceil(N / a.bs)
+        ep = a.epochs_p3 if (name == "P3" and not plain6) else a.epochs      # Amendment 2: P3 one pass (plain6 arm: 6 epochs)
+        steps = ep * math.ceil(N / a.bs)
         if a.max_steps:
             steps = min(steps, a.max_steps)
         opt = torch.optim.AdamW(ps, lr=cfg["lr"], weight_decay=cfg["wd"])
@@ -97,7 +98,7 @@ def train(model, data, cfg, regime, a, dev, seed, log):
             if step % 500 == 0:
                 log(f"{name} step {step}/{steps} loss {float(loss):.3f} pen {pen_last:.3f}")
         torch.cuda.synchronize()
-        stats.append(dict(phase=name, n_exp=N, epochs=a.epochs, steps=steps, batch=a.bs, replay_per_batch=nrep, sec=round(time.time() - t0, 1),
+        stats.append(dict(phase=name, n_exp=N, epochs=ep, steps=steps, batch=a.bs, replay_per_batch=nrep, sec=round(time.time() - t0, 1),
                           steps_per_s=round(steps / (time.time() - t0), 2), final_loss=round(float(np.mean(losses[-50:])), 4), last_ewc_pen=pen_last))
         if pi < len(PHASES) - 1:
             if regime == "ewc":
@@ -119,11 +120,13 @@ def run_one(spec, a, dev, log=print):
     if wd not in _world_cache:
         _world_cache[wd] = ({p: D.load_phase(wd, p) for p in PHASES}, D.load_tests(wd, D.SEL_SPLITS if spec["stage"] == "selection" else None))
     data, tests = _world_cache[wd]
-    cfg = M.get_config(spec["arch"], spec["regime"], spec["cid"])
+    plain6 = spec["regime"] == "plain6"
+    base_reg = "plain" if plain6 else spec["regime"]
+    cfg = M.get_config(spec["arch"], base_reg, spec["cid"])
     model = M.build(spec["arch"], cfg, spec["emb"]).to(dev)
     npar, ntot = M.n_params(model)
     log(rid, "params", npar, "total", ntot, cfg)
-    tr = train(model, data, cfg, spec["regime"], a, dev, spec["seed"], log)
+    tr = train(model, data, cfg, base_reg, a, dev, spec["seed"], log, plain6)
     t_tr = time.time() - t_all; log(f"trained {t_tr:.0f}s")
     model.eval()
     t1 = time.time()
@@ -133,7 +136,7 @@ def run_one(spec, a, dev, log=print):
         rows += D.item_rows(its, sc)
     splits, cells = D.summarize(rows)
     t_score = time.time() - t1; log(f"scored {t_score:.0f}s")
-    res = dict(spec=spec, run=rid, config=cfg, params_trainable=npar, params_total=ntot, phases=tr, epochs_per_phase=a.epochs,
+    res = dict(spec=spec, run=rid, config=cfg, params_trainable=npar, params_total=ntot, phases=tr, epochs_p1_p2=a.epochs, epochs_p3=(a.epochs if plain6 else a.epochs_p3), node=socket.gethostname(), slurm_job=os.environ.get("SLURM_JOB_ID"),
                max_steps_override=a.max_steps, amp_bf16=a.amp, gpu=torch.cuda.get_device_name(0), train_sec=round(t_tr, 1),
                score_sec=round(t_score, 1), splits=splits, cells=cells, selection_score=D.selection_score(splits), world=spec["world"])
     if spec["stage"] != "selection" and not a.no_ue:
@@ -159,7 +162,7 @@ def main():
     ap.add_argument("--cid", type=int, default=0); ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--world", default="data_final_a1/seed0"); ap.add_argument("--stage", default="check")
     ap.add_argument("--manifest", default=""); ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshards", type=int, default=1)
-    ap.add_argument("--epochs", type=int, default=6); ap.add_argument("--bs", type=int, default=128)
+    ap.add_argument("--epochs", type=int, default=6); ap.add_argument("--epochs_p3", type=int, default=1); ap.add_argument("--bs", type=int, default=128)
     ap.add_argument("--max_steps", type=int, default=0, help="truncate each phase (pipeline check only)")
     ap.add_argument("--fisher_n", type=int, default=256); ap.add_argument("--buffer_cap", type=int, default=5000)
     ap.add_argument("--das_steps", type=int, default=200); ap.add_argument("--no_ue", action="store_true"); ap.add_argument("--force", action="store_true")

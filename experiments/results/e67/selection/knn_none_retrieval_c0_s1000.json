@@ -1,0 +1,204 @@
+{
+ "spec": {
+  "stage": "selection",
+  "arch": "knn",
+  "emb": "none",
+  "regime": "retrieval",
+  "cid": 0,
+  "seed": 1000,
+  "world": "data_final_a1/seed0/val"
+ },
+ "run": "knn_none_retrieval_c0_s1000",
+ "config": {
+  "w": 3,
+  "k": 32,
+  "tau": 0.5,
+  "eps": 0.1,
+  "cid": 0
+ },
+ "params_trainable": 0,
+ "params_total": 0,
+ "datastore_unique_keys": 27445,
+ "wall_sec": 17.1,
+ "splits": {
+  "F0": {
+   "n": 500,
+   "acc": 0.988,
+   "acc_all": 0.988,
+   "pred_ftype": {
+    "correct": 494,
+    "scramble_a": 6
+   }
+  },
+  "F2a": {
+   "n": 996,
+   "acc": 0.9779116465863453,
+   "acc_all": 0.9779116465863453,
+   "pred_ftype": {
+    "correct": 974,
+    "boundary_break": 22
+   }
+  },
+  "M0": {
+   "n": 500,
+   "acc": 0.478,
+   "acc_all": 0.478,
+   "pred_ftype": {
+    "swap_noconv": 224,
+    "wrongcopy": 21,
+    "correct": 239,
+    "noswap": 16
+   }
+  },
+  "M2": {
+   "n": 2333,
+   "acc": 0.264466352336048,
+   "acc_all": 0.2498928418345478,
+   "acc4": 0.264466352336048,
+   "bin_unitbreak": 0.6879554222031719,
+   "pred_ftype": {
+    "wrongcopy": 236,
+    "swap_noconv": 704,
+    "unitbreak": 180,
+    "correct": 583,
+    "noswap": 630
+   }
+  }
+ },
+ "cells": {
+  "F0|k=None|None": {
+   "n": 500,
+   "acc": 0.988,
+   "acc_all": 0.988,
+   "pred_ftype": {
+    "correct": 494,
+    "scramble_a": 6
+   }
+  },
+  "F2a|k=2|same": {
+   "n": 337,
+   "acc": 0.9703264094955489,
+   "acc_all": 0.9703264094955489,
+   "pred_ftype": {
+    "correct": 327,
+    "boundary_break": 10
+   }
+  },
+  "F2a|k=4|same": {
+   "n": 319,
+   "acc": 0.9811912225705329,
+   "acc_all": 0.9811912225705329,
+   "pred_ftype": {
+    "correct": 313,
+    "boundary_break": 6
+   }
+  },
+  "F2a|k=8|same": {
+   "n": 340,
+   "acc": 0.9823529411764705,
+   "acc_all": 0.9823529411764705,
+   "pred_ftype": {
+    "correct": 334,
+    "boundary_break": 6
+   }
+  },
+  "M0|k=None|None": {
+   "n": 500,
+   "acc": 0.478,
+   "acc_all": 0.478,
+   "pred_ftype": {
+    "swap_noconv": 224,
+    "wrongcopy": 21,
+    "correct": 239,
+    "noswap": 16
+   }
+  },
+  "M2|k=2|new": {
+   "n": 382,
+   "acc": 0.28534031413612565,
+   "acc_all": 0.25392670157068065,
+   "acc4": 0.28534031413612565,
+   "bin_unitbreak": 0.6596858638743456,
+   "pred_ftype": {
+    "swap_noconv": 140,
+    "unitbreak": 47,
+    "correct": 97,
+    "noswap": 52,
+    "wrongcopy": 46
+   }
+  },
+  "M2|k=2|same": {
+   "n": 380,
+   "acc": 0.2131578947368421,
+   "acc_all": 0.21052631578947367,
+   "acc4": 0.2131578947368421,
+   "bin_unitbreak": 0.6657894736842105,
+   "pred_ftype": {
+    "wrongcopy": 37,
+    "correct": 80,
+    "swap_noconv": 103,
+    "noswap": 146,
+    "unitbreak": 14
+   }
+  },
+  "M2|k=4|new": {
+   "n": 391,
+   "acc": 0.3171355498721228,
+   "acc_all": 0.29411764705882354,
+   "acc4": 0.3171355498721228,
+   "bin_unitbreak": 0.690537084398977,
+   "pred_ftype": {
+    "correct": 115,
+    "noswap": 63,
+    "swap_noconv": 112,
+    "unitbreak": 40,
+    "wrongcopy": 61
+   }
+  },
+  "M2|k=4|same": {
+   "n": 395,
+   "acc": 0.20506329113924052,
+   "acc_all": 0.20506329113924052,
+   "acc4": 0.20506329113924052,
+   "bin_unitbreak": 0.6683544303797468,
+   "pred_ftype": {
+    "noswap": 164,
+    "swap_noconv": 109,
+    "correct": 81,
+    "wrongcopy": 21,
+    "unitbreak": 20
+   }
+  },
+  "M2|k=8|new": {
+   "n": 396,
+   "acc": 0.31565656565656564,
+   "acc_all": 0.2904040404040404,
+   "acc4": 0.31565656565656564,
+   "bin_unitbreak": 0.7196969696969697,
+   "pred_ftype": {
+    "swap_noconv": 134,
+    "wrongcopy": 54,
+    "noswap": 45,
+    "correct": 115,
+    "unitbreak": 48
+   }
+  },
+  "M2|k=8|same": {
+   "n": 389,
+   "acc": 0.2493573264781491,
+   "acc_all": 0.2442159383033419,
+   "acc4": 0.2493573264781491,
+   "bin_unitbreak": 0.7223650385604113,
+   "pred_ftype": {
+    "noswap": 160,
+    "wrongcopy": 17,
+    "correct": 95,
+    "swap_noconv": 106,
+    "unitbreak": 11
+   }
+  }
+ },
+ "selection_score": 0.6770944997305983,
+ "world": "data_final_a1/seed0/val",
+ "gpu": "NVIDIA TITAN Xp"
+}
