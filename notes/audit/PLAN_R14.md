@@ -48,3 +48,13 @@ most 1 does. Exploratory analyses are labelled as such.
 
 Common rules as PLAN_R13: compute nodes only (overcap, exclude list), no python on the login node, register before
 running, no seed or system dropped after scoring, spot-check agent numbers, one node type per compared contrast.
+
+## Amendment 1 (2026-12-04, before any gemma-2-2b-it run; gemma-2-2b / Lumina already scored: P64a fails)
+The cached google/gemma-2-2b-it holds config.json only, and the checkpoint is gated, so it is not downloaded. The SANA
+encoder is instead the text encoder bundled with Efficient-Large-Model/Sana_1600M_1024px_diffusers (snapshot ac0da2ff;
+text_encoder/ config `_name_or_path: google/gemma-2-2b-it`, identical hyperparameters; tokenizer/ from the same
+snapshot). This is the state SANA's denoiser reads, so it serves the hypothesis directly; identity with Google's release
+is not verified and is not needed for the claim. The bundle is a Gemma2Model without an LM head; answers use the tied
+input embeddings as the output head (Gemma-2 ties them). Sanity check before scoring: no weights other than lm_head
+newly initialized, and canonical accuracy reported as is. Predictions, thresholds and the overall verdict rule are
+unchanged; with the Lumina pair unscorable, "supported" now needs all 3 remaining pairs.
