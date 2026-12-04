@@ -37,7 +37,7 @@ The first claim holds with $u_i = \pi_i$ in Definition~\ref{def:recoverable}. Fo
 \end{proof}
 
 \noindent
-The first claim concerns the state the procedure reads, which in a language model is the state at the end of the question. It says nothing about a fixed class that excludes the procedure, such as linear probes of a state that a nonlinear decoder reads, and Appendix Definition~\ref{def:informative} also asks the part vector to be informative.
+Recoverability locates parts and does not show that the system uses them. The first claim concerns the state the procedure reads, which in a language model is the state at the end of the question. It says nothing about a fixed class that excludes the procedure, such as linear probes of a state that a nonlinear decoder reads, and Appendix Definition~\ref{def:informative} also asks the part vector to be informative.
 
 \begin{proposition}[Non-identifiability of linear blends]
 \label{prop:fiber}
@@ -109,7 +109,7 @@ Let $g(x_1, \ldots, x_k) = c + \sum_i B_i e(x_i)$ with $B = [B_1 \cdots B_k]$ of
 \end{proof}
 
 \noindent
-The proposition restates the unbinding property of tensor-product representations \citep{smolensky1990} for any relation with shared role codes, and the residual $\delta$ plays the role of the reconstruction error of a tensor-product decomposition network \citep{mccoy2019}. The code swaps of Section~\ref{sec:states} test separately whether a system uses that information when it acts.
+The proposition restates the unbinding property of tensor-product representations \citep{smolensky1990} for any relation with shared role codes, and the residual $\delta$ plays the role of the reconstruction error of a tensor-product decomposition network \citep{mccoy2019}. The code swaps of Section~\ref{sec:states} transplant parts to test whether a system uses that information when it acts.
 
 \begin{proposition}[Approximate unbinding]
 \label{prop:approx}

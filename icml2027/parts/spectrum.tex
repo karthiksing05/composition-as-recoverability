@@ -19,12 +19,12 @@
     Vector-symbolic architectures \citep{plate1995,gayler2006,kanerva2009} & Unbinding and clean-up against a vocabulary & Weak; strong while width holds every part \\
     \addlinespace
     Reverse compositionality \citep{fodor2002} & Understanding a whole requires its parts & Strong \\
-    Functional compositionality \citep{vangelder1990} & General procedures build and decompose & Strong \\
-    Context-dependent constituents \citep{smolensky1988} & Parts return through codes that change with context & Strong without shared codes \\
-    Decodable factors \citep{montero2021} & A probe recovers what the decoder fails to combine & Strong state, weak decoder \\
-    Mechanistic tests \citep{lepori2023,geiger2021,geiger2024das,mccoy2019} & Maps from states to parts & Strong once the map is fixed and scored on new parts \\
-    Sparse dictionary features \citep{cunningham2023sparse,bricken2023monosemanticity,park2024linear} & Features add linearly and carry no roles & Strong in parts, blend in roles \\
-    Object-centric slots \citep{locatello2020slot} & Exchangeable slots lose roles & Strong in parts, blend in roles \\
+    Functional compositionality \citep{vangelder1990} & General procedures build and decompose & Weak: decomposition by a procedure \\
+    Context-dependent constituents \citep{smolensky1988} & Parts return through codes that change with context & Weak: no site fixed in advance serves every context \\
+    Decodable factors \citep{montero2021} & A probe recovers what the decoder fails to combine & State keeps parts, weak decoder \\
+    Mechanistic tests \citep{lepori2023,geiger2021,geiger2024das,mccoy2019} & Maps from states to parts, interchange of states & Strong once the site is fixed by the role and scored on new parts \\
+    Sparse dictionary features \citep{cunningham2023sparse,bricken2023monosemanticity,park2024linear} & Features add linearly and carry no roles & Parts kept, roles blended \\
+    Object-centric slots \citep{locatello2020slot} & Exchangeable slots lose roles & Parts kept, roles blended \\
     \addlinespace
     Tensor-product representations \citep{smolensky1990} & Independent role vectors, linear unbinding & Shared role codes \\
     Disentanglement, additive decoders \citep{bengio2013,lachapelle2023,wiedemer2024} & One coordinate block or sum term per factor & Shared role codes \\
@@ -33,7 +33,7 @@
     \addlinespace
     Classical constituent structure \citep{fodor1988} & Constituents appear in every whole & Explicit copies \\
     \addlinespace
-    Probes \citep{belinkov2022,hewitt2019}, recodings \citep{zadrozny1994} & No fixed probe, or no new parts & Outside; every injective system passes \\
+    Probes \citep{belinkov2022,hewitt2019}, recodings \citep{zadrozny1994} & No site fixed in advance, or no new parts & Outside; every injective system passes \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -43,36 +43,37 @@ We place twenty-two accounts on one spectrum, ordered by the capabilities each a
 \subsection{Five sets of capabilities}
 \label{app:sets}
 
-A \emph{blend} keeps no decomposition in roles. \emph{Weak compositionality} acts correctly on new combinations of training parts. \emph{Strong compositionality} further asks a linear probe, fixed in advance, to return every part in every role for parts new to it (Definition~\ref{def:decomp}). \emph{Shared role codes} further give each part one vector that changes only with its role (Definition~\ref{def:factor}), and \emph{explicit copies} make that vector the part itself \citep{fodor1988}. In our tests, explicit copies add a form without adding a capability, because the concatenation reference already reaches $\kappa = 1$.
+A \emph{blend} keeps no decomposition in roles. \emph{Weak compositionality} acts correctly on new combinations of training parts. \emph{Strong compositionality} further asks transplants at a site fixed by the role to succeed for parts new to every fitted procedure (Definition~\ref{def:decomp}). \emph{Shared role codes} further give each part one vector that changes only with its role (Definition~\ref{def:factor}), and \emph{explicit copies} make that vector the part itself \citep{fodor1988}. Explicit copies add a form without a capability in our tests.
 
-\textbf{Placing a new account.} Five conditions, checked in order, place any account. (a) An account that scores no decomposition of the whole sits in the weak set when it scores outputs on new combinations and in the blend set when it composes parts without marking roles. (b) An account whose decomposer sees only training parts is weak, because a lookup passes. (c) An account with no probe class fixed in advance lies outside the spectrum, and one with a fixed class is strong. (d) An account whose role codes share one vector per part, with $\delta \approx 0$, asks for shared role codes. (e) An account whose whole tokens each constituent explicitly asks for explicit copies. Split verdicts such as ``weak in parts, blend in roles'' arise when an account meets different conditions for parts and for roles. Of the five tests of \citet{hupkes2020}, systematicity falls in the weak set, productivity maps to nesting in the strong set, substitutivity maps to the converse-paraphrase test, and localism and overgeneralisation are behavioral tests outside the spectrum.
+\textbf{Placing a new account.} Five conditions, checked in order, place any account. (a) An account that scores no decomposition of the whole sits in the weak set when it scores outputs on new combinations and in the blend set when it composes parts without marking roles. (b) An account whose decomposer sees only training parts is weak, because a lookup passes. (c) An account with no site fixed in advance lies outside the spectrum, and one that writes a part's state at a fixed site and reads the system's own output is strong. (d) An account whose role codes share one vector per part, with $\delta \approx 0$, asks for shared role codes. (e) An account whose whole tokens each constituent explicitly asks for explicit copies. Split verdicts such as ``weak in parts, blend in roles'' arise when an account meets different conditions for parts and for roles. Of the tests of \citet{hupkes2020}, systematicity is weak, productivity maps to nesting in the strong set, substitutivity maps to the converse-paraphrase test, and localism and overgeneralisation lie outside the spectrum.
 
 \subsection{Modern tests and methods}
 \label{app:modern}
 
 \begin{table}[t]
-  \caption{\textbf{Behavioral test families score the weak form, and mechanistic tests can reach the strong form.} Each row gives what the family scores, what it cannot see and the change that would test the strong form.}
+  \caption{\textbf{Behavioral test families score the weak form, and mechanistic tests can reach the strong form.} Each row gives what the family scores, what it cannot see and the transplant that would test the strong form.}
   \label{tab:modern}
   \centering\small
   \begin{tabularx}{\linewidth}{@{}P{0.21\linewidth}YYY@{}}
     \toprule
     Family & Scores & Cannot see & Strong version \\
     \midrule
-    Generalization benchmarks (SCAN, COGS, CFQ, SLOG) & Outputs on new combinations & Whether the state keeps each primitive & Probe each role on new primitives \\
-    Vision--language benchmarks (Winoground, ARO) & Matching against swapped roles & Places inside the encoder & Probe the patch states \\
-    Text-to-image evaluation (T2I-CompBench, GenEval) & Detected objects, attributes, places & The stage of the chain that loses a part & Probe the denoiser's state \\
+    Generalization benchmarks (SCAN, COGS, CFQ, SLOG) & Outputs on new combinations & Whether the system uses each primitive as a part & Transplant each role on new primitives \\
+    Vision--language benchmarks (Winoground, ARO) & Matching against swapped roles & Places inside the encoder & Transplant at the patch states \\
+    Text-to-image evaluation (T2I-CompBench, GenEval) & Detected objects, attributes, places & The stage of the chain that loses a part & Transplant in the denoiser state \\
     Composable diffusion (a composition method) & Presence of each concept & Roles, which a symmetric sum never marks & Tie each concept to a role \\
-    Reasoning tests (compositionality gap) & Answers chaining two facts & Whether the intermediate state holds both & Probe and patch it \\
-    Mechanistic tests (subnetworks, interventions) & Maps from states to parts & Parts new to the map & Fix the map class and score new parts \\
+    Reasoning tests (compositionality gap) & Answers chaining two facts & Whether the intermediate state holds both & Transplant the bridge entity \\
+    Mechanistic tests (subnetworks, interventions) & Maps from states to parts & Parts new to the map & Fix the site by role and score new parts \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Behavioral tests score the outputs of a system's own procedure, so a lookup over the training vocabulary passes them (Lemma~\ref{lem:lookup}) and a failure cannot say whether the system lost a part or failed to read it. SCAN and COGS \citep{lake2018,kim2020cogs,keysers2020,li2023slog} score weak compositionality even in their new-role splits, because a known part in a new role is a new combination. Winoground and ARO read a pooled embedding \citep{thrush2022winoground,yuksekgonul2023}, and the bag-of-words verdict describes that embedding while the patch states keep the places (Appendix~\ref{app:images}); other work locates the loss in the text encoder, in spatial relations or in the benchmarks \citep{kamath2023textenc,kamath2023whatsup,lewis2024clip,hsieh2023sugarcrepe}. Text-to-image scores describe the end of a chain from text encoder through denoiser to detector \citep{huang2023t2i,ghosh2023geneval,conwell2022,rassin2022}, which Appendix~\ref{app:diffusion} follows stage by stage. Energy terms that bind each concept to a relation \citep{liu2021relations} give a counterpart to composable diffusion that marks roles, and \citet{park2024hidden} find that models acquire a combination before prompting reveals it, a gap between hidden ability and behavior that our hypothesis predicts. In reasoning tests, \citet{press2023} find a compositionality gap that stays roughly constant with scale, and probing the bridge entity takes a step toward the strong version \citep{yang2024latent,biran2024hopping}. Mechanistic methods \citep{lepori2023,geiger2021,geiger2024das,mccoy2019,feng2024} become tests of strong compositionality once they fix the kind of map in advance (Lemma~\ref{lem:psi}).
 
-\textbf{Modern systems bind roles to position.} Parts sit in slots set by order of mention in sentence states (Section~\ref{app:origins}) and by absolute location in image and denoiser states (Appendix~\ref{app:images}), while generation takes its layout from the noise seed and the nouns (Appendix~\ref{app:diffusion}). We therefore place each system as a pair, strong by position and short of strong by meaning (Table~\ref{tab:tested}).
+Behavioral tests score the outputs of a system's own procedure, so a lookup over the training vocabulary passes them (Lemma~\ref{lem:lookup}) and a failure cannot say whether the system lost a part or failed to read it. SCAN and COGS \citep{lake2018,kim2020cogs,keysers2020,li2023slog} score the weak form even in their new-role splits, because a known part in a new role is a new combination. Winoground and ARO read a pooled embedding \citep{thrush2022winoground,yuksekgonul2023}, and its bag-of-words verdict leaves the patch states, which keep the places, unscored (Appendix~\ref{app:images}); other work locates the loss in the text encoder, spatial relations or the benchmarks \citep{kamath2023textenc,kamath2023whatsup,lewis2024clip,hsieh2023sugarcrepe}. Text-to-image scores describe the end of a chain from text encoder through denoiser to detector \citep{huang2023t2i,ghosh2023geneval,conwell2022,rassin2022}. Energy terms \citep{liu2021relations} mark roles where composable diffusion does not, and models acquire a combination before prompting reveals it \citep{park2024hidden}. The compositionality gap in reasoning stays roughly constant with scale \citep{press2023}, and probing the bridge entity approaches the strong form \citep{yang2024latent,biran2024hopping}. Interventions \citep{lepori2023,geiger2021,geiger2024das,mccoy2019,feng2024} test the strong form once the role fixes the site in advance, because an unrestricted map makes every injective relation separable (Lemma~\ref{lem:psi}).
+
+\textbf{Modern systems bind roles to position.} Parts sit in slots set by order of mention in sentence states (Section~\ref{app:origins}) and by absolute location in image and denoiser states (Appendix~\ref{app:images}), while generation takes its layout from the noise seed and the nouns (Appendix~\ref{app:diffusion}). We place each system as a pair, strong by position and short of strong by meaning (Table~\ref{tab:tested}).
 
 \subsection{A claim should name the capabilities it tests}
 \label{app:claims}
 
-A claim of weak compositionality scores the system's own procedure on new combinations. A claim of strong compositionality states its probe, part vectors and new parts, and a claim of shared role codes also reports the role residual $\delta$.
+A claim of weak compositionality scores the system's own procedure on new combinations. A claim of strong compositionality states its transplant site, part states and new parts, and a claim of shared role codes also reports the role residual $\delta$.

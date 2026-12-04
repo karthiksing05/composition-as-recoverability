@@ -160,8 +160,8 @@ Current benchmarks score a system's own outputs on wholes built from training pa
 \label{sec:results}
 \label{sec:anthology}
 
-\newcommand{\RTHREELM}{In language models 23 of 27 cells hit. All 18 cells of the two fixed operators hit, because every class predicts their failure; the informative cells are edits through the noun chosen by meaning, which reach 0.62--0.83 in the six read-time routers and 0.17--0.29 in the three positional binders, a separation without overlap that the registered pass bar of 0.80 cut through (two of six routers pass). Over all 37 cells the test scores 28 (76\%), between the bars for support (80\%) and failure (60\%), and no class fails on a majority of its cells. Two runs deviate from the protocol: the falsifier script, written for an earlier experiment, skips edits for every Pythia model, so we ran Pythia-6.9b again with edits switched on and nothing else changed; and one Flan-T5-XL seed drops the items whose noun tokens do not align between source and target sentences.}
-\newcommand{\RTHREEROWS}{Llama-3.1-8B & routing & slot1 / probe / oracle & fail / fail / pass & 0.00 / 0.00 / 0.83 & yes / yes / yes \\ Mistral-7B & routing & slot1 / probe / oracle & fail / fail / pass & 0.00 / 0.00 / 0.78 & yes / yes / no \\ Qwen2.5-7B & routing & slot1 / probe / oracle & fail / fail / pass & 0.00 / 0.00 / 0.73 & yes / yes / no \\ OLMo-2 13B & routing & slot1 / probe / oracle & fail / fail / pass & 0.00 / 0.00 / 0.82 & yes / yes / yes \\ LLaDA-8B & routing & slot1 / probe / oracle & fail / fail / pass & 0.00 / 0.00 / 0.77 & yes / yes / no \\ Flan-T5-XL & routing & slot1 / probe / oracle & fail / fail / pass & 0.00 / 0.00 / 0.62 & yes / yes / no \\ Pythia-6.9b & positional & slot1 / probe / oracle & fail / fail / fail & 0.00 / 0.00 / 0.29 & yes / yes / yes \\ GPT-2 large & positional & slot1 / probe / oracle & fail / fail / fail & 0.00 / 0.00 / 0.17 & yes / yes / yes \\ Mamba-2.8b & positional & slot1 / probe / oracle & fail / fail / fail & 0.00 / 0.00 / 0.17 & yes / yes / yes \\}
+\newcommand{\RTHREELM}{In language models 23 of 27 cells hit. All 18 cells of the two sites fixed in advance hit, because every class predicts their failure; the informative cells are transplants at the noun that a parser picks by meaning, which reach 0.62--0.83 in the six read-time routers and 0.17--0.29 in the three positional binders, a separation without overlap that the registered pass bar of 0.80 cut through (two of six routers pass). Over all 37 cells the test scores 28 (76\%), between the bars for support (80\%) and failure (60\%), and no class fails on a majority of its cells. Two runs deviate from the protocol: the transplant script, written for an earlier experiment, skips transplants for every Pythia model, so we ran Pythia-6.9b again with transplants switched on and nothing else changed; and one Flan-T5-XL seed drops the items whose noun tokens do not align between source and target sentences.}
+\newcommand{\RTHREEROWS}{Llama-3.1-8B & routing & first noun / probe / parser & fail / fail / pass & 0.00 / 0.00 / 0.83 & yes / yes / yes \\ Mistral-7B & routing & first noun / probe / parser & fail / fail / pass & 0.00 / 0.00 / 0.78 & yes / yes / no \\ Qwen2.5-7B & routing & first noun / probe / parser & fail / fail / pass & 0.00 / 0.00 / 0.73 & yes / yes / no \\ OLMo-2 13B & routing & first noun / probe / parser & fail / fail / pass & 0.00 / 0.00 / 0.82 & yes / yes / yes \\ LLaDA-8B & routing & first noun / probe / parser & fail / fail / pass & 0.00 / 0.00 / 0.77 & yes / yes / no \\ Flan-T5-XL & routing & first noun / probe / parser & fail / fail / pass & 0.00 / 0.00 / 0.62 & yes / yes / no \\ Pythia-6.9b & positional & first noun / probe / parser & fail / fail / fail & 0.00 / 0.00 / 0.29 & yes / yes / yes \\ GPT-2 large & positional & first noun / probe / parser & fail / fail / fail & 0.00 / 0.00 / 0.17 & yes / yes / yes \\ Mamba-2.8b & positional & first noun / probe / parser & fail / fail / fail & 0.00 / 0.00 / 0.17 & yes / yes / yes \\}
 \newcommand{\LMEDITB}{fails; by meaning 0.17--0.29}\newcommand{\LMEDITR}{others 0.60--0.83}\newcommand{\LMEDITC}{fails; by meaning 0.77, 0.62}\newcommand{\MAMBASENT}{The state-space model Mamba-2.8b binds the same way and names the second-mentioned noun to both role questions (converse answers 0.53, period transfer 0.15; Appendix~\ref{app:r13}).}\newcommand{\PREDLM}{In language models 23 of 27 cells hit, 28 of 37 overall (76\%), between the registered bars of 60\% and 80\%. Most hits are failed edits by fixed operators, which every class predicts; the informative edits, through the noun chosen by meaning, separate the classes without overlap (0.62--0.83 in six routers, 0.17--0.29 in three positional binders), although the 0.80 pass bar cut through the routers. A parser that hands a model its roles thus repairs an edit in a router and leaves a positional binder failing.}% R13: filled when E62 and E60 report
 \begin{table*}[t]
   \caption{\textbf{Four inductive biases, placed by one battery.} Where parts are kept: transfer of a role readout fitted on canonical wholes to wholes that move the position (converse sentences, moved photographs), or, for language models, swap displacements across phrasings against a constructed copy by position (0.49). Combination: $\kappa$ or role specificity (RS; 0 for a sum, 1 for a concatenation). Behavior: the system's own output on wholes that move the position. Transplant: a new part written into the figure role in both phrasings with the other role kept, at a site fixed in advance, or (``by meaning'') at the noun that a parser outside the model picks by meaning. OLMo-2 13B lacks the swap score. Every value is on parts new to every fitted procedure; ranges span the systems in a row (Appendices~\ref{app:results} and~\ref{app:r13}).}
@@ -227,7 +227,7 @@ Asked which object is on top in ``a cake on a plate'' and in ``a plate under a c
 
 \textbf{The question builds the role.} At the question the asked role transfers at 0.81--0.98 in phi-4 and Qwen3-8B, and patching the question state from a source with the opposite figure flips the answer on 0.80--0.99 of pairs at three quarters of the depth (Figure~\ref{fig:both}c,d).
 
-\textbf{Transplants need a parser.} Writing a new noun at the first-mentioned position changes the figure of canonical sentences and the ground of converse ones, so every site fixed in advance fails in both phrasings. Only writing at the noun that the meaning picks, a choice made by a parser outside the model, puts the new noun in the figure role in both phrasings: 0.97--1.00 in phi-4, Qwen3-8B and OLMo-2 7B, and 0.62--0.83 in the other six models (Appendix~\ref{app:falsifier}).
+\textbf{Transplants need a parser.} Writing a new noun at the first-mentioned position changes the figure of canonical sentences and the ground of converse ones, so no site fixed in advance passes in both phrasings. Only writing at the noun that the meaning picks, a choice made by a parser outside the model, puts the new noun in the figure role in both phrasings: 0.97--1.00 in phi-4 and Qwen3-8B, 0.60 and 0.81 in OLMo-2 7B, whose unedited answers reach only 0.62 and 0.82, and 0.62--0.83 in the other six models (Appendix~\ref{app:falsifier}).
 
 \subsection{Explicit Role Structure Passes}
 \label{sec:states}
@@ -290,44 +290,27 @@ We used a large language model assistant (Claude, Anthropic) throughout this pro
 \input{parts/cases}
 
 \clearpage
-\section{Related Work and Limitations in Full}
-\label{app:related}
-\input{parts/figintro}
-\input{parts/related}
-\subsection{Limitations in Full}
-\label{app:limits}
-\input{parts/limits}
-
-\section{Formal Results}
-\label{app:proofs}
-\input{parts/appendix_orig_proofs}
-
-\section{Additional Definitions and Results}
-\label{app:defs}
-\label{app:extra}
-\input{parts/appendix_orig_defs}
-
 \section{Setup and Protocol in Full}
 \label{app:setup}
 \label{app:protocol}
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.58\textwidth]{fig_protocol.pdf}
-  \caption{\textbf{One protocol reads the same new parts through three procedures.} \textbf{a.} We split the parts before fitting anything (1). The system encodes wholes of two parts (2, 3), and linear probes fitted on the probe's training parts return each role's part from the state, with error $\varepsilon$ on new parts (4). The same steps, run on the concatenation and on the sum of the same part vectors, calibrate $\varepsilon$ into recoverability $\kappa$ (5). \textbf{b.} A \emph{broad probe} trained on many parts measures the representation, a \emph{vocabulary probe} trained on the system's training parts stands in for a typical probe, and the system's own output measures behavior. \textbf{c.} A converse paraphrase keeps the figure and reverses the order of mention. In every figure, orange marks the system's own output, blue a probe of its state, green a procedure that reads through the state, grey a control and red a blend or an answer by word order.}
+  \caption{\textbf{The probe protocol, which locates the parts in a state.} \textbf{a.} We split the parts before fitting anything (1). The system encodes wholes of two parts (2, 3), and linear probes fitted on the probe's training parts return each role's part from the state, with error $\varepsilon$ on new parts (4). The same steps, run on the concatenation and on the sum of the same part vectors, calibrate $\varepsilon$ into recoverability $\kappa$ (5). \textbf{b.} A \emph{broad probe} trained on many parts measures the representation, a \emph{vocabulary probe} trained on the system's training parts stands in for a typical probe, and the system's own output measures behavior. \textbf{c.} A converse paraphrase keeps the figure and reverses the order of mention. In every figure, orange marks the system's own output, blue a probe of its state, green a procedure that reads through the state, grey a control and red a blend or an answer by word order.}
   \label{fig:protocol}
 \end{figure*}
+\input{parts/setup}
 \subsection{Capabilities}
 The harder capabilities on the spectrum all start from a whole and need its parts back (Table~\ref{tab:capabilities}).
 \input{parts/capabilities}
 \subsection{Calibration on Toy Operators}
 \label{app:calibration}
 \input{parts/calibration}
-\input{parts/setup}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.6\textwidth]{fig_ladder.pdf}
-  \caption{\textbf{Four profiles of compositionality.} Below the diagonal, behavior lags a decomposing state (toy and image systems); on it, state and behavior agree (phi-4 at the question); above it, behavior outruns the probe (OLMo-2 7B); near the origin, a blend (Pythia, GPT-2). Each system is scored on parts new to the probe, by a linear probe of its state (horizontal) and by its own output (vertical), on one scale per system: $R^2$ for glyphs and trees; $\kappa$ against $2a - 1$ for image and diffusion systems at fixed places (0 for a blend or chance); role transfer against $2a - 1$ for language models, both the share of converse sentences handled by meaning (0 for word order). A new decoder lifts glyph behavior (green); the blue arrow marks the best probe at other layers for OLMo-2 7B.}
+  \caption{\textbf{Where a state keeps its parts, against what the system's outputs do.} Below the diagonal, behavior lags a state that keeps the parts (toy and image systems); on it, state and behavior agree (phi-4 at the question); above it, behavior outruns the probe (OLMo-2 7B); near the origin, a blend (Pythia, GPT-2). Each system is scored on parts new to the probe, by a linear probe of its state (horizontal) and by its own output (vertical), on one scale per system: $R^2$ for glyphs and trees; $\kappa$ against $2a - 1$ for image and diffusion systems at fixed places (0 for a blend or chance); role transfer against $2a - 1$ for language models, both the share of converse sentences handled by meaning (0 for word order). A new decoder lifts glyph behavior (green); the blue arrow marks the best probe at other layers for OLMo-2 7B.}
   \label{fig:ladder}
 \end{figure}
 
@@ -338,13 +321,21 @@ The harder capabilities on the spectrum all start from a whole and need its part
   \label{fig:strong}
 \end{figure*}
 
+\section{Results in Full}
+\label{app:results}
+\input{parts/results}
+
 \section{The Registered Class Test}
 \label{app:r13}
 \input{parts/r13}
 
-\section{Results in Full}
-\label{app:results}
-\input{parts/results}
+\section{Definitions and Formal Results}
+\label{app:defs}
+\label{app:extra}
+\input{parts/appendix_orig_defs}
+\subsection{Formal results}
+\label{app:proofs}
+\input{parts/appendix_orig_proofs}
 
 \section{The Spectrum in Full}
 \label{app:spectrum}
@@ -374,5 +365,13 @@ The harder capabilities on the spectrum all start from a whole and need its part
   \end{tabularx}
 \end{table}
 \input{parts/spectrum}
+
+\section{Related Work and Limitations in Full}
+\label{app:related}
+\input{parts/figintro}
+\input{parts/related}
+\subsection{Limitations in Full}
+\label{app:limits}
+\input{parts/limits}
 
 \end{document}
