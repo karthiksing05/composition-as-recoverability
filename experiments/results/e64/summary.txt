@@ -1,0 +1,47 @@
+E64 (PLAN_R14): Gemma-2 caption encoders of text-to-image models; encoder battery per noun seed + denoiser placement; P64a/P64b scored
+
+== encoder google/gemma-2-2b -> denoiser Lumina-Image 2.0; seeds [0, 1, 2], L = 26 ==
+  seed  can acc conv acc conv/can  fig can fig conv gnd conv | transfer whole/period/q | CA(P1) can-only/conv-only/all  copy-pos RS
+     0    0.640    0.695    1.087    0.535    0.843    0.548 | 0.000 / 0.129 / 0.072 | 0.959 / 0.961 / 0.479  0.489  0.981
+     1    0.578    0.644    1.114    0.449    0.678    0.610 | 0.000 / 0.191 / 0.097 | 0.963 / 0.965 / 0.481  0.493  0.985
+     2    0.604    0.668    1.105    0.391    0.838    0.498 | 0.000 / 0.094 / 0.062 | 0.957 / 0.960 / 0.478  0.488  0.981
+  mean over seeds: canonical acc 0.608, converse acc 0.669, converse/canonical 1.102 (per-seed ratios [1.087, 1.114, 1.105])
+  mean transfer whole/period/question 0.000 / 0.138 / 0.077; RS 0.983; CA all 0.479 vs copy-by-position 0.490
+  denoiser (Lumina-Image 2.0) figure in place: canonical 0.721, converse 0.615 (mean over relations; pooled by n_both 0.722 / 0.618)
+    per relation canonical above 0.732, left 0.739, on 0.692; converse above 0.541, left 0.691, on 0.612
+    converse/canonical placement ratio 0.853 (relation mean; pooled 0.855)
+  class: B2 BLEND=False (RS 0.983); B1 MEANING=False, POSITION=True; B3 PROCEDURE (converse acc >= 0.70)=False  ->  (b) positional binding
+  P64a (converse acc >= 0.80): 0.669 -> FAILS (pair reported, not scored)
+  P64b: not scored (descriptive: placement ratio 0.853, encoder ratio 1.102)
+
+== encoder sana/gemma-2-2b-it -> denoiser SANA bundled gemma-2-2b-it (Amendment 1); seeds [0, 1, 2], L = 26 ==
+  seed  can acc conv acc conv/can  fig can fig conv gnd conv | transfer whole/period/q | CA(P1) can-only/conv-only/all  copy-pos RS
+     0    0.758    0.880    1.160    0.710    0.857    0.902 | 0.000 / 0.083 / 0.285 | 0.852 / 0.864 / 0.451  0.487  0.906
+     1    0.712    0.784    1.102    0.647    0.790    0.778 | 0.000 / 0.112 / 0.126 | 0.965 / 0.968 / 0.482  0.494  0.986
+     2    0.801    0.818    1.022    0.675    0.869    0.767 | 0.000 / 0.097 / 0.103 | 0.875 / 0.877 / 0.456  0.490  0.920
+  mean over seeds: canonical acc 0.757, converse acc 0.827, converse/canonical 1.093 (per-seed ratios [1.16, 1.102, 1.022])
+  mean transfer whole/period/question 0.000 / 0.097 / 0.171; RS 0.937; CA all 0.463 vs copy-by-position 0.490
+  denoiser (SANA bundled gemma-2-2b-it (Amendment 1)) figure in place: canonical 0.574, converse 0.573 (mean over relations; pooled by n_both 0.577 / 0.578)
+    per relation canonical above 0.530, left 0.591, on 0.602; converse above 0.521, left 0.587, on 0.611
+    converse/canonical placement ratio 0.998 (relation mean; pooled 1.002)
+  class: B2 BLEND=False (RS 0.937); B1 MEANING=False, POSITION=True; B3 PROCEDURE (converse acc >= 0.70)=True  ->  (c) read-time routing
+  P64a (converse acc >= 0.80): 0.827 -> HOLDS
+  P64b (placement ratio < 0.90 AND encoder ratio >= 0.95): placement 0.998 >= 0.90; encoder 1.093 >= 0.95 -> FAILS
+
+Sanity checks for the SANA bundled encoder (Amendment 1), one block per seed job (missing keys, unexpected keys, lm_head vs embed_tokens):
+missing_keys=[]
+unexpected_keys=[]
+mismatched=[]
+lm_head tied to / equals embed_tokens: True
+tokenizer: /coc/flash10/ksingara3/home_cache/huggingface/hub/models--Efficient-Large-Model--Sana_1600M_1024px_diffusers/snapshots/ac0da2ff55fbe434795be0dce883042e4d49e2fc/tokenizer
+missing_keys=[]
+unexpected_keys=[]
+mismatched=[]
+lm_head tied to / equals embed_tokens: True
+tokenizer: /coc/flash10/ksingara3/home_cache/huggingface/hub/models--Efficient-Large-Model--Sana_1600M_1024px_diffusers/snapshots/ac0da2ff55fbe434795be0dce883042e4d49e2fc/tokenizer
+missing_keys=[]
+unexpected_keys=[]
+mismatched=[]
+lm_head tied to / equals embed_tokens: True
+tokenizer: /coc/flash10/ksingara3/home_cache/huggingface/hub/models--Efficient-Large-Model--Sana_1600M_1024px_diffusers/snapshots/ac0da2ff55fbe434795be0dce883042e4d49e2fc/tokenizer
+

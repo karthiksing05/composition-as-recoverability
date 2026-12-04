@@ -68,6 +68,22 @@ def load60(name, dev):
         mod = AutoModel.from_pretrained(name, trust_remote_code=True, torch_dtype=torch.bfloat16).to(dev).eval()
         if not hasattr(mod.config, "num_hidden_layers") or mod.config.num_hidden_layers is None:
             mod.config.num_hidden_layers = mod.config.n_layers
+    elif name == "sana/gemma-2-2b-it":  # E64 Amendment 1: SANA's bundled text encoder (Gemma2Model, no LM head), SANA tokenizer
+        snap = "/coc/flash10/ksingara3/home_cache/huggingface/hub/models--Efficient-Large-Model--Sana_1600M_1024px_diffusers/snapshots/ac0da2ff55fbe434795be0dce883042e4d49e2fc"
+        tok = AutoTokenizer.from_pretrained(snap + "/tokenizer")
+        mod, info = AutoModelForCausalLM.from_pretrained(snap + "/text_encoder", torch_dtype=torch.bfloat16, attn_implementation="eager",
+                                                         tie_word_embeddings=True, output_loading_info=True)
+        mod = mod.to(dev).eval()
+        miss = [k for k in info["missing_keys"] if k != "lm_head.weight"]
+        tied = bool(mod.lm_head.weight.data_ptr() == mod.model.embed_tokens.weight.data_ptr()) or bool(torch.equal(mod.lm_head.weight, mod.model.embed_tokens.weight))
+        os.makedirs("/coc/flash10/ksingara3/compositionality-theory/experiments/results/e64", exist_ok=True)
+        with open("/coc/flash10/ksingara3/compositionality-theory/experiments/results/e64/sanity_sana_gemma.txt", "a", encoding="utf-8") as fh:
+            fh.write(f"missing_keys={info['missing_keys']}\nunexpected_keys={info['unexpected_keys']}\nmismatched={info['mismatched_keys']}\nlm_head tied to / equals embed_tokens: {tied}\ntokenizer: {snap}/tokenizer\n")
+        if miss or info["unexpected_keys"] or not tied:
+            raise SystemExit(f"SANITY FAIL: missing {miss[:5]} unexpected {info['unexpected_keys'][:5]} tied {tied}")
+    elif "gemma" in name.lower():  # E64: Gemma-2 needs eager attention, bf16
+        tok = AutoTokenizer.from_pretrained(name)
+        mod = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.bfloat16, attn_implementation="eager").to(dev).eval()
     else:  # mamba: fp32
         tok = AutoTokenizer.from_pretrained(name)
         mod = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float32).to(dev).eval()

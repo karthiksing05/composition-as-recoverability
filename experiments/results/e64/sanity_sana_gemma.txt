@@ -1,0 +1,15 @@
+missing_keys=[]
+unexpected_keys=[]
+mismatched=[]
+lm_head tied to / equals embed_tokens: True
+tokenizer: /coc/flash10/ksingara3/home_cache/huggingface/hub/models--Efficient-Large-Model--Sana_1600M_1024px_diffusers/snapshots/ac0da2ff55fbe434795be0dce883042e4d49e2fc/tokenizer
+missing_keys=[]
+unexpected_keys=[]
+mismatched=[]
+lm_head tied to / equals embed_tokens: True
+tokenizer: /coc/flash10/ksingara3/home_cache/huggingface/hub/models--Efficient-Large-Model--Sana_1600M_1024px_diffusers/snapshots/ac0da2ff55fbe434795be0dce883042e4d49e2fc/tokenizer
+missing_keys=[]
+unexpected_keys=[]
+mismatched=[]
+lm_head tied to / equals embed_tokens: True
+tokenizer: /coc/flash10/ksingara3/home_cache/huggingface/hub/models--Efficient-Large-Model--Sana_1600M_1024px_diffusers/snapshots/ac0da2ff55fbe434795be0dce883042e4d49e2fc/tokenizer
